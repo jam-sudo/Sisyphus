@@ -1,0 +1,85 @@
+name,workbook,row,source,reported_dose_mg,workbook_cmax_ng_ml,formulation,decision,evidence
+atorvastatin,approved.xlsx,420,https://pubmed.ncbi.nlm.nih.gov/25673568/,40,21.8,,source_value_matched,"Table 2; Chinese group, atorvastatin geometric mean."
+atorvastatin,approved.xlsx,423,https://pubmed.ncbi.nlm.nih.gov/31997084/,40,14.9,tablet,source_value_matched,Table 2; atorvastatin alone.
+atorvastatin,approved.xlsx,425,https://pubmed.ncbi.nlm.nih.gov/23529734/,40,10.3,tablet,source_value_matched,"Table 1; day 1 atorvastatin alone, parent form."
+atorvastatin,approved.xlsx,427,https://pubmed.ncbi.nlm.nih.gov/25673568/,40,13.6,,source_value_matched,"Table 2; Caucasian group, atorvastatin geometric mean."
+atorvastatin,approved.xlsx,428,https://pubmed.ncbi.nlm.nih.gov/25673568/,40,23.3,,source_value_matched,"Table 2; Japanese group, atorvastatin geometric mean."
+buspirone,approved.xlsx,649,https://pubmed.ncbi.nlm.nih.gov/22608068/,10,1.1299999999999999,,specific_issue_pending,Secondary publication; recover the original concentration table.
+buspirone,approved.xlsx,651,https://pubmed.ncbi.nlm.nih.gov/2860931/,10,0.9,solution,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+buspirone,approved.xlsx,654,https://pubmed.ncbi.nlm.nih.gov/9923581/,10,1.87,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+roxithromycin,approved.xlsx,3529,https://pubmed.ncbi.nlm.nih.gov/2305423/,150,5050,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+roxithromycin,approved.xlsx,3530,https://pubmed.ncbi.nlm.nih.gov/3360966/,150,6800,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+roxithromycin,approved.xlsx,3534,https://pubmed.ncbi.nlm.nih.gov/3360966/,150,6600,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+eluxadoline,approved.xlsx,1425,https://pubmed.ncbi.nlm.nih.gov/29659201/,100,3.03,,source_value_matched,Table 3; 100 mg eluxadoline arm.
+eluxadoline,approved.xlsx,1426,https://pubmed.ncbi.nlm.nih.gov/25491493/,100,3.1,,source_value_matched,"Table 2; eluxadoline alone, treatment A."
+eluxadoline,approved.xlsx,1428,https://pubmed.ncbi.nlm.nih.gov/28719721/,100,4.0999999999999996,,source_value_matched,Table 2; normal hepatic function comparison arm.
+tetrabenazine,approved.xlsx,3911,https://pubmed.ncbi.nlm.nih.gov/23339053/,25,1.66,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+tetrabenazine,approved.xlsx,3912,https://pubmed.ncbi.nlm.nih.gov/32155315/,25,0.28999999999999998,capsule,source_value_matched,Table 1; tetrabenazine parent geometric mean.
+cabotegravir,approved.xlsx,662,https://pubmed.ncbi.nlm.nih.gov/30230694/,30,3330,tablet,source_value_matched,Table 1; fasted geometric mean 3.33 micrograms/mL.
+cabotegravir,approved.xlsx,663,https://pubmed.ncbi.nlm.nih.gov/30809978/,30,3370,tablet,source_value_matched,Table 2; healthy comparison group geometric mean 3.37 micrograms/mL.
+bedaquiline,approved.xlsx,501,https://pubmed.ncbi.nlm.nih.gov/29061739/,400,4100,tablet,source_value_matched,"Day 1 bedaquiline, 4.10 micrograms/mL."
+bedaquiline,approved.xlsx,502,https://pubmed.ncbi.nlm.nih.gov/29061739/,400,3570,tablet,source_value_matched,"Day 1 bedaquiline, 3.57 micrograms/mL."
+levothyroxine (l-t4),approved.xlsx,2218,https://pubmed.ncbi.nlm.nih.gov/23154888/,0.6,73.7,tablet,specific_issue_pending,Abstract pools four studies and reports tablet mean 67.6 ng/mL. Arm-specific 73.7 requires the source table.
+levothyroxine (l-t4),approved.xlsx,2219,https://pubmed.ncbi.nlm.nih.gov/30153382/,0.6,76.64,capsule,source_value_matched,"Table 2; baseline-corrected serum levothyroxine, capsule. Matrix is serum."
+guanabenz,approved.xlsx,1914,https://pubmed.ncbi.nlm.nih.gov/6084122/,16,2.4,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+guanabenz,approved.xlsx,1916,https://pubmed.ncbi.nlm.nih.gov/6084123/,16,2.7,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+remimazolam,approved.xlsx,3348,https://pubmed.ncbi.nlm.nih.gov/32757149/,360,87.3,,source_value_matched,Table 2; parent after 360 mg without alcohol.
+remimazolam,approved.xlsx,3349,https://pubmed.ncbi.nlm.nih.gov/32757149/,360,60.9,,source_value_matched,Table 1; parent after 360 mg orally.
+rifaximin,approved.xlsx,3386,https://pubmed.ncbi.nlm.nih.gov/25565769/,400,3.54,tablet,source_value_matched,"Table 2; 400 mg rifaximin polymorph alpha, 3.54 ng/mL. Amorphous form gives 15.01 ng/mL."
+rifaximin,approved.xlsx,3387,https://pubmed.ncbi.nlm.nih.gov/24836868/,400,2.29,tablet,specific_issue_pending,Reference and generic rifaximin have distinct exposure; confirm arm-specific formulation and concentration.
+rifapentine,approved.xlsx,3381,https://pubmed.ncbi.nlm.nih.gov/9773393/,600,13400,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+rifapentine,approved.xlsx,3382,https://pubmed.ncbi.nlm.nih.gov/10331734/,600,15800,,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+mycophenolate mofetil,approved.xlsx,2651,https://pubmed.ncbi.nlm.nih.gov/20399993/,500,2.92,tablet,specific_issue_pending,500 mg reference replicate. Parent MMF and MPA were assayed separately; absolute Cmax is unavailable in the abstract.
+mycophenolate mofetil,approved.xlsx,2652,https://pubmed.ncbi.nlm.nih.gov/20399993/,500,3.04,tablet,specific_issue_pending,500 mg reference replicate. Resolve period and verify parent MMF separately from MPA.
+rifampicin,approved.xlsx,3378,https://pubmed.ncbi.nlm.nih.gov/24841364/,600,11900,,specific_issue_pending,Study includes both healthy volunteers and TB patients. Verify which group supplied this value.
+rifampicin,approved.xlsx,3379,https://pubmed.ncbi.nlm.nih.gov/10438182/,600,11170,capsule,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+raloxifene,approved.xlsx,3290,https://pubmed.ncbi.nlm.nih.gov/34984851/,60,0.28999999999999998,tablet,source_value_matched,Table 1; raloxifene geometric mean. Verify accompanying treatment before primary eligibility.
+raloxifene,approved.xlsx,3291,https://pubmed.ncbi.nlm.nih.gov/37622634/,60,0.32,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+flutamide,approved.xlsx,1774,https://pubmed.ncbi.nlm.nih.gov/10073738/,250,53.4,capsule,source_value_matched,"Table 2 image, group I (normal renal function), parent flutamide mean 53.4 ng/mL."
+flutamide,approved.xlsx,1775,https://pubmed.ncbi.nlm.nih.gov/3169114/,250,15,,specific_issue_pending,Abstract rounds parent to 0.02 micrograms/mL; workbook has 15 ng/mL. Urological inpatients. Obtain the original table.
+megestrol acetate,approved.xlsx,2384,https://pubmed.ncbi.nlm.nih.gov/19774117/,800,187,suspension,source_value_matched,Table 1; fasting conventional MAOS suspension.
+megestrol acetate,approved.xlsx,2385,https://pubmed.ncbi.nlm.nih.gov/25028536/,800,207.1,suspension,source_value_matched,Table 2; fasting conventional Megace OS suspension.
+praziquantel,approved.xlsx,3123,https://pubmed.ncbi.nlm.nih.gov/11959616/,1800,637.71,tablet,source_value_matched,"Table 1; water treatment, also reproduced in abstract."
+praziquantel,approved.xlsx,3125,https://pubmed.ncbi.nlm.nih.gov/10991886/,1800,318.81,tablet,source_value_matched,Table 1; fasting reference mean.
+saquinavir,approved.xlsx,3585,https://pubmed.ncbi.nlm.nih.gov/12047481/,600,5.9,capsule,source_value_matched,Table 1; zero enhancer arm. 8.8 nmol/L times 670.855 g/mol gives 5.90 ng/mL for parent saquinavir.
+saquinavir,approved.xlsx,3586,https://pubmed.ncbi.nlm.nih.gov/9578182/,600,14,capsule,source_value_matched,"Table 1 image, water/oral arm, 14 micrograms/L; grapefruit arm reported separately."
+risedronic acid (risedronate),approved.xlsx,3433,https://pubmed.ncbi.nlm.nih.gov/11405286/,30,4.8,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+risedronic acid (risedronate),approved.xlsx,3434,https://pubmed.ncbi.nlm.nih.gov/10709154/,30,5.0999999999999996,tablet,source_value_matched,"Abstract; 30 mg risedronate, 5.1 ng/mL."
+nitisinone (ntbc),approved.xlsx,2783,https://pubmed.ncbi.nlm.nih.gov/11488774/,70,7810,capsule,source_value_matched,"Table 1; capsule, 7.81 micrograms/mL. Dose 1 mg/kg; fixed 70 mg is approximate."
+pazopanib,approved.xlsx,2945,https://pubmed.ncbi.nlm.nih.gov/35384398/,200,15400,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+deutetrabenazine,approved.xlsx,1165,https://pubmed.ncbi.nlm.nih.gov/32155315/,25,0.27,capsule,source_value_matched,Table 1; deutetrabenazine parent geometric mean.
+dolutegravir (s/gsk1394572),approved.xlsx,1296,https://pubmed.ncbi.nlm.nih.gov/19884365/,2,231,suspension,source_value_matched,"Single-dose table; 2 mg oral suspension, 0.231 micrograms/mL."
+danazol,approved.xlsx,1069,https://pubmed.ncbi.nlm.nih.gov/1801964/,400,69.599999999999994,capsule,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+nitroglycerin,approved.xlsx,2792,https://pubmed.ncbi.nlm.nih.gov/3147725/,13,0.42,solution,source_value_matched,"Abstract; 13 mg oral solution, parent GTN, 0.42 ng/mL."
+oxandrolone,approved.xlsx,2884,https://pubmed.ncbi.nlm.nih.gov/4729902/,10,406.6,solution,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+digitoxin,approved.xlsx,1226,https://pubmed.ncbi.nlm.nih.gov/8405017/,0.56000000000000005,30.1,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+sapropterin,approved.xlsx,3584,https://pubmed.ncbi.nlm.nih.gov/20206791/,730,84.1,tablet,specific_issue_pending,10 mg/kg sapropterin dihydrochloride; study compared intact/dissolved and fed/fasted. Verify weight and mass basis.
+acarbose,approved.xlsx,104,https://pubmed.ncbi.nlm.nih.gov/3286212/,300,11,,specific_issue_pending,Acarbose source is a review; recover original parent assay rather than total radioactivity.
+aztreonam,approved.xlsx,469,https://pubmed.ncbi.nlm.nih.gov/6683094/,500,140,capsule,source_value_matched,"Abstract; oral capsule, 0.14 micrograms/mL. Matrix is serum."
+artesunate,approved.xlsx,374,https://pubmed.ncbi.nlm.nih.gov/15267037/,200,110,tablet,specific_issue_pending,"Workbook reports digitization (figure 1); identify parent vs DHA, oral arm and error from reading the figure."
+tioguanine,approved.xlsx,3981,https://pubmed.ncbi.nlm.nih.gov/12869078/,40,8.36,tablet,specific_issue_pending,Crohn disease; meal at 3 hours; three formulations. Do not use as a healthy fasted reference.
+gamma-aminobutyric acid,approved.xlsx,1847,https://pubmed.ncbi.nlm.nih.gov/26617516/,2000,688.53,tablet,source_value_matched,Table 1; single-dose GABA.
+phenazopyridine,approved.xlsx,2990,https://pubmed.ncbi.nlm.nih.gov/18796223/,200,65,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+mesalazine (5-asa),approved.xlsx,2429,https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022000s023lbl.pdf,1200,857,enteric-coated tablet,source_value_matched,FDA section 12.3 Table 4; fasted Lialda delayed-release. Separate from immediate-release evaluation.
+tacrine,approved.xlsx,3796,https://pubmed.ncbi.nlm.nih.gov/2598567/,25,9.39,capsule,specific_issue_pending,Alzheimer disease patients. Concentration was taken from a plot in the workbook.
+paritaprevir,approved.xlsx,2939,https://pubmed.ncbi.nlm.nih.gov/26710243/,300,120,,source_value_matched,"Single-dose paritaprevir table; 300 mg, 120 ng/mL."
+albendazole,approved.xlsx,173,https://pubmed.ncbi.nlm.nih.gov/19562329/,400,15.3,tablet,source_value_matched,"Table 1; albendazole before ritonavir, 15.3 micrograms/L."
+flurazepam,approved.xlsx,1766,https://pubmed.ncbi.nlm.nih.gov/2584322/,30,2.1,,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+odevixibat,approved.xlsx,2819,https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215498s004lbl.pdf,7.2,0.47,capsule,source_value_matched,FDA section 12.3; 7.2 mg in healthy adults; lower-dose peaks often unquantifiable.
+butylscopolamine,approved.xlsx,658,https://pubmed.ncbi.nlm.nih.gov/27557455/,10,6.2E-2,tablet,specific_issue_pending,Study dose is 10 mg N-butylscopolamine bromide. Confirm parent equivalent and the reference-arm peak.
+treprostinil,approved.xlsx,4089,https://pubmed.ncbi.nlm.nih.gov/24033615/,1,0.49,tablet ER,specific_issue_pending,Extended-release treprostinil. Hepatic impairment study with a healthy comparison arm.
+asunaprevir,approved.xlsx,390,https://pubmed.ncbi.nlm.nih.gov/27121936/,10,0.96,suspension,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+ibrutinib,approved.xlsx,1970,https://pubmed.ncbi.nlm.nih.gov/27267254/,140,8.66,capsule,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+pivmecillinam,approved.xlsx,3084,https://pubmed.ncbi.nlm.nih.gov/38691150/,200,0.11,tablet,normalized_in_research_copy,Table 1; parent 112 pg/mL = 0.112 ng/mL. The active metabolite is 2829 ng/mL.
+mebendazole,approved.xlsx,2367,https://pubmed.ncbi.nlm.nih.gov/19562329/,1000,31,tablet,source_value_matched,"Table 1; mebendazole before ritonavir, 31 micrograms/L."
+nintedanib,approved.xlsx,2775,https://pubmed.ncbi.nlm.nih.gov/29500603/,50,4.1900000000000004,capsule,source_value_matched,Table 2; 50 mg nintedanib alone.
+phenylephrine,approved.xlsx,3011,https://pubmed.ncbi.nlm.nih.gov/26267590/,20,2.96,tablet,normalized_in_research_copy,Table 1; parent 2959 pg/mL = 2.959 ng/mL; 20 mg hydrochloride corresponds to about 16.4 mg base.
+chlordiazepoxide,approved.xlsx,859,https://pubmed.ncbi.nlm.nih.gov/2762375/,50,3120,capsule,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+erdafitinib,approved.xlsx,1509,https://pubmed.ncbi.nlm.nih.gov/31673875/,4,138,,source_value_matched,Table 2; 4 mg erdafitinib alone.
+pinaverium,approved.xlsx,3049,https://pubmed.ncbi.nlm.nih.gov/21308709/,50,1.71,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+anethole trithione,approved.xlsx,324,https://pubmed.ncbi.nlm.nih.gov/17586125/,75,0.96,tablet,specific_issue_pending,Parent assay range 0.02 to 5 ng/mL; calibration range does not verify the reported peak.
+astemizole,approved.xlsx,383,https://pubmed.ncbi.nlm.nih.gov/9088588/,10,0.74,tablet,source_value_matched,"Abstract; control astemizole Cmax, 0.74 ng/mL."
+reboxetine,approved.xlsx,3337,https://pubmed.ncbi.nlm.nih.gov/7579027/,3,92,capsule,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+lovastatin,approved.xlsx,2316,https://pubmed.ncbi.nlm.nih.gov/18293165/,80,6.07,tablet,original_arm_value_pending,"Citation and workbook arm linked. Exact concentration, units and arm context require corroboration."
+telotristat ethyl,approved.xlsx,3877,https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208794s004lbl.pdf,500,4.4000000000000004,tablet,source_value_matched,FDA section 12.3; healthy fasted parent 4.4 ng/mL. The 610 ng/mL value is telotristat.
+pyrantel,approved.xlsx,3228,https://pubmed.ncbi.nlm.nih.gov/7993990/,750,37.56,tablet,source_value_matched,Abstract; 37.56 ng/mL. Report describes 750 mg pyrantel pamoate; parent-dose basis unresolved.

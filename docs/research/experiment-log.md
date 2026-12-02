@@ -1,10 +1,18 @@
 ---
-last_updated: 2026-11-01
+last_updated: 2026-12-02
 parent: ../../README.md
 charter: Chronological log of Sisyphus experiments (successes, negatives, infrastructure). Latest first.
 ---
 
 # Experiment Log
+
+## 2026-12-02 — Measured IV disposition, oral source corrections and forward forecasts
+
+All 362 oral compounds with exact parent matches to the human IV disposition workbook were evaluated in the original five scaffold folds (267 scaffolds). The predictor uses the 26 public structure descriptors and a two-hour disposition proxy computed from measured human IV clearance and steady-state distribution volume. AAFE was 2.11177 versus 3.15036 for the same estimator using structure descriptors alone and 2.49420 for model 575 on the same compounds. The paired scaffold-bootstrap ratio against 575 was 0.84667 (95% interval 0.78058–0.91587). All five folds favored the measured-input model. The 73 compounds outside the earlier inner-fold diagnostic scored 2.12742 versus 2.40501 for 575. Using the measured-input forecast where available and 575 elsewhere gave AAFE 2.61458 versus 2.79477 across 904 compounds, with 481 versus 437 within twofold. These estimates depend on IV data availability. The paired source publications may overlap between routes. The research predictor accepts parent SMILES, oral dose in mg, IV VDss in L/kg and IV CL in mL/min/kg. [Predictor](../../data/experiments/cmax_paired_iv_review/measured_iv.py) · [Scores](../../data/experiments/cmax_paired_iv_review/iv_result.json) · [Verification](../../data/experiments/cmax_paired_iv_review/iv_verification.json)
+
+The 58 shared tenfold residuals mapped to 84 workbook arms. Original reports supported the recorded concentration in 42 arms and two normalization updates. Forty await definitive arm-level reconciliation. Pivmecillinam Table 1 reports 112 pg/mL parent at the nominal 200 mg dose. The 2829 ng/mL observation is mecillinam. Phenylephrine Table 1 reports 2959 pg/mL after 20 mg hydrochloride, equivalent to approximately 16.4 mg parent. The source-aware 32-member refit retaining all 904 compounds scored 2.794038 compared with 2.794107 for the archived model on identical revised targets (ratio 0.999975, 95% interval 0.999895–1.000052). The original model remains the structure-only comparator. [Arm decisions](../../data/experiments/cmax_paired_iv_review/oral_arm_review.csv) · [Corrections](../../data/experiments/cmax_source_review_refit/changes.json) · [Refit](../../data/experiments/cmax_source_review_refit/result.json)
+
+The forward pilot enumerated 51 ClinicalTrials.gov protocols from the fixed registration window. No registry results were posted at enumeration. On December 2 both public Meta and native32 forecasts were saved at the nominal 160 mg fasted dose for HS-10382 (NCT07933224) while the registry listed the study as not yet recruiting. Both engine outputs and the shared label-free input have local SHA256 receipts. Release type, parent dose basis, postdose fasting duration and full prior-exposure review remain open. No independent custodian or eligible scored cohort is available. [Protocol](../../data/experiments/cmax_forward_registry/protocol.md) · [Forecast receipt](../../data/experiments/cmax_forward_registry/forecast_receipt.json)
 
 Reverse-chronological. The project README carries only the **current** headline numbers; this file is the history. For the authoritative failed-experiment list (with do-not-retry gating), see [dead-ends.md](./dead-ends.md). For the why-accuracy-is-bounded analysis, see [diagnosis.md](./diagnosis.md). **Note (PR #51, 2026-05-30):** several internal scratchpad docs (`backlog.md`, `phase-completion.md`, `landmarks.md`, `hardening_backlog.md`) moved to `docs/_internal/` (gitignored). Inline links to those paths in the dated entries below are immutable historical records and resolve only in a working tree that retains the internal docs.
 

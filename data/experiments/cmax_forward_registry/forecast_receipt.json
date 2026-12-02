@@ -1,0 +1,18 @@
+{
+  "hashes": {
+    "registry.json": "86cf7de83f069b3fe35eb54489470b926829965159adafe4fafed47964e73454",
+    "rehearsal_inputs.json": "272e10f54450afd9704fec0d8c2d62934050627dc1bc26af5e1c7a8dc58a0bab",
+    "meta.json": "aa8321ddeec0cf19de40c98dd047ed0b012af28456ccb2fd18092f4b90bbce57",
+    "native32.json": "bec270d4f8f30f8cae8760e9e3bbc7ac5a15634f79fc97113683c4d7811931c6",
+    "protocol.md": "930b0d386b58a850c039d8bcbbbbae8f42fdde16c3a284968354b05e7c6c3996",
+    "predict.py": "fb5b2235f1414d239cf4647b506786e400db182727924bd97ba0bc306d3b06f7",
+    "NCT07933224.json": "a109564737afce43b397ee5d5d3dc93d247239131efb174c3861437e776edccc"
+  },
+  "external_custody": false,
+  "clinical_outcomes_received": 0,
+  "eligibility_pending": [
+    "IR and parent dose basis",
+    "postdose fasting",
+    "complete prior-exposure and publication review"
+  ]
+}

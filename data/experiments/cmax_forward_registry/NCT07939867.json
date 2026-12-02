@@ -1,0 +1,66 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07939867",
+      "briefTitle": "Pharmacokinetics of Engasertib in Participants With and Without Hepatic Impairment"
+    },
+    "statusModule": {
+      "overallStatus": "NOT_YET_RECRUITING",
+      "startDateStruct": {
+        "date": "2026-12"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "The main objective of this trial is to compare the pharmacokinetics (PK) of engasertib in plasma following administration of a single oral dose in adult participants with mild to moderate hepatic impairment relative to age- and body weight-matched participants without hepatic impairment."
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "description": "Participants without hepatic impairment will take a single oral dose of engasertib 40 mg."
+        },
+        {
+          "description": "Participants with mild hepatic impairment will take a single oral dose of engasertib 40 mg."
+        },
+        {
+          "description": "Participants with moderate hepatic impairment will take a single oral dose of engasertib 40 mg."
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Engasertib will be taken orally as capsules."
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Area Under the Concentration-time Curve (AUC) from Zero to the Last Quantifiable Concentration (AUC0-tlast) of Engasertib"
+        },
+        {
+          "measure": "AUC from Zero to Infinity (AUC0-inf) of Engasertib"
+        },
+        {
+          "measure": "Maximum Plasma Concentration (Cmax) of Engasertib"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Amount Excreted (Ae) in Urine from Time Zero to 72 h (Ae0-72)of Engasertib"
+        },
+        {
+          "measure": "Fraction Excreted (Fe) in Urine from Time Zero to 72 h [Fe (%)] of Engasertib"
+        },
+        {
+          "measure": "Renal Clearance (CLr) of Engasertib"
+        },
+        {
+          "measure": "Percentage of Participants who Experienced Teatment Emergent Adverse Events (TEAEs) and Serious TEAEs"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Age of 18 to 70 years (both inclusive), at the time of signing the informed consent.\n* Body weight \u2265 50 kg and a body mass index (BMI) within the range 18 to 35 kg/m\\^2 (both inclusive) at screening.\n* Contraceptive use by men and women should be consistent with local regulations regarding the methods of contraception for those participating in clinical trials.\n* Non-smoker, former smoker or stable non-smoker for at least 3 months prior to screening. Participants must also have abstained from use of other nicotine containing products for at least 3 months before screening.\n* Capable of giving signed informed consent, which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in the protocol prior to any clinical trial specific procedure.\n\nParticipants without hepatic impairment (Cohort 1) only:\n\n* Overtly healthy as determined by medical evaluation including medical history, physical examination, vital signs and electrocardiogram (ECG).\n* Clinically acceptable results of clinical chemistry, hematology, coagulation, and urinalysis at screening.\n* No known or suspected hepatic impairment; including at screening, meet all the following criteria, as assessed by central laboratory: a) alanine aminotransferase (ALT) \u2264 1.1 x upper limit of normal (ULN); b) aspartate aminotransferase (AST) \u2264 1.2 x ULN; c) Total serum bilirubin \u2264 1.2 x ULN; d) Serum albumin \u2265 lower limit of normal (LLN); e) Prothrombin time \u2264 1.2 x ULN.\n* Participant meets the demographic-matching criteria, including body weight (kg) \u00b1 20 % and age \u00b1 15 years of the average of the pooled hepatic impairment cohorts (Cohorts 2 and 3). Attempts will be made to ensure that the male-to-female distribution in Cohort 1, is comparable (i.e., \u00b1 1) to that in the pooled hepatic impairment cohorts (Cohorts 2 and 3).\n\nParticipants with impaired hepatic function (Cohorts 2 and 3 only):\n\n* Documented diagnosis of hepatic impairment that meets the criteria for Class A or B of the Child-Pugh classification, with no clinically significant change in disease status within the 28 days prior to the screening visit, as documented by the participant's recent medical history (e.g., no worsening clinical signs of hepatic impairment, no worsening of total bilirubin or prothrombin time by more than 50%).\n* Participant is willing and able to abide by the lifestyle guidelines described in the protocol.\n\nExclusion Criteria:\n\n* Clinically relevant medical condition or malignancy that may significantly alter the absorption, metabolism or elimination of engasertib, constitute a safety risk, or interfere with interpretation of trial results.\n* History or evidence of malabsorption, or gastrointestinal surgery or disease that may significantly affect the absorption, distribution, metabolism or excretion of engasertib.\n* Known or suspected hypersensitivity to engasertib or any component of its formulation.\n* Clinically significant infection or immunodeficiency, including relevant active viral infection.\n* Use of prohibited concomitant medications or therapies that may interfere with the pharmacokinetics of engasertib within the protocol-defined period before dosing.\n* Use of another investigational drug or participation in another clinical trial within 30 days or 5 half-lives of the prior trial intervention, whichever is longer.\n* Clinically significant abnormalities in vital signs, ECG, or renal function that preclude participation.\n* Positive screening for alcohol or drugs of abuse, except where a positive drug screen in participants with hepatic impairment can be explained by permitted concomitant medication.\n* Positive pregnancy test in a female participant of childbearing potential.\n* For Cohorts 2 and 3: clinically relevant disease other than hepatic impairment and its associated manifestations that may affect safety, PK interpretation, or Child-Pugh assessment.\n* For Cohorts 2 and 3: potentially infectious liver disease, including hepatitis B or C.\n* For Cohorts 2 and 3: hepatic carcinoma, hepatorenal syndrome, predicted life expectancy of less than 1 year, severe portal hypertension, severe ascites requiring frequent paracentesis, severe hepatic encephalopathy, recent gastrointestinal hemorrhage, or previous kidney, liver, or heart transplantation."
+    }
+  },
+  "hasResults": false
+}

@@ -1,0 +1,7 @@
+name,cid,ik14,scaffold,parent_overlap,scaffold_overlap
+HS-10382,146458745,MTFOIMMCUOJPHL,O=C(Nc1ccccc1)c1cc(-c2cncnc2)c2[nH]cnc2c1,,
+cannabidiol,644019,QHMBSVQNZZTUGM,C1=CC(c2ccccc2)CCC1,oral904 | xgboost_cmax,oral904 | xgboost_cmax
+KRP-203,11155873,IINUNQPYJGJCJI,c1ccc(COc2cccc(Sc3ccccc3)c2)cc1,encoder_inventory,encoder_inventory
+mirtazapine,4205,RONZAEMNMFQXRA,c1ccc2c(c1)Cc1cccnc1N1CCNCC21,oral904 | xgboost_vdss | xgboost_cmax | xgboost_clf | xgboost_vdf | clinical_all,oral904 | xgboost_vdss | xgboost_cmax | xgboost_clf | xgboost_vdf | clinical_all
+engasertib,68299673,BPHCAPAOSHZYJY,O=C1COc2nc(-c3ccc(C4CCC4)cc3)c(-c3ccccc3)cc2N1,,
+letermovir,45138674,FWYSMLBETOMXAG,c1ccc(N2CCN(C3=Nc4ccccc4CN3c3ccccc3)CC2)cc1,oral904 | xgboost_cmax | xgboost_clf | xgboost_vdf | clinical_all,oral904 | xgboost_cmax | xgboost_clf | xgboost_vdf | clinical_all

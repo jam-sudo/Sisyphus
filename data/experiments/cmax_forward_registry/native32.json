@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "id": "NCT07933224",
+      "arms": [
+        {
+          "arm": "fasted_160mg",
+          "cmax_mg_l": 1.7602497339248657
+        }
+      ]
+    }
+  ],
+  "inputs_sha256": "272e10f54450afd9704fec0d8c2d62934050627dc1bc26af5e1c7a8dc58a0bab",
+  "recorded_utc": "2026-12-02T22:41:34.875168+00:00",
+  "registry_status": "NOT_YET_RECRUITING",
+  "status": "forward pilot; nominal tablet dose, release type, active-moiety basis and postdose fasting duration await corroboration"
+}

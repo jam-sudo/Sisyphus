@@ -1,0 +1,59 @@
+name,representative_dose_mg,direction,model575_fold_error,pipeline_fold_error,matched_iv_record_568,oral_publications,oral_workbook_rows
+pivmecillinam,200.0,over,2323.146,3240.634,False,pmid:38691150,approved.xlsx#3084
+rifaximin,400.0,over,1271.906,308.345,False,pmid:24836868 | pmid:25565769,approved.xlsx#3386 | approved.xlsx#3387
+anethole trithione,75.0,over,585.93,302.22,False,pmid:17586125,approved.xlsx#324
+mebendazole,1000.0,over,261.428,267.392,True,pmid:19562329,approved.xlsx#2367
+mycophenolate mofetil,500.0,over,369.102,224.406,False,pmid:20399993,approved.xlsx#2651 | approved.xlsx#2652
+telotristat ethyl,500.0,over,492.21,142.065,False,reference:https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/208794s004lbl.pdf,approved.xlsx#3877
+deutetrabenazine,25.0,over,96.404,167.604,False,pmid:32155315,approved.xlsx#1165
+albendazole,400.0,over,84.44,195.189,False,pmid:19562329,approved.xlsx#173
+butylscopolamine,10.0,over,69.76,88.288,False,pmid:27557455,approved.xlsx#658
+eluxadoline,100.0,over,98.605,67.881,False,pmid:25491493 | pmid:28719721 | pmid:29659201,approved.xlsx#1425 | approved.xlsx#1426 | approved.xlsx#1428
+rifapentine,600.0,under,219.162,62.054,False,pmid:10331734 | pmid:9773393,approved.xlsx#3381 | approved.xlsx#3382
+flutamide,250.0,over,59.778,91.599,False,pmid:10073738 | pmid:3169114,approved.xlsx#1774 | approved.xlsx#1775
+tetrabenazine,25.0,over,66.23,57.554,False,pmid:23339053 | pmid:32155315,approved.xlsx#3911 | approved.xlsx#3912
+saquinavir,600.0,over,75.81,51.705,True,pmid:12047481 | pmid:9578182,approved.xlsx#3585 | approved.xlsx#3586
+ibrutinib,140.0,over,122.907,51.394,False,pmid:27267254,approved.xlsx#1970
+rifampicin,600.0,under,161.474,43.987,False,pmid:10438182 | pmid:24841364,approved.xlsx#3378 | approved.xlsx#3379
+digitoxin,0.56,under,35.839,66.218,True,pmid:8405017,approved.xlsx#1226
+odevixibat,7.2,over,66.606,35.763,False,reference:https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215498s004lbl.pdf,approved.xlsx#2819
+nitroglycerin,13.0,over,31.379,166.153,False,pmid:3147725,approved.xlsx#2792
+pinaverium,50.0,over,29.166,38.256,False,pmid:21308709,approved.xlsx#3049
+raloxifene,60.0,over,28.635,209.503,True,pmid:34984851 | pmid:37622634,approved.xlsx#3290 | approved.xlsx#3291
+remimazolam,360.0,over,62.117,28.447,True,pmid:32757149,approved.xlsx#3348 | approved.xlsx#3349
+aztreonam,500.0,over,27.848,33.344,True,pmid:6683094,approved.xlsx#469
+sapropterin,730.0,over,50.364,27.76,False,pmid:20206791,approved.xlsx#3584
+asunaprevir,10.0,over,25.854,31.298,True,pmid:27121936,approved.xlsx#390
+gamma-aminobutyric acid,2000.0,over,35.701,25.081,False,pmid:26617516,approved.xlsx#1847
+levothyroxine (l-t4),0.6,under,32.968,24.841,False,pmid:23154888 | pmid:30153382,approved.xlsx#2218 | approved.xlsx#2219
+lovastatin,80.0,over,49.232,23.116,False,pmid:18293165,approved.xlsx#2316
+artesunate,200.0,over,23.662,21.622,True,pmid:15267037,approved.xlsx#374
+erdafitinib,4.0,under,19.434,25.015,False,pmid:31673875,approved.xlsx#1509
+praziquantel,1800.0,over,21.499,19.036,False,pmid:10991886 | pmid:11959616,approved.xlsx#3123 | approved.xlsx#3125
+tioguanine,40.0,over,36.34,18.161,True,pmid:12869078,approved.xlsx#3981
+nitisinone (ntbc),70.0,under,17.799,20.839,False,pmid:11488774,approved.xlsx#2783
+pyrantel,750.0,over,50.56,16.776,False,pmid:7993990,approved.xlsx#3228
+roxithromycin,150.0,under,16.737,28.354,False,pmid:2305423 | pmid:3360966,approved.xlsx#3529 | approved.xlsx#3530 | approved.xlsx#3534
+flurazepam,30.0,over,16.633,31.53,False,pmid:2584322,approved.xlsx#1766
+bedaquiline,400.0,under,16.246,17.172,False,pmid:29061739,approved.xlsx#501 | approved.xlsx#502
+acarbose,300.0,over,71.564,16.192,True,pmid:3286212,approved.xlsx#104
+mesalazine (5-asa),1200.0,over,43.747,16.01,True,reference:https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022000s023lbl.pdf,approved.xlsx#2429
+pazopanib,200.0,under,15.431,44.505,True,pmid:35384398,approved.xlsx#2945
+reboxetine,3.0,under,16.738,15.413,False,pmid:7579027,approved.xlsx#3337
+treprostinil,1.0,over,32.0,15.143,False,pmid:24033615,approved.xlsx#4089
+buspirone,10.0,over,16.28,15.141,False,pmid:22608068 | pmid:2860931 | pmid:9923581,approved.xlsx#649 | approved.xlsx#651 | approved.xlsx#654
+dolutegravir (s/gsk1394572),2.0,under,14.287,16.626,False,pmid:19884365,approved.xlsx#1296
+atorvastatin,40.0,over,33.818,14.006,False,pmid:23529734 | pmid:25673568 | pmid:31997084,approved.xlsx#420 | approved.xlsx#423 | approved.xlsx#425 | approved.xlsx#427 | approved.xlsx#428
+guanabenz,16.0,over,13.894,31.53,False,pmid:6084122 | pmid:6084123,approved.xlsx#1914 | approved.xlsx#1916
+cabotegravir,30.0,under,13.928,13.158,False,pmid:30230694 | pmid:30809978,approved.xlsx#662 | approved.xlsx#663
+paritaprevir,300.0,over,13.76,13.083,True,pmid:26710243,approved.xlsx#2939
+nintedanib,50.0,over,12.969,18.922,True,pmid:29500603,approved.xlsx#2775
+oxandrolone,10.0,under,20.56,12.057,False,pmid:4729902,approved.xlsx#2884
+phenylephrine,20.0,over,24.587,11.799,False,pmid:26267590,approved.xlsx#3011
+phenazopyridine,200.0,over,11.394,12.726,False,pmid:18796223,approved.xlsx#2990
+risedronic acid (risedronate),30.0,over,10.645,36.404,True,pmid:10709154 | pmid:11405286,approved.xlsx#3433 | approved.xlsx#3434
+megestrol acetate,800.0,over,14.419,10.513,False,pmid:19774117 | pmid:25028536,approved.xlsx#2384 | approved.xlsx#2385
+danazol,400.0,over,30.258,10.512,True,pmid:1801964,approved.xlsx#1069
+astemizole,10.0,over,10.392,12.427,False,pmid:9088588,approved.xlsx#383
+tacrine,25.0,over,14.376,10.365,True,pmid:2598567,approved.xlsx#3796
+chlordiazepoxide,50.0,under,10.287,20.769,True,pmid:2762375,approved.xlsx#859

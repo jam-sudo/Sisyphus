@@ -1,0 +1,94 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07933224",
+      "briefTitle": "A Phase I Study to Evaluate the Effect of Food on the Pharmacokinetics of HS-10382 Tablets in Healthy Participants"
+    },
+    "statusModule": {
+      "overallStatus": "NOT_YET_RECRUITING",
+      "startDateStruct": {
+        "date": "2026-11"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "The high-fat meal food effect part adopts a single-center, randomized, open-label, two-sequence, two-period, two-way crossover dosing design. Based on the results of the high-fat meal food effect trial, the sponsor and the principal investigator will comprehensively analyze and determine whether a low-fat meal food effect trial needs to be conducted.",
+      "detailedDescription": "This is a single-center, randomized, open-label, two-sequence, two-period, two-way crossover dosing design. A total of 16 participants are planned to be enrolled in each part. Eligible participants will be randomly assigned at a 1:1 ratio into two dosing sequence groups: Group 1 (A-B) and Group 2 (B-A) (A = fasting administration, B = postprandial administration), with 8 participants in each group. Enrolled participants will be admitted to the Phase I clinical trial unit on Day -1 and fast for at least 10 h before dosing. On the morning of the dosing day, a blank blood sample will be collected, after which participants will receive a single oral dose of HS-10382 tablets 160 mg under fasting conditions or after a high-fat/ low-fat meal according to their assigned dosing sequence group. Crossover dosing will be performed after a 7-day interval. The drug will be administered with approximately 240 mL of water. Water intake will be prohibited within 1 h before and after dosing (except for the water used for dosing and beverages included in the meal), and food intake will be prohibited within 4 h after dosing."
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "description": "On the morning of the dosing day, a blank blood sample will be collected, after which participants will receive a single oral dose of HS-10382 tablets 160 mg under fasting conditions or after a high-fat/ low-fat meal according to their assigned dosing sequence group."
+        },
+        {
+          "description": "On the morning of the dosing day, a blank blood sample will be collected, after which participants will receive a single oral dose of HS-10382 tablets 160 mg under fasting conditions or after a high-fat/ low-fat meal according to their assigned dosing sequence group."
+        }
+      ],
+      "interventions": [
+        {
+          "description": "Drug: HS-10382 Comes in 40 mg tablets and taken orally"
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: Cmax"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: AUC0-t"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: AUC0-\u221e"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: Tmax"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: tlag"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: t1/2z"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: \u03bbz"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: CL/F"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: Vz/F"
+        },
+        {
+          "measure": "Evaluation of PK parameters of HS-10382: MRT"
+        },
+        {
+          "measure": "Adverse events"
+        },
+        {
+          "measure": "vital signs (blood pressure)"
+        },
+        {
+          "measure": "vital signs (Pulse)"
+        },
+        {
+          "measure": "vital signs (body temperature)"
+        },
+        {
+          "measure": "clinical laboratory tests(complete blood count (CBC), urinalysis, blood chemistry, coagulation tests)"
+        },
+        {
+          "measure": "12-lead electrocardiogram (include heart rate, PR, RR, QRS duration and QTcF)"
+        },
+        {
+          "measure": "physical examination of HS-10382 following fasting or fed administration"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Signed informed consent before the trial, with full understanding of the trial content, procedures, and possible adverse reactions, and self-reported ability to complete the study according to the study requirements;\n2. Adult males and females (age \u226518 years, calculated as of the day of signing the informed consent form);\n3. Participant body mass index (BMI) = weight (kg)/height\u00b2 (m\u00b2), with BMI within the range of 19.0-26.0 kg/m\u00b2 (inclusive). Male participants must weigh \u226550 kg, and female participants must weigh \u226545 kg;\n4. Agree to use highly effective contraception from the time of signing the informed consent form until 6 months after the last dose of HS-10382, and have no plans for conception or sperm/egg donation during this period.\n\nExclusion Criteria:\n\n1. Have clinically significant abnormalities, as judged by the investigator, in physical examination, vital signs, 12-lead ECG, clinical laboratory tests (complete blood count, blood biochemistry, urinalysis, coagulation function), abdominal ultrasound, etc. during the screening period;\n2. Have a history of hepatitis B, hepatitis C, HIV, or syphilis, and/or any one or more clinically significant abnormalities in the four infectious disease screening tests;\n3. Have a history of, or current, severe diseases of the nervous system, psychiatric system, digestive system, circulatory system, respiratory system, urinary system, etc., or have new-onset disease before use of the investigational drug, which the investigator considers unsuitable for participation in this study;\n4. Have gastrointestinal dysfunction, dysphagia, or a history of surgery affecting drug absorption, distribution, metabolism, or excretion, which the investigator judges unsuitable for enrollment;\n5. Have susceptibility to allergic reactions or an allergic constitution (e.g., allergy to pollen, or to two or more drugs/foods), or have a known allergy to the investigational drug or any of its components;\n6. Have participated in any other clinical trial and used investigational drugs or devices within 3 months before the first dose;\n7. Have donated blood and/or lost more than 200 mL of blood (excluding menstrual blood loss in females) within 3 months before the first dose, and/or received a blood transfusion or blood products, or have plans to donate blood during the study;\n8. Have had excessive intake of tea, coffee, and/or caffeine-containing beverages within 3 months before screening (more than 8 cups per day on average, 1 cup = 200 mL), or be unable to stop intake of tea, coffee, and/or caffeine-containing beverages during the study;\n9. Have ingested grapefruit or grapefruit products within 48 h before the first dose, or be unable to stop intake of grapefruit or grapefruit products during the study;\n10. Have had regular alcohol consumption within 3 months before screening (i.e., more than 14 units of alcohol per week; 1 unit = 14 g alcohol, equivalent to 360 mL beer, 45 mL liquor with 40% alcohol, or 150 mL wine; equivalent to 10 bottles of beer, 1 jin of baijiu, or 3 bottles of red wine per week), or have a positive blood alcohol test, or be unable to stop consumption of alcoholic products during the study;\n11. Have smoked more than 5 cigarettes per day on average within 3 months before screening, or be unable to stop use of any tobacco products during the study;\n12. Have a history of drug abuse or drug dependence, or have used illicit drugs within 5 years before screening, or have a positive urine drug abuse screening result;\n13. Have used any drug that may affect P-gp, BCRP, and/or CYP 2B6 or 3A enzyme activity within 30 days or 5 half-lives of the drug (whichever is longer) before the first dose;\n14. Have used any prescription drug, over-the-counter drug, herbal medicine, or health product (except topical preparations with local action) within 14 days before the first dose;\n15. Be unable to tolerate venipuncture/indwelling needle blood collection, or have a history of needle or blood phobia;\n16. Be breastfeeding within 1 month before screening or during the study, or have a positive pregnancy test result during the screening period (for female participants of childbearing potential);\n17. Be likely unable to complete this study for other reasons, or be judged unsuitable for participation by the investigator."
+    }
+  },
+  "hasResults": false
+}
