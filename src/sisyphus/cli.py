@@ -37,6 +37,9 @@ def main() -> None:
         "--route", default="oral", choices=["oral"],
         help="Production Cmax is validated for oral dosing only",
     )
+    pred_parser.add_argument(
+        "--measured-iv", metavar="FILE", help="JSON array of reviewed human IV measurements"
+    )
     pred_parser.add_argument("--verbose", "-v", action="store_true")
 
     mipd_parser = subparsers.add_parser("mipd", help="Update oral PK with measured data")
@@ -352,9 +355,22 @@ def _run_predict(args: argparse.Namespace) -> None:
         level=logging.DEBUG if args.verbose else logging.WARNING,
         format="%(levelname)s %(name)s: %(message)s",
     )
+    from sisyphus.core import HumanIVMeasurement
     from sisyphus.pipeline.predict import predict
 
-    result = predict(args.smiles, args.dose, args.route)
+    measurements = None
+    if args.measured_iv:
+        import json
+        from pathlib import Path
+
+        try:
+            rows = json.loads(Path(args.measured_iv).read_text())
+            if not isinstance(rows, list):
+                raise ValueError("expected an array of measurement records")
+            measurements = tuple(HumanIVMeasurement(**row) for row in rows)
+        except (OSError, ValueError, TypeError) as exc:
+            raise SystemExit(f"Invalid measured IV input: {exc}") from exc
+    result = predict(args.smiles, args.dose, args.route, measured_iv=measurements)
 
     print(f"Drug: {result.drug_name}")
     print(f"Method: {result.method}")
@@ -365,6 +381,13 @@ def _run_predict(args: argparse.Namespace) -> None:
         + " (confidence is not calibrated)"
     )
     print(f"Final oral Cmax: {result.pk.cmax.mean:.4f} mg/L")
+    if result.meta_comparison:
+        print(f"  Structure-only Meta Cmax: {result.meta_comparison.cmax.mean:.4f} mg/L")
+        for record in result.measured_iv:
+            print(
+                f"  IV source: {record.source} (VDss {record.vdss_l_kg:g} L/kg, "
+                f"CL {record.cl_ml_min_kg:g} mL/min/kg)"
+            )
     if result.cmax_prediction and result.cmax_prediction.residual_interval_90:
         lo, hi = result.cmax_prediction.residual_interval_90
         print(

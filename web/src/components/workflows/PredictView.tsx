@@ -1,7 +1,6 @@
 /* ============================================================
    PredictView — SMILES → PK. Curve is the REAL engine ODE
-   profile from the same solve; headline Cmax is the
-   meta-learner output; the 90% band is a development residual
+   profile from the same solve; the Meta band is a development residual
    interval; tracks/weights are the real applied values.
    ============================================================ */
 import type { AppState, Drug } from "../../types";
@@ -21,12 +20,17 @@ function predictLog(drug: Drug, meta: number): LogLine[] {
     { ts: "5", tag: "ok", tagText: "engine", msg: `PBPK solve · mass-balance err <b>${fmt(drug.engineDiagnostics?.massBalanceError)}</b> · Cₘₐₓ <b>${fmt(eng)}</b>` },
     { ts: "6", tag: "info", tagText: "ml", msg: `direct XGBoost Cₘₐₓ <b>${fmt(ml)}</b>` },
     { ts: "7", tag: "ok", tagText: "meta", msg: `${activeTracks}-track geometric blend → Cₘₐₓ <b>${fmt(meta)} mg/L</b> · confidence <b>not calibrated</b>` },
+    ...(drug.primaryCmax?.method === "measured_iv" ? [{
+      ts: "8", tag: "ok" as const, tagText: "human IV", msg: `IV-informed oral Cₘₐₓ <b>${fmt(drug.primaryCmax.mgL)} mg/L</b>`,
+    }] : []),
   ];
 }
 
 export function PredictView({ drug, s, tab, running }: { drug: Drug; s: AppState; tab: number; running: boolean }) {
   const displayed = displayedCmax(drug, s.method);
   const cmax = displayed;
+  const usesIV = s.method === "hybrid" && drug.primaryCmax?.method === "measured_iv";
+  const methodLabel = usesIV ? "IV-informed" : s.method;
   const auc = drug.meta.auc;
   const meta = drug.meta.cmax;
   const engCmax = drug.tracks.engine ?? drug.meta.cmax;
@@ -35,7 +39,7 @@ export function PredictView({ drug, s, tab, running }: { drug: Drug; s: AppState
   const tEnd = drug.curve.t[drug.curve.t.length - 1] || Math.max(drug.meta.thalf * 4, 12);
   // does the headline (meta/ml) diverge from the engine-curve peak?
   const headlineDiffersFromCurve = Math.abs(displayed - engCmax) / Math.max(engCmax, 1e-9) > 0.02;
-  const residualPi = s.method === "hybrid"
+  const residualPi = s.method === "hybrid" && !usesIV
     ? (drug.residualInterval90 ?? drug.cmax90ci)
     : null;
 
@@ -70,16 +74,18 @@ export function PredictView({ drug, s, tab, running }: { drug: Drug; s: AppState
           <div className="figcap">
             <b>FIG.</b> Engine ODE profile for {drug.name} {s.dose} mg {s.route}; the dot marks the engine-track C<sub>max</sub>.{" "}
             {headlineDiffersFromCurve
-              ? <>Dashed line = the <span style={{ fontStyle: "normal" }}>{s.method}</span> C<sub>max</sub> ({fmt(displayed)} mg/L), the production estimate. </>
+              ? <>Dashed line = the <span style={{ fontStyle: "normal" }}>{methodLabel}</span> C<sub>max</sub> ({fmt(displayed)} mg/L). </>
               : null}
-            The Meta band is an empirical development-residual interval. Its observed coverage was 90.9% on the repeatedly used development set; it has no independent calibration guarantee.
+            {residualPi && "The Meta band uses empirical residuals from the development set."}
           </div>
         </div>
         <div className="stack">
           <div className="panel">
-            <h5>Method · {s.method}</h5>
+            <h5>Method · {methodLabel}</h5>
             <p className="note" style={{ margin: 0 }}>
-              {s.method === "hybrid" ? (
+              {usesIV ? (
+                <span><b>IV-informed oral C<sub>max</sub>.</b> The estimate uses reviewed human IV CL and VDss. Structure-only Meta gives {fmt(meta)} mg/L. Its component weights appear below.</span>
+              ) : s.method === "hybrid" ? (
                 <span>
                   <b>Hybrid meta-learner.</b> Geometric blend of {activeWeights.length} active tracks; applied weights below.
                 </span>
@@ -93,6 +99,9 @@ export function PredictView({ drug, s, tab, running }: { drug: Drug; s: AppState
                 </span>
               )}
             </p>
+            {usesIV && drug.measuredIV?.map((r, i) => (
+              <p className="note" key={i}>IV VDss {r.vdss_l_kg} L/kg · CL {r.cl_ml_min_kg} mL/min/kg<br />{r.source}</p>
+            ))}
             <div style={{ marginTop: 12 }}>
               <TrackBars
                 drug={{ tracks: drug.tracks, weights: drug.weights, primaryEnzyme: drug.primaryEnzyme }}

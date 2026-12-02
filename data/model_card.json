@@ -6,6 +6,18 @@
     "canonical_parent_smiles",
     "oral_dose_mg"
   ],
+  "optional_measured_iv": {
+    "input": "Caller-reviewed paired human IV VDss (L/kg) and systemic CL (mL/min/kg) with a source locator and matching full parent InChIKey",
+    "output": "Oral parent Cmax point estimate alongside the structure-only Meta comparison",
+    "interval": null,
+    "development_scaffold_cross_validation": {
+      "n_compounds": 362,
+      "folds": 5,
+      "measured_iv_aafe": 2.11177,
+      "paired_meta_aafe": 3.16032,
+      "source": "data/experiments/cmax_paired_iv_review/iv_result.json"
+    }
+  },
   "intended_use": "screening, ranking, and uncertainty-aware triage",
   "evaluation_context": "retrospective oral Cmax records with heterogeneous dosing, formulations, food states, and populations",
   "unobserved_inputs": [

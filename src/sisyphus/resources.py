@@ -78,7 +78,7 @@ def get_resource_config(profile: str | None = None) -> ResourceConfig:
 
 @lru_cache(maxsize=8)
 def _artifact_provenance_cached(
-    root_str: str, profile: str
+    root_str: str, profile: str, measured_iv: bool
 ) -> tuple[tuple[str, str], ...]:
     root = Path(root_str)
     fixed_paths = (
@@ -105,6 +105,8 @@ def _artifact_provenance_cached(
         "models/adme/xgboost_vdss.meta.json",
     )
     discovered: set[str] = set(fixed_paths)
+    if measured_iv:
+        discovered.add("models/direct_pk/measured_iv_cmax.json")
     for pattern in (
         "data/enzymes/*.json",
         "data/transporters/*.json",
@@ -128,7 +130,9 @@ def _artifact_provenance_cached(
     return tuple(values)
 
 
-def artifact_provenance(profile: str | None = None) -> tuple[tuple[str, str], ...]:
+def artifact_provenance(
+    profile: str | None = None, *, measured_iv: bool = False
+) -> tuple[tuple[str, str], ...]:
     """SHA256 inventory of every external artifact on the primary Cmax path.
 
     The cache key includes the resolved bundle root, preventing provenance from
@@ -136,4 +140,4 @@ def artifact_provenance(profile: str | None = None) -> tuple[tuple[str, str], ..
     """
 
     resources = get_resource_config(profile)
-    return _artifact_provenance_cached(str(resources.root), resources.profile)
+    return _artifact_provenance_cached(str(resources.root), resources.profile, measured_iv)

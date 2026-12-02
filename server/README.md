@@ -16,8 +16,37 @@ final `CmaxPrediction` and the separate coherent `EngineSimulation`.
 `disposition.doseOverAuc0t` is dose divided by the engine's 0–24h AUC, not
 terminal CL/F. A failed or missing engine solve returns `500`.
 
-Scope: only structure-only Cmax prediction is supported live. DDI, TDM, and
-dose recommendation are not part of this API contract.
+### Measured IV inputs
+
+For an oral parent with documented human IV disposition, pass `measured_iv` to
+`POST /predict`. Each record pairs systemic CL in mL/min/kg with steady-state
+VDss in L/kg for the same parent. Check the study, analyte, administration route
+and units before setting `source_verified`. This flag records the caller’s
+review. The API checks the full source InChIKey against the single-component
+input structure. A citation should identify the publication and table or row.
+
+```json
+{
+  "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+  "dose_mg": 100,
+  "measured_iv": [{
+    "parent_inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+    "vdss_l_kg": 0.63,
+    "cl_ml_min_kg": 1.4,
+    "source": "Jia et al., doi:10.1021/acs.jmedchem.5c00340.s001, Lombardo_Trend row 185 (Blanchard and Sawers, 1983)",
+    "source_verified": true
+  }]
+}
+```
+
+Read the selected estimate in `primaryCmax.mgL` and its method in
+`primaryCmax.method`. With reviewed measurements, `meta.cmax` is the
+structure-only comparison, and `measuredIV` records the inputs. The model uses
+the median of the paired log disposition proxies for replicates. The PBPK solve
+supplies the curve, Tmax, AUC and half-life. The IV-informed point has no
+calibrated interval. Omitting `measured_iv` selects the usual Meta estimate.
+The CLI accepts the same array with `sisyphus predict --measured-iv FILE`.
+
 
 ## Run locally
 

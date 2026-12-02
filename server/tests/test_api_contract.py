@@ -59,3 +59,35 @@ def test_predict_reports_24h_exposure_proxy_as_such():
     assert body["disposition"]["doseOverAuc0t"] == pytest.approx(
         body["dose"] / body["meta"]["auc"], rel=1e-5
     )
+
+
+def test_reviewed_iv_selects_oral_point_and_preserves_meta_and_engine():
+    client = TestClient(app)
+    payload = {"smiles": "CCO", "dose_mg": 10}
+    row = dict(
+        parent_inchikey="LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+        vdss_l_kg=1,
+        cl_ml_min_kg=5,
+        source="Synthetic test fixture, row 1",
+        source_verified=True,
+    )
+    baseline = client.post("/predict", json=payload).json()
+    response = client.post("/predict", json={**payload, "measured_iv": [row]})
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["primaryCmax"]["mgL"] == pytest.approx(0.15881503392352878, rel=1e-5)
+    assert result["primaryCmax"]["method"] == result["endpointSources"]["cmax"] == "measured_iv"
+    assert baseline["primaryCmax"]["mgL"] == baseline["meta"]["cmax"]
+    for key in ("meta", "curve", "engineDiagnostics", "tracks", "weights"):
+        assert result[key] == baseline[key]
+    assert result["measuredIV"] == [row]
+    assert all(result[k] is None for k in ("residualInterval90", "parameterInterval90", "cmax90ci"))
+    assert "models/direct_pk/measured_iv_cmax.json" in result["artifactProvenance"]
+
+    for patch in (
+        {"vdss_l_kg": None}, {"cl_ml_min_kg": True}, {"cl_ml_min_kg": -1}, {"source": ""},
+        {"source_verified": False}, {"parent_inchikey": "QUSNBJAOOMFDIB-UHFFFAOYSA-N"},
+        {"cl_l_h": 1}, {"source_verified": 1},
+    ):
+        response = client.post("/predict", json={**payload, "measured_iv": [row | patch]})
+        assert response.status_code in (400, 422), patch
