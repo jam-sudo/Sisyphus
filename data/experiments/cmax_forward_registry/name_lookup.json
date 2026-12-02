@@ -1,0 +1,59 @@
+{
+  "HS-10382": [
+    {
+      "CID": 146458745,
+      "SMILES": "C[C@H](CO)N1C2=C(C=C(C=C2N=C1C(F)F)C(=O)NC3=CC=C(C=C3)OC(F)(F)Cl)C4=CN=CN=C4",
+      "InChIKey": "MTFOIMMCUOJPHL-GFCCVEGCSA-N"
+    }
+  ],
+  "AVAT-121": {
+    "lookup_status": "HTTP Error 404: PUGREST.NotFound"
+  },
+  "cannabidiol": [
+    {
+      "CID": 644019,
+      "SMILES": "CCCCCC1=CC(=C(C(=C1)O)[C@@H]2C=C(CC[C@H]2C(=C)C)C)O",
+      "InChIKey": "QHMBSVQNZZTUGM-ZWKOTPCHSA-N"
+    }
+  ],
+  "IPG1094": {
+    "lookup_status": "HTTP Error 404: PUGREST.NotFound"
+  },
+  "KRP-203": [
+    {
+      "CID": 11155873,
+      "SMILES": "C1=CC=C(C=C1)COC2=CC(=CC=C2)SC3=CC(=C(C=C3)CCC(CO)(CO)N)Cl.Cl",
+      "InChIKey": "MYIFLDFUXIHOCJ-UHFFFAOYSA-N"
+    }
+  ],
+  "ABS-169": {
+    "lookup_status": "HTTP Error 404: PUGREST.NotFound"
+  },
+  "KR25102": {
+    "lookup_status": "HTTP Error 404: PUGREST.NotFound"
+  },
+  "mirtazapine": [
+    {
+      "CID": 4205,
+      "SMILES": "CN1CCN2C(C1)C3=CC=CC=C3CC4=C2N=CC=C4",
+      "InChIKey": "RONZAEMNMFQXRA-UHFFFAOYSA-N"
+    }
+  ],
+  "VNA-318": {
+    "lookup_status": "HTTP Error 404: PUGREST.NotFound"
+  },
+  "engasertib": [
+    {
+      "CID": 68299673,
+      "SMILES": "CCN1C(=O)COC2=C1C=C(C(=N2)C3=CC=C(C=C3)C4(CC(C4)O)N)C5=CC=CC=C5",
+      "InChIKey": "BPHCAPAOSHZYJY-UHFFFAOYSA-N"
+    }
+  ],
+  "letermovir": [
+    {
+      "CID": 45138674,
+      "SMILES": "COC1=C(C=C(C=C1)C(F)(F)F)N2[C@H](C3=C(C(=CC=C3)F)N=C2N4CCN(CC4)C5=CC(=CC=C5)OC)CC(=O)O",
+      "InChIKey": "FWYSMLBETOMXAG-QHCPKHFHSA-N"
+    }
+  ]
+}

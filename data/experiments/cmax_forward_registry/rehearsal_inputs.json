@@ -1,0 +1,12 @@
+[
+  {
+    "id": "NCT07933224",
+    "smiles": "C[C@H](CO)N1C2=C(C=C(C=C2N=C1C(F)F)C(=O)NC3=CC=C(C=C3)OC(F)(F)Cl)C4=CN=CN=C4",
+    "arms": [
+      {
+        "arm": "fasted_160mg",
+        "dose_mg": 160.0
+      }
+    ]
+  }
+]

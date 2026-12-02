@@ -1,0 +1,32 @@
+{
+  "all": {
+    "n": 904,
+    "original": 2.794106620448569,
+    "updated": 2.794038142309161,
+    "comparison": {
+      "aafe_ratio": 0.9999754919375994,
+      "ci95": [
+        0.9998945815076814,
+        1.0000520346025297
+      ],
+      "n_scaffolds": 646,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    }
+  },
+  "unchanged": {
+    "n": 902,
+    "original": 2.7673423412696003,
+    "updated": 2.7672748352226706,
+    "comparison": {
+      "aafe_ratio": 0.9999756061814532,
+      "ci95": [
+        0.9998952084189099,
+        1.0000540934095332
+      ],
+      "n_scaffolds": 645,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    }
+  }
+}

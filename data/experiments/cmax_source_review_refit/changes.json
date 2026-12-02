@@ -1,0 +1,13 @@
+{
+  "pivmecillinam": {
+    "dose_mg": 200, "cmax_ng_ml": 0.112, "original_dose_mg": 200, "original_cmax_ng_ml": 0.11,
+    "evidence": "Table 1 parent row, 112 pg/mL. Mecillinam is measured separately. Nominal study dose retained; this correction restores concentration precision only.",
+    "source": "https://link.springer.com/article/10.1007/s00210-024-03118-3/tables/1"
+  },
+  "phenylephrine": {
+    "dose_mg": 16.4, "cmax_ng_ml": 2.959, "original_dose_mg": 20, "original_cmax_ng_ml": 2.96,
+    "evidence": "Table 1 uses 20 mg phenylephrine hydrochloride and reports 2959 pg/mL parent Cmax. The FDA salt-equivalence statement is 8.2 mg parent per 10 mg hydrochloride, used for dose conversion only.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26267590/",
+    "mass_equivalence": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/212909Orig1s001lbl.pdf"
+  }
+}

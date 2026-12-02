@@ -1,0 +1,120 @@
+{
+  "n": 362,
+  "aafe": {
+    "measured": 2.111769579869842,
+    "structure": 3.150361378354972,
+    "measured_assays": 2.1683507205782644,
+    "assays": 4.099509649758934,
+    "model575": 2.494195507656428,
+    "meta": 3.160321319581603
+  },
+  "folds": [
+    {
+      "n": 73,
+      "aafe": {
+        "measured": 2.1274238879688903,
+        "structure": 3.1251181618963058,
+        "measured_assays": 2.143067269130866,
+        "assays": 4.4413144471551895,
+        "model575": 2.405012124290812,
+        "meta": 3.0850895317460845
+      }
+    },
+    {
+      "n": 83,
+      "aafe": {
+        "measured": 1.9307145656277716,
+        "structure": 2.8604911912339777,
+        "measured_assays": 2.193347687760006,
+        "assays": 3.996845510121278,
+        "model575": 2.3998951552285774,
+        "meta": 2.737226940586217
+      }
+    },
+    {
+      "n": 60,
+      "aafe": {
+        "measured": 2.059587508605646,
+        "structure": 3.2551432176274426,
+        "measured_assays": 1.97760520043781,
+        "assays": 4.877937589167893,
+        "model575": 2.4645019937260404,
+        "meta": 3.4673437224457593
+      }
+    },
+    {
+      "n": 80,
+      "aafe": {
+        "measured": 2.0986185825134265,
+        "structure": 3.112141498309668,
+        "measured_assays": 2.048152798341758,
+        "assays": 3.2616347712545344,
+        "model575": 2.401837429082492,
+        "meta": 3.091327723408325
+      }
+    },
+    {
+      "n": 66,
+      "aafe": {
+        "measured": 2.416691762135462,
+        "structure": 3.535490858061283,
+        "measured_assays": 2.52277575477568,
+        "assays": 4.363494064143217,
+        "model575": 2.8844420705310547,
+        "meta": 3.6712789440289697
+      }
+    }
+  ],
+  "comparisons": {
+    "structure": {
+      "aafe_ratio": 0.670326139210273,
+      "ci95": [
+        0.6176448694942146,
+        0.7264321255586664
+      ],
+      "n_scaffolds": 267,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    },
+    "measured_assays": {
+      "aafe_ratio": 0.9739059091449317,
+      "ci95": [
+        0.9271781308793647,
+        1.027600207630653
+      ],
+      "n_scaffolds": 267,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    },
+    "assays": {
+      "aafe_ratio": 0.5151273591938054,
+      "ci95": [
+        0.46137014783743424,
+        0.5742060648533704
+      ],
+      "n_scaffolds": 267,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    },
+    "model575": {
+      "aafe_ratio": 0.8466736362034756,
+      "ci95": [
+        0.7805800310160989,
+        0.9158669432724432
+      ],
+      "n_scaffolds": 267,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    },
+    "meta": {
+      "aafe_ratio": 0.6682135663817312,
+      "ci95": [
+        0.6015216263395322,
+        0.735312053185507
+      ],
+      "n_scaffolds": 267,
+      "n_bootstrap": 10000,
+      "caveat": "Conditional on these folds and fitted models; not external validation."
+    }
+  }
+}

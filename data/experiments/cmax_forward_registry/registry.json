@@ -1,0 +1,3093 @@
+{
+  "query": "AREA[HealthyVolunteers]Yes AND AREA[Phase]PHASE1 AND AREA[StudyType]INTERVENTIONAL AND AREA[InterventionType]DRUG AND AREA[StudyFirstPostDate]RANGE[2026-11-01, 2026-12-02] AND (oral AND pharmacokinetics)",
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07908641",
+          "briefTitle": "Comparing the Extent to Which Apremilast is Made Available in the Body After Administration as an Extended-release or Immediate-release Formulation"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-02"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Treatment Sequence AB",
+              "description": "Participants will be administered apremilast in the following sequence:\n\nPeriod 1 (treatment A) - apremilast extended-release (XR) oral tablets given once daily (QD).\n\nPeriod 2 (treatment B) - apremilast immediate-release (IR) oral tablets given twice daily(BID)."
+            },
+            {
+              "label": "Treatment Sequence BA",
+              "description": "Participants will be administered apremilast in the following sequence:\n\nPeriod 1 (treatment B) - apremilast IR oral tablets given BID. Period 2 (treatment A) -. apremilast XR oral tablets given QD."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Apremilast XR",
+              "description": "Participants will receive apremilast XR orally."
+            },
+            {
+              "name": "Apremilast IR",
+              "description": "Participants will receive apremilast IR orally ."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Plasma Concentration-time Curve (AUC) from Time Zero extrapolated to Infinity (AUCinf) of Apremilast."
+            },
+            {
+              "measure": "Area Under the Plasma Concentration-time Curve from Time Zero to Time of Last Quantifiable Concentration (AUClast) of Apremilast"
+            },
+            {
+              "measure": "Maximum Observed Plasma Concentration (Cmax) of Apremilast."
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07909070",
+          "briefTitle": "A Study to Investigate the Pharmacokinetics of JMKX003142 in Healthy Participants and Participants With Hepatic Impairment"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-02"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Cohort 1",
+              "description": "Participants with mild hepatic impairment"
+            },
+            {
+              "label": "Cohort 2",
+              "description": "Participants with moderate hepatic impairment"
+            },
+            {
+              "label": "Cohort 3",
+              "description": "Matched participants with normal hepatic function"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "JMKX003142",
+              "description": "Single oral dose of JMKX003142 in participants from all groups"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "PK parameter Cmax"
+            },
+            {
+              "measure": "PK parameters AUC0-t"
+            },
+            {
+              "measure": "PK parameters AUC0-inf"
+            },
+            {
+              "measure": "PK parameters Cmax, u"
+            },
+            {
+              "measure": "PK parameters AUC0-t, u"
+            },
+            {
+              "measure": "PK parameters AUC0-inf, u"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07909837",
+          "briefTitle": "A Phase 1 Clinical Trial of NTQ6179 Tablets in Healthy Volunteers"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-02"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "NTQ6179 (Single Ascending Dose)",
+              "description": "Participants received a single oral dose of NTQ6179 tablets under fasting conditions in 1 of 7 sequential dose cohorts; each cohort comprised 8 participants randomized in a ratio of 6:2 (NTQ6179 : placebo)."
+            },
+            {
+              "label": "NTQ6179 placebo",
+              "description": "Participants received a single oral dose of NTQ6179 placebo tablets under fasting conditions in 1 of 7 sequential dose cohorts; each cohort comprised 8 participants randomized in a ratio of 6:2 (NTQ6179 : placebo)."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "NTQ6179",
+              "description": "NTQ6179 tablets, an oral non-peptide small-molecule somatostatin receptor subtype 2 (SSTR2) agonist, administered orally as a single dose with approximately 240 milliliters (mL) of water under fasting conditions (at least 10 hours of overnight fasting prior to dosing)."
+            },
+            {
+              "name": "NTQ6179 placebo",
+              "description": "NTQ6179 placebo tablets administered orally as a single dose with approximately 240 milliliters (mL) of water under fasting conditions (at least 10 hours of overnight fasting prior to dosing)."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Incidence of treatment-emergent adverse events (TEAEs), treatment-related TEAEs (TRAEs), and serious adverse events (SAEs)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07912827",
+          "briefTitle": "Bioequivalence Study Between YHP2508A and YHR2601 in Healthy Subjects"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-03"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "A(RTRT)",
+              "description": "22 subjects, Cross-over, Single dose YHR2601 on period 1 and 3, Single dose of YHP2508A on period 2 and 4."
+            },
+            {
+              "label": "B(TRTR)",
+              "description": "22 subjects, Cross-over, Single dose YHP2508A on period 1 and 3, Single dose of YHR2601 on period 2 and 4."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "YHP2508A",
+              "description": "Test Drug"
+            },
+            {
+              "name": "YHR2601",
+              "description": "Comparator drug"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area under the plasma drug concentration-time curve [AUCt]"
+            },
+            {
+              "measure": "Maximum plasma concentration [Cmax]"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07912840",
+          "briefTitle": "Bioequivalence Study Between YHP2508B and YHR2602 in Healthy Subjects"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-03"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "A(RTRT)",
+              "description": "22 subjects, Cross-over, Single dose YHR2602 on period 1 and 3, Single dose of YHP2508B on period 2 and 4."
+            },
+            {
+              "label": "B(TRTR)",
+              "description": "22 subjects, Cross-over, Single dose YHP2508B on period 1 and 3, Single dose of YHR2602 on period 2 and 4."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "YHP2508B",
+              "description": "Test drug"
+            },
+            {
+              "name": "YHR2602",
+              "description": "Comparator drug"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area under the plasma drug concentration-time curve [AUCt]"
+            },
+            {
+              "measure": "Maximum plasma concentration [Cmax]"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07915011",
+          "briefTitle": "Investigation of Pharmacokinetics, Safety of HSK31858 in Subjects With Renal Impairment"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-04"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Treatment group A",
+              "description": "Subjects with mild renal impairment"
+            },
+            {
+              "label": "Treatment group B",
+              "description": "Subjects with moderate renal impairment"
+            },
+            {
+              "label": "Treatment group C",
+              "description": "Subjects with severe renal impairment"
+            },
+            {
+              "label": "Treatment group D",
+              "description": "Subjects with normal renal function"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "HSK31858 tablets",
+              "description": "oral"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Cmax"
+            },
+            {
+              "measure": "AUC0-t"
+            },
+            {
+              "measure": "AUC0-\u221e"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07915947",
+          "briefTitle": "LTG-321 - Itraconazole Drug-drug Interaction (DDI) Study"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-04"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "LTG-321 Alone"
+            },
+            {
+              "label": "LTG-321 Plus Itraconazole"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "LTG-321",
+              "description": "LTG-321 is a novel, orally bioavailable, small molecule NaV1.8 inhibitor being developed as a non-opioid analgesic product"
+            },
+            {
+              "name": "Itraconazole (200 mg)",
+              "description": "Itraconazole is a known strong CYP3A inhibitor"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Plasma Concentration-Time Curve From Time Zero to the Last Measurable Concentration (AUC0-last) of LTG-321 and Its Metabolite(s)"
+            },
+            {
+              "measure": "Maximum Observed Plasma Concentration (Cmax) of LTG-321 and Its Metabolite(s)"
+            },
+            {
+              "measure": "Terminal Elimination Half-Life (T1/2) of LTG-321 and Its Metabolite(s)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07918469",
+          "briefTitle": "A Clinical Study to Assess the Safety, Tolerability and Pharmacokinetics of Orally Administered Cannabidiol Capsules (AVAT-121) and Epidyolex\u00ae in Healthy Adults"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-05"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Part A- Single ascending doses of AVAT-121."
+            },
+            {
+              "label": "Part B - Relative Bioavailability and Food Effect Evaluation"
+            },
+            {
+              "label": "Part C - Multiple ascending doses of AVAT-121"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "AVAT-121",
+              "description": "12 participants will receive single ascending doses of AVAT-121 (200 mg, 400 mg, and 800 mg).\n\nRoute of administration: Oral"
+            },
+            {
+              "name": "AVAT-121 and Epidyolex\u00ae",
+              "description": "12 participants will receive single doses of 600 mg AVAT-121 and 600mg Epidyolex\u00ae under both fed and fasted conditions.\n\nRoute of administration: Oral"
+            },
+            {
+              "name": "AVAT-121",
+              "description": "20 participants (12 non-Japanese and 8 Japanese) will receive AVAT-121 administered under fed conditions using a multiple-dose titration regimen of 200 mg twice daily for 2 days (400mg/day), followed by 400 mg twice daily for 2 days (800mg/day), followed by 600 mg twice daily for 6 days(1200mg/day).\n\nRoute of administration: Oral"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Incidence of TEAEs (Part A)"
+            },
+            {
+              "measure": "Incidence of TEAEs (Part B)"
+            },
+            {
+              "measure": "Incidence of TEAEs (Part C)"
+            },
+            {
+              "measure": "Incidence of SAEs (Part A)"
+            },
+            {
+              "measure": "Incidence of SAEs (Part B)"
+            },
+            {
+              "measure": "Incidence of SAEs (Part C)"
+            },
+            {
+              "measure": "Number of participants with abnormal vital signs (Part A)"
+            },
+            {
+              "measure": "Number of participants with abnormal vital signs (Part B)"
+            },
+            {
+              "measure": "Number of participants with abnormal vital signs (Part C)"
+            },
+            {
+              "measure": "Number of participants with abnormal Physical examination findings (Part A)"
+            },
+            {
+              "measure": "Number of participants with abnormal Physical examination findings (Part B)"
+            },
+            {
+              "measure": "Number of participants with abnormal Physical examination findings (part C)"
+            },
+            {
+              "measure": "Number of participants with abnormal laboratory tests results (Part A)"
+            },
+            {
+              "measure": "Number of participants with abnormal laboratory tests results (Part B)"
+            },
+            {
+              "measure": "Number of participants with abnormal laboratory tests results (Part C)"
+            },
+            {
+              "measure": "Number of participants with abnormal ECG readings (Part A)"
+            },
+            {
+              "measure": "Number of participants with abnormal ECG readings (Part B)"
+            },
+            {
+              "measure": "Number of participants with abnormal ECG readings (Part C)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07918859",
+          "briefTitle": "A Study of Imlunestrant (LY3484356) in Healthy Female Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-05"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Imlunestrant Test Formulation (Part A)",
+              "description": "Imlunestrant Test Formulation given orally"
+            },
+            {
+              "label": "Imlunestrant Reference Formulation (Part A)",
+              "description": "Imlunestrant Reference Formulation given orally"
+            },
+            {
+              "label": "Imlunestrant Test Formulation (Part B)",
+              "description": "Imlunestrant Test Formulation given orally"
+            },
+            {
+              "label": "Imlunestrant Reference Formulation (Part B)",
+              "description": "Imlunestrant Reference Formulation given orally"
+            },
+            {
+              "label": "Imlunestrant Reference Formulation - Fasted State (Part C)",
+              "description": "Imlunestrant Reference Formulation given orally in fasted state"
+            },
+            {
+              "label": "Imlunestrant Test Formulation - Fed State (Part C)",
+              "description": "Imlunestrant Test Formulation 1 or 2 as determined in Part A given orally in fed state."
+            },
+            {
+              "label": "Imlunestrant Reference and Test Formulation (Part D)",
+              "description": "Imlunestrant Test Formulation + Omeprazole given orally"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Imlunestrant (Test)",
+              "description": "Administered orally"
+            },
+            {
+              "name": "Imlunestrant (Reference)",
+              "description": "Administered orally"
+            },
+            {
+              "name": "Omeprazole",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Pharmacokinetics (PK): Maximum Concentration (Cmax) of Imlunestrant (Freebase)"
+            },
+            {
+              "measure": "2. PK: Area Under the Concentration Versus Time Curve (AUC) of Imlunestrant (Freebase)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07919028",
+          "briefTitle": "A Clinical Trial of MK-7602 in Healthy Volunteers (MK-7602-006)"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-05"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Period 1: MK-7602",
+              "description": "Participants will receive an oral dose of MK-7602 once daily on Days 1, 2, and 3 of Period 1."
+            },
+            {
+              "label": "Period 2: MK-7602 + Pyronaridine",
+              "description": "Participants will receive oral doses of MK-7602 and pyronaridine once daily on Days 1, 2, and 3 of Period 2."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "MK-7602",
+              "description": "Oral administration"
+            },
+            {
+              "name": "Pyronaridine",
+              "description": "Oral administration"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Curve From Time 0 to the Next Dosing Interval (AUC0-tau) of MK-7602"
+            },
+            {
+              "measure": "Maximum Plasma Concentration (Cmax) of MK-7602"
+            },
+            {
+              "measure": "Number of Participants Who Experience an Adverse Event (AE)"
+            },
+            {
+              "measure": "Number of Participants Who Discontinue Study Intervention Due to an AE"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07920783",
+          "briefTitle": "A Phase I Study of GLR2053 Tablets in Chinese Healthy Adult Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-06"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "GLR2053 Tablets",
+              "description": "Each participant receives either a single oral dose (SAD) or multiple oral doses (MAD) of GLR2053."
+            },
+            {
+              "label": "Placebo",
+              "description": "Each participant receives either a single oral dose (SAD) or multiple oral doses (MAD) of matched placebo."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "GLR2053 Tablets",
+              "description": "Each participant receives either a single oral dose (SAD) or multiple oral doses (MAD) of GLR2053."
+            },
+            {
+              "name": "Placebo",
+              "description": "Each participant receives either a single oral dose (SAD) or multiple oral doses (MAD) of matched placebo."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "The incidence of adverse events (AEs)"
+            },
+            {
+              "measure": "The incidence of serious adverse events (SAEs)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07922070",
+          "briefTitle": "A Bioequivalence Study of Olanzapine Samidofen Tablets in Healthy Subjects Under Fasting Conditions."
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-06"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Group A:Test (T)-Reference (R)"
+            },
+            {
+              "label": "Group B: Reference (R)-Test (T)"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Test Olanzapine Samidofen Tablets",
+              "description": "The Olanzapine Samidofen Tablets, with a specification of 5 mg olanzapine and 10 mg samidofen per tablet (abbreviated as 5mg/10mg; the actual product information shall prevail), were manufactured and supplied by Qilu Pharmaceutical Co., Ltd."
+            },
+            {
+              "name": "reference (LYBALVI\u00ae) Olanzapine Samidofen Tablets",
+              "description": "Olanzapine Samidofen Tablets (Brand Name: LYBALVI\u00ae), with a specification of 5 mg olanzapine and 10 mg samidofen per tablet (abbreviated as 5mg/10mg; the actual product information shall prevail), is marketed by Alkermes, Inc., and was supplied by Qilu Pharmaceutical Co., Ltd."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Peak plasma concentration (Cmax)"
+            },
+            {
+              "measure": "the area under the concentration-time curve (AUC0-t )"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07922174",
+          "briefTitle": "A Clinical Trial of MK-6916 in Participants With Moderate and Severe Kidney Disease Compared to Healthy Controls (MK-6916-013)"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-06"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Panel A: Severe Renal Impairment",
+              "description": "Participants with severe renal impairment will receive multiple doses of MK-6916 on Days 1-15 and a single oral dose on Day 16 under fasting conditions."
+            },
+            {
+              "label": "Panel B: Moderate Renal Impairment",
+              "description": "Participants with moderate renal impairment will receive multiple doses of MK-6916 on Days 1-15 and a single oral dose on Day 16 under fasting conditions."
+            },
+            {
+              "label": "Panel C: Healthy",
+              "description": "Healthy participants will receive multiple doses of MK-6916 on Days 1-15 and a single oral dose on Day 16 under fasting conditions."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "MK-6916",
+              "description": "Oral tablet"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Concentration-Time Curve from Time 0 to 12 Hours (AUC0-12) of MK-6916 on Day 16"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07922538",
+          "briefTitle": "Human Bioequivalence Study of Letermovir Tablets"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-06"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Generic Letermovir Tablet"
+            },
+            {
+              "label": "Prevymis"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Generic Letermovir Tablet",
+              "description": "Dometovir tablets produced domestically, with a specification of 240 mg per tablet, for oral administration, single dose administration. 240 mg (1 tablet), taken with 240 mL of warm water on an empty stomach."
+            },
+            {
+              "name": "Prevymis\u00ae",
+              "description": "Import the product Prethemis Tablets (trade name: PREVYMIS\u00ae), with a specification of 240 mg per tablet, for oral administration, single dose, 240 mg (1 tablet), taken with 240 mL of warm water on an empty stomach."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum Observed Plasma Concentration (Cmax) of Letermovir"
+            },
+            {
+              "measure": "AUC0-t of Letermovir"
+            },
+            {
+              "measure": "AUC0-inf of Letermovir"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07922798",
+          "briefTitle": "A Study of the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Food Effect of UBT48128 Tablets in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-06"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "UBT48128",
+              "description": "Ascending single doses - 6 dose levels"
+            },
+            {
+              "label": "Placebo",
+              "description": "Ascending single doses - 6 dose levels"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "UBT48128",
+              "description": "Administered orally"
+            },
+            {
+              "name": "Placebo",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "incidence of adverse events (AEs), adverse drug reactions (ADRs), serious adverse events (SAEs), etc,.."
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07924397",
+          "briefTitle": "A Study to Assess IG001643 in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-09"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "IG001643 Single Ascending Doses (SAD)",
+              "description": "Oral administration of IG001643"
+            },
+            {
+              "label": "Placebo Single Ascending Doses (SAD)",
+              "description": "Oral administration of IG001643's matching placebo"
+            },
+            {
+              "label": "IG001643 Multiple Ascending Doses (MAD)",
+              "description": "Oral administration of IG001643"
+            },
+            {
+              "label": "Placebo Multiple Ascending Doses (MAD)",
+              "description": "Oral administration of IG001643's matching placebo"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "IG001643",
+              "description": "IG001643 oral dosage forms"
+            },
+            {
+              "name": "Placebo",
+              "description": "Placebo for oral dosage forms"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Incidence of treatment-emergent adverse events (TEAEs) with IG001643"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07924930",
+          "briefTitle": "A Study of Tersolisib (LY4064809) in Participants With Kidney Impairment Compared With Participants With Normal Kidney Function"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-09"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Tersolisib Group 1 (Normal Renal Function)",
+              "description": "Tersolisib administered orally to participants with normal renal function"
+            },
+            {
+              "label": "Tersolisib Group 2 (Severe Renal Impairment)",
+              "description": "Tersolisib administered orally to participants with severe renal impairment"
+            },
+            {
+              "label": "Tersolisib Group 3 (Moderate Renal Impairment, Optional)",
+              "description": "Tersolisib administered orally to participants with moderate renal impairment"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Tersolisib",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Pharmacokinetics (PK): Maximum Concentration (Cmax) of Tersolisib"
+            },
+            {
+              "measure": "PK: Area Under the Concentration Versus Time Curve (AUC) of Tersolisib"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07930312",
+          "briefTitle": "A Study to Evaluate the Safety, Pharmacokinetics, and Pharmacodynamics of WIF-2402 in Healthy Adults"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-12"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "WIF-2402ESO"
+            },
+            {
+              "label": "WIF-2402Placebo"
+            },
+            {
+              "label": "WIF-2402"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "WIF-2402",
+              "description": "WIF-2402 will be given by mouth as a single dose or multiple doses, with the dose increased step by step"
+            },
+            {
+              "name": "WIF-2402Placebo",
+              "description": "A placebo that looks the same as WIF-2402 but contains no active drug."
+            },
+            {
+              "name": "WIF-2402ESO",
+              "description": "An approved medicine used as an active comparator."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants With Treatment-Emergent Adverse Events"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07933224",
+          "briefTitle": "A Phase I Study to Evaluate the Effect of Food on the Pharmacokinetics of HS-10382 Tablets in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-12"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "HS-10382 (fasting, fed)",
+              "description": "On the morning of the dosing day, a blank blood sample will be collected, after which participants will receive a single oral dose of HS-10382 tablets 160 mg under fasting conditions or after a high-fat/ low-fat meal according to their assigned dosing sequence group."
+            },
+            {
+              "label": "HS-10382 (fed, fasting)",
+              "description": "On the morning of the dosing day, a blank blood sample will be collected, after which participants will receive a single oral dose of HS-10382 tablets 160 mg under fasting conditions or after a high-fat/ low-fat meal according to their assigned dosing sequence group."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "HS-10382",
+              "description": "Drug: HS-10382 Comes in 40 mg tablets and taken orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Evaluation of PK parameters of HS-10382: Cmax"
+            },
+            {
+              "measure": "Evaluation of PK parameters of HS-10382: AUC0-t"
+            },
+            {
+              "measure": "Evaluation of PK parameters of HS-10382: AUC0-\u221e"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07933848",
+          "briefTitle": "A Study to Learn About the Study Medicine Called Prifetrastat in People With Renal Impairment"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-12"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Moderate Renal Impairment (Cohort 1)",
+              "description": "Prifetrastat administered by mouth as a single dose in participants with moderate renal impairment (eGFR = 30-59 mL/min)."
+            },
+            {
+              "label": "Severe Renal Impairment (Cohort 2)",
+              "description": "Prifetrastat administered by mouth as a single dose in participants with severe renal impairment (eGFR \\< 30 mL/min)."
+            },
+            {
+              "label": "Normal Renal Function (Cohort 3)",
+              "description": "Prifetrastat administered by mouth as a single dose in participants with normal renal function (eGFR \u2265 90 mL/min)."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Prifetrastat",
+              "description": "Prifetrastat administered by mouth as a single dose."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Curve From Time Zero to Extrapolated Infinite Time (AUCinf) of Prifetrastat"
+            },
+            {
+              "measure": "Maximum Observed Plasma Concentration (Cmax) of Prifetrastat"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07934069",
+          "briefTitle": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics and Food Effect of BON-107 in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-12"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Part A: Single Ascending Doses (SAD) of BON-107",
+              "description": "Sequential cohorts of healthy participants will receive a single dose of BON-107 at increasing dose levels."
+            },
+            {
+              "label": "Part A: Placebo",
+              "description": "Sequential cohorts of healthy participants will receive a single dose of matching placebo."
+            },
+            {
+              "label": "Part B: Multiple Ascending Doses (MAD) of BON-107",
+              "description": "Sequential cohorts of healthy participants will receive multiple doses of BON-107 at increasing dose levels."
+            },
+            {
+              "label": "Part B: Placebo",
+              "description": "Sequential cohorts of healthy participants will receive multiple doses of matching placebo."
+            },
+            {
+              "label": "Part C: Food Effect of BON-107",
+              "description": "Healthy participants will take BON-107 in a fed and fasted state, with a washout period between."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "BON-107",
+              "description": "Administered orally."
+            },
+            {
+              "name": "Placebo",
+              "description": "Administered orally."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants with Adverse Events"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Change from Baseline in Clinical Laboratory Tests"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Change from Baseline in Vital Signs"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Change from Baseline in Electrocardiogram Cardiac Conduction Intervals"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07934719",
+          "briefTitle": "Mass Balance and Absolute Bioavailability of [14C]-VH4011499"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "VH4011499 Cohort 1",
+              "description": "Participants will receive a single oral dose of VH4011499, followed by a single intravenous (iv) microtracer dose of \\[14C\\]-VH4011499."
+            },
+            {
+              "label": "VH4011499 Cohort 2",
+              "description": "Participants will receive a single oral dose of \\[14C\\]-VH4011499."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "VH4011499",
+              "description": "VH4011499 will be administered orally."
+            },
+            {
+              "name": "[14C]-VH4011499 (IV)",
+              "description": "\\[14C\\]-VH4011499 will be administered as an iv infusion."
+            },
+            {
+              "name": "[14C]-VH4011499 (oral)",
+              "description": "\\[14C\\]-VH4011499 will be administered orally."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Total Radioactivity (TRA) of the Cumulative Amount of Drug Excreted in Urine (Ae urine)"
+            },
+            {
+              "measure": "TRA of the Cumulative Amount of Drug Excreted in Feces (Ae feces)"
+            },
+            {
+              "measure": "Cohort 2 Only: TRA of the Cumulative Amount of Drug Excreted in Vomitus (Ae vomit)"
+            },
+            {
+              "measure": "TRA of the Total Amount of Drug Excreted (Ae total)"
+            },
+            {
+              "measure": "Fraction of the Administered Radiolabeled Dose Excreted in Urine (fe urine) as Total Drug Related Material"
+            },
+            {
+              "measure": "Cohort 2 Only: Fraction of the Administered Radiolabeled Dose Excreted in Feces (fe feces) as Total Drug Related Material"
+            },
+            {
+              "measure": "Cohort 2 Only: Fraction of the Administered Radiolabeled Dose Excreted in Vomitus (fe vomit) as Total Drug Related Material"
+            },
+            {
+              "measure": "Fraction of the Administered Radiolabeled Dose Excreted in Urine, Feces, and Vomitus (fe total) as Total Drug Related Material"
+            },
+            {
+              "measure": "Maximum Observed Plasma Concentration (Cmax) of VH4011499"
+            },
+            {
+              "measure": "Time to Attain Cmax (tmax) of VH4011499"
+            },
+            {
+              "measure": "Area Under the Plasma Concentration-time Curve From Time Zero to the Last Quantifiable Concentration (AUC0-t) of VH4011499"
+            },
+            {
+              "measure": "Area Under the Plasma Concentration-time Curve From Time 0 to Infinity (AUC0-inf) of VH4011499"
+            },
+            {
+              "measure": "Cohort 1 Only: Cmax of [14C]-VH4011499"
+            },
+            {
+              "measure": "Cohort 1 Only: Tmax of [14C]-VH4011499"
+            },
+            {
+              "measure": "Cohort 1 Only: AUC0-t of [14C]-VH4011499"
+            },
+            {
+              "measure": "Cohort 1 Only: AUC0-inf of [14C]-VH4011499"
+            },
+            {
+              "measure": "Cmax of TRA in Plasma"
+            },
+            {
+              "measure": "Tmax of TRA in Plasma"
+            },
+            {
+              "measure": "AUC0-t of TRA in Plasma"
+            },
+            {
+              "measure": "AUC0-inf of TRA in Plasma"
+            },
+            {
+              "measure": "Cmax of TRA in Whole Blood"
+            },
+            {
+              "measure": "Tmax of TRA in Whole Blood"
+            },
+            {
+              "measure": "AUC0-t of TRA in Whole Blood"
+            },
+            {
+              "measure": "AUC0-inf of TRA in Whole Blood"
+            },
+            {
+              "measure": "Whole Blood-to-plasma Ratio of TRA"
+            },
+            {
+              "measure": "Cohort 2 Only: Ae urine of VH4011499"
+            },
+            {
+              "measure": "Cohort 2 Only: fe urine of VH4011499"
+            },
+            {
+              "measure": "Cohort 2 Only: Renal clearance (CLR) of VH4011499"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07935291",
+          "briefTitle": "Study of IPG1094 Tablets in Chinese Healthy Adults and Obese Adults"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Part-A-100 mg Cohort",
+              "description": "Drug: IPG1094 Tablet 100 mg\uff0csingle oral dose, fasted condition\uff1bDrug: Matching Placebo Tablet\uff0csingle oral dose, fasted condition"
+            },
+            {
+              "label": "Part-A-300 mg Cohort",
+              "description": "Drug: IPG1094 Tablet 300 mg\uff0csingle oral dose, fasted condition\uff1bDrug: Matching Placebo Tablet\uff0csingle oral dose, fasted condition"
+            },
+            {
+              "label": "Part-B1-50 mg QD Cohort",
+              "description": "Drug: IPG1094 Tablet 50 mg QD, post-meal for 10 days\uff1bDrug: Matching Placebo Tablet QD, post-meal for 10 days"
+            },
+            {
+              "label": "Part-B2-100 mg QD Cohort",
+              "description": "Drug: IPG1094 Tablet 100 mg QD, post-meal for 10 days\uff1bDrug: Matching Placebo Tablet QD, post-meal for 10 days"
+            },
+            {
+              "label": "Part-B3-200 mg QD Cohort",
+              "description": "Drug: IPG1094 Tablet 200 mg QD, post-meal for 10 days\uff1bDrug: Matching Placebo Tablet QD, post-meal for 10 days"
+            },
+            {
+              "label": "Part-B4-100 mg BID Optional Cohort\uff08optional, depends on safety/PK data\uff09",
+              "description": "Drug: IPG1094 Tablet 100 mg BID post-meal\uff1bDrug: Matching Placebo Tablet BID post-meal"
+            },
+            {
+              "label": "Part-C1-100 mg QD Obese Cohort",
+              "description": "Drug: IPG1094 Tablet 100 mg QD post-meal for 28 days\uff1bDrug: Matching Placebo Tablet QD post-meal for 28 days"
+            },
+            {
+              "label": "Part-C2-200 mg QD Obese Cohort",
+              "description": "Drug: IPG1094 Tablet 200 mg QD post-meal for 28 days\uff1bDrug: Matching Placebo Tablet QD post-meal for 28 days"
+            },
+            {
+              "label": "Part-C3-300 mg QD Obese Cohort",
+              "description": "Drug: IPG1094 Tablet 300 mg QD post-meal for 90 days\uff1bDrug: Matching Placebo Tablet QD post-meal for 90 days"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "IPG1094 Tablet and matching Placebo",
+              "description": "IPG1094 tablet is a macrophage migration inhibitory factor(MIF) modulator tablet; matching placebo identical in appearance, dosage form and number of tablets.\n\nPart A: single oral dose under fasting condition. Part B: multiple oral doses after standard meal; B1-B3 QD \u00d710 d; optional B4: BID \u00d79 d, morning dose only on Day10.\n\nPart C: obese participants take drug after standard breakfast; C1/C2 28-day QD; C3 90-day QD; D-1-D10 in-hospital; subsequent home administration."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Part A: Maximum Observed Plasma Concentration (Cmax) of IPG1094 after single dose"
+            },
+            {
+              "measure": "Part A: Time to Maximum Plasma Concentration (Tmax) of IPG1094 after single dose"
+            },
+            {
+              "measure": "Part A: Terminal Elimination Half-life (t1/2) of IPG1094 after single dose"
+            },
+            {
+              "measure": "Part A: Area Under the Plasma Concentration-Time Curve From Time Zero to Last Quantifiable Concentration (AUC0-t) of IPG1094 in Part A"
+            },
+            {
+              "measure": "Part A: Area Under the Plasma Concentration-Time Curve From Time Zero to Infinity (AUC0-inf) of IPG1094 in Part A"
+            },
+            {
+              "measure": "Part A: Apparent Oral Clearance (CL/F) of IPG1094 in Part A"
+            },
+            {
+              "measure": "Steady-State Maximum Observed Plasma Concentration (Css,max) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Time to Steady-State Maximum Plasma Concentration (Tss,max) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Area Under the Plasma Concentration-Time Curve Over One Dosing Interval at Steady State (AUC0-\u03c4) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Steady-State Apparent Oral Clearance (CLss/F) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Accumulation Index Based on AUC (Rac,AUC) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Accumulation Index Based on Cmax (Rac,Cmax) of IPG1094 in Part B"
+            },
+            {
+              "measure": "Safety indicators\uff1aadverse event"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07935564",
+          "briefTitle": "A Study to Assess the Adverse Events and How Oral ABBV-1606 Moves Through the Body of Healthy Adult Participants."
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "ABBV-1606 or Placebo Group 1",
+              "description": "Participants will receive a single oral dose of ABBV-1606 or placebo group 1 on day 1."
+            },
+            {
+              "label": "ABBV-1606 or Placebo Group 2",
+              "description": "Participants will receive a single oral dose of ABBV-1606 or placebo group 2 on day 1."
+            },
+            {
+              "label": "ABBV-1606 or Placebo Group 3",
+              "description": "Participants will receive a single oral dose of ABBV-1606 or placebo group 3 on day 1."
+            },
+            {
+              "label": "ABBV-1606 or Placebo Group 4",
+              "description": "Participants will receive a single oral dose of ABBV-1606 or placebo group 4 on day 1."
+            },
+            {
+              "label": "ABBV-1606 or Placebo Group 5",
+              "description": "Participants will receive a single oral dose of ABBV-1606 or placebo group 5 on day 1."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "ABBV-1606",
+              "description": "Oral Solution"
+            },
+            {
+              "name": "Placebo",
+              "description": "Oral Solution"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants Experiencing Adverse Events"
+            },
+            {
+              "measure": "Maximum observed plasma concentration (Cmax) of ABBV-1606"
+            },
+            {
+              "measure": "Time to maximum observed plasma concentration (Cmax) (Tmax) of ABBV-1606"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time 0 until the last measurable concentration (AUCt) of ABBV-1606"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time 0 to infinity (AUCinf) of ABBV-1606"
+            },
+            {
+              "measure": "Apparent terminal phase elimination constant (\u03b2) of ABBV-1606"
+            },
+            {
+              "measure": "Terminal Phase Elimination Half-Life (t1/2) of ABBV-1606"
+            },
+            {
+              "measure": "Apparent clearance (CL/F) of ABBV-1606"
+            },
+            {
+              "measure": "Apparent volume of distribution (Vz/F) of ABBV-1606"
+            },
+            {
+              "measure": "Dose Normalized Cmax of ABBV-1606"
+            },
+            {
+              "measure": "Dose Normalized AUC of ABBV-1606"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07936058",
+          "briefTitle": "A Phase I Study to Evaluate the Food Effect on Ecnoglutide Tablet"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "F1",
+              "description": "Day 1 to Day 14: Fast overnight for at least 10 hours before each dose, and take the tablet with 240 mL of plain water. No food intake is allowed within 4h after dose administration."
+            },
+            {
+              "label": "F2",
+              "description": "Day 1 to Day 13: take breakfast within 30min before each dose, and then take the tablet with 240 mL of plain water. No food intake is allowed within 4h after dose administration.\n\nDay 14: take breakfast with high fat and high calorie"
+            },
+            {
+              "label": "T1",
+              "description": "Day 1 to Day 14: fast after 30min of dosing"
+            },
+            {
+              "label": "T2",
+              "description": "Day 1 to Day 14: fast after 60min of dosing"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Dose 1",
+              "description": "oral, once daily for 7 days"
+            },
+            {
+              "name": "Dose 2",
+              "description": "oral, once daily for 7 days"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum concentration"
+            },
+            {
+              "measure": "Minimum concentration"
+            },
+            {
+              "measure": "Area under the curve from time 0 to infinity"
+            },
+            {
+              "measure": "Area under the curve from time 0 to 24h"
+            },
+            {
+              "measure": "Area under the curve from time 0 to last quantifiable time point"
+            },
+            {
+              "measure": "Time to reach maximum concentration"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07936565",
+          "briefTitle": "PBPK Modeling and Clinical Validation of Mirtazapine in the Vietnamese Population: Integration of Bioequivalence Data and Evaluation of the Impact of Physiological and Metabolic Variability"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "TR Sequence",
+              "description": "Participants will receive a single oral dose of Opemirol 15 (test formulation) in Period 1, followed by Mirtazapine Sandoz 15 mg (reference formulation) in Period 2, with a washout period of at least 21 days."
+            },
+            {
+              "label": "RT Sequence",
+              "description": "Participants will receive a single oral dose of Mirtazapine Sandoz 15 mg (reference formulation) in Period 1, followed by Opemirol 15 (test formulation) in Period 2, with a washout period of at least 21 days."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Mirtazapine (Opemirol 15)",
+              "description": "Opemirol 15 is a film-coated tablet containing 15 mg of mirtazapine, manufactured by OPV Pharmaceuticals, Vietnam. A single 15 mg dose will be administered orally under fasting conditions in Period 1 or Period 2 according to the randomized treatment sequence. The two treatment periods will be separated by a washout interval of at least 21 days."
+            },
+            {
+              "name": "Mirtazapine (Sandoz 15 mg)",
+              "description": "Mirtazapine Sandoz 15 mg is a film-coated tablet containing 15 mg of mirtazapine, manufactured by Salutas Pharma GmbH, Germany. A single 15 mg dose will be administered orally under fasting conditions in Period 1 or Period 2 according to the randomized treatment sequence. The two treatment periods will be separated by a washout interval of at least 21 days."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum Plasma Concentration (Cmax) of Mirtazapine"
+            },
+            {
+              "measure": "Area Under the Concentration-Time Curve (AUC0-72) of Mirtazapine"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07937046",
+          "briefTitle": "Single and Multiple Ascending Dose Study of KRP-203 in Healthy Japanese Adults"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-13"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "0.3 mg KRP-203 single dose",
+              "description": "Once under the fasting conditions"
+            },
+            {
+              "label": "1.0 mg KRP-203 single dose",
+              "description": "Once under the fasting conditions"
+            },
+            {
+              "label": "2.0 mg KRP-203 single dose",
+              "description": "Once under the fasting conditions"
+            },
+            {
+              "label": "3.0 mg KRP-203 single dose",
+              "description": "Once under the fasting conditions"
+            },
+            {
+              "label": "1.2 mg KRP-203",
+              "description": "Once under the fasting conditions on Day 1 Once after breakfast on Days 2 to 28 (for 28 days in total)"
+            },
+            {
+              "label": "2.0 mg KRP-203",
+              "description": "Once under the fasting conditions on Day 1 Once after breakfast on Days 2 to 28 (for 28 days in total)"
+            },
+            {
+              "label": "Placebo Comparator 1",
+              "description": "Healthy participants randomized to placebo within each multiple-dose group (3 per group, 2 groups) received placebo orally on Day -1 and once daily for 28 days."
+            },
+            {
+              "label": "Placebo Comparator 2",
+              "description": "Healthy participants randomized to placebo within each single-dose group (2 per group, 4 groups) received a single oral dose of placebo on Day -1 and on Day 1."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "KRP-203"
+            },
+            {
+              "name": "Placebo"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants With Adverse Events (AEs) (symptoms and signs, physical examinations, ECG, and laboratory tests)"
+            },
+            {
+              "measure": "Number of Participants With Adverse Drug Reactions (ADRs) (symptoms and signs, physical examinations, ECG, and laboratory tests)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07939087",
+          "briefTitle": "A Study to Evaluate the Pharmacokinetics and Safety Between HIP2604 and RLD2606 in Healthy Volunteers"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-16"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Arm A"
+            },
+            {
+              "label": "Arm B"
+            },
+            {
+              "label": "Arm C"
+            },
+            {
+              "label": "Arm D"
+            },
+            {
+              "label": "Arm E"
+            },
+            {
+              "label": "Arm F"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "RLD2606",
+              "description": "Take 1 tablet once per period"
+            },
+            {
+              "name": "HIP2604 1",
+              "description": "Take 1 tablet once per period"
+            },
+            {
+              "name": "HIP2604 2",
+              "description": "Take 1 tablet once per period"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "AUCt"
+            },
+            {
+              "measure": "Cmax"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07939867",
+          "briefTitle": "Pharmacokinetics of Engasertib in Participants With and Without Hepatic Impairment"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-16"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Cohort 1: No Hepatic Impairment",
+              "description": "Participants without hepatic impairment will take a single oral dose of engasertib 40 mg."
+            },
+            {
+              "label": "Cohort 2: Mild Hepatic Impairment",
+              "description": "Participants with mild hepatic impairment will take a single oral dose of engasertib 40 mg."
+            },
+            {
+              "label": "Cohort 3: Moderate Hepatic Impairment",
+              "description": "Participants with moderate hepatic impairment will take a single oral dose of engasertib 40 mg."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Engasertib",
+              "description": "Engasertib will be taken orally as capsules."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area Under the Concentration-time Curve (AUC) from Zero to the Last Quantifiable Concentration (AUC0-tlast) of Engasertib"
+            },
+            {
+              "measure": "AUC from Zero to Infinity (AUC0-inf) of Engasertib"
+            },
+            {
+              "measure": "Maximum Plasma Concentration (Cmax) of Engasertib"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07941388",
+          "briefTitle": "A Phase I Study of INT-1868 Tablets in Healthy Adult Participants (INT-1868-I101)"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-17"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Single Ascending Dose from 2.5 mg to 300 mg",
+              "description": "Single Ascending Dose"
+            },
+            {
+              "label": "Multiple Ascending Dose: 10 mg to 200mg",
+              "description": "QD for 14 days;"
+            },
+            {
+              "label": "Food Effect: 100 mg"
+            },
+            {
+              "label": "Placebo",
+              "description": "Placebo for SAD, MAD and Food Effect"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "INT-1868 Tablets",
+              "description": "Escalating doses of 2.5, 10, 30, 100, 200, 300 mg of INT-1868; Single dose administration; Oral administration"
+            },
+            {
+              "name": "INT-1868 Tablets",
+              "description": "Escalating doses of 10, 30, 100 mg, 200 mg of INT-1868; QD for 14 days; Oral administration"
+            },
+            {
+              "name": "INT-1868 Tablets",
+              "description": "100 mg INT-1868; Dosing on Day 1 (first dose) and Day 11 (second dose);Oral administration"
+            },
+            {
+              "name": "INT-1868 Placebo",
+              "description": "INT-1868 Placebo\uff1bPO"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Adverse events(AEs)"
+            },
+            {
+              "measure": "Laboratory tests: Complete Blood Count"
+            },
+            {
+              "measure": "Physical examination"
+            },
+            {
+              "measure": "Treatment-emergent potentially clinically significant abnormalities in vital signs:blood pressure (mmHg)"
+            },
+            {
+              "measure": "Treatment-emergent potentially clinically significant abnormalities in vital signs:pulse rate (bpm)"
+            },
+            {
+              "measure": "Treatment-emergent potentially clinically significant abnormalities in vital signs: respiratory rate (brpm)"
+            },
+            {
+              "measure": "Treatment-emergent potentially clinically significant abnormalities in vital signs: body temperature (\u2103)"
+            },
+            {
+              "measure": "The main parameters of the 12-lead electrocardiogram (ECG) examination: heart rate (bpm)"
+            },
+            {
+              "measure": "The main parameters of the 12-lead electrocardiogram (ECG) examination: PR Interval (milliseconds)"
+            },
+            {
+              "measure": "The main parameters of the 12-lead electrocardiogram (ECG) examination: QRS duration (milliseconds)"
+            },
+            {
+              "measure": "The main parameters of the 12-lead electrocardiogram (ECG) examination: QT interval (milliseconds)"
+            },
+            {
+              "measure": "The main parameters of the 12-lead electrocardiogram (ECG) examination: QTc (milliseconds)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07941557",
+          "briefTitle": "First-in-Human Study of ABS-169 in Healthy Volunteers"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-17"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Cohort A1: ABS-169 25 mg (fasted)",
+              "description": "Single oral dose of ABS-169 25 mg on Day 1 after an overnight fast (n=6)"
+            },
+            {
+              "label": "Cohort A2: ABS-169 75 mg (fasted)",
+              "description": "Single oral dose of ABS-169 75 mg on Day 1 after an overnight fast (n=6)"
+            },
+            {
+              "label": "Cohort A2 (FE): ABS-169 25 mg (fed)",
+              "description": "Single oral dose of ABS-169 25 mg on Day 1 after a standard high-fat breakfast (n=6)"
+            },
+            {
+              "label": "Cohort A3: ABS-169 150 mg (fasted)",
+              "description": "Single oral dose of ABS-169 150 mg on Day 1 after an overnight fast (n=6)"
+            },
+            {
+              "label": "Cohort A4: ABS-169 200 mg (fasted)",
+              "description": "Single oral dose of ABS-169 200 mg on Day 1 after an overnight fast (n=6)"
+            },
+            {
+              "label": "Placebo (pooled across cohorts)",
+              "description": "Single oral dose of matching placebo on Day 1, fasted or fed according to cohort (n=2 per cohort, up to 10)"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "ABS-169",
+              "description": "Oral capsule (drug substance in capsule, no excipients), single dose of 25, 75, 150 or 200 mg taken with about 240 mL water"
+            },
+            {
+              "name": "Placebo",
+              "description": "Matching oral capsule containing microcrystalline cellulose, single dose"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of participants with treatment-emergent adverse events (TEAEs)"
+            },
+            {
+              "measure": "Number of participants with clinically significant abnormalities in vital signs, 12-lead ECGs, clinical laboratory tests or physical examination"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07943091",
+          "briefTitle": "A Study of LY3945262 in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-17"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "LY3945262 Part A (SAD)",
+              "description": "Single Ascending Doses (SAD) of LY3945262 administered orally"
+            },
+            {
+              "label": "Placebo Part A (SAD)",
+              "description": "Placebo administered orally"
+            },
+            {
+              "label": "LY3945262 Part B (MAD)",
+              "description": "Multiple Ascending Doses (MAD) of LY3945262 administered orally. Participants will also receive 2 doses of Midazolam (one before and one with LY3945262) administered orally."
+            },
+            {
+              "label": "Placebo Part B (MAD)",
+              "description": "Placebo administered orally. Participants will also receive 2 doses of Midazolam (one before and one with placebo) administered orally."
+            },
+            {
+              "label": "LY3945262 Part C (Test)",
+              "description": "LY3945262 tablet formulation administered orally"
+            },
+            {
+              "label": "LY3945262 Part C (Reference)",
+              "description": "LY3945262 capsule formulation administered orally"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "LY3945262",
+              "description": "Administered Orally"
+            },
+            {
+              "name": "Placebo",
+              "description": "Administered Orally"
+            },
+            {
+              "name": "Midazolam",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants with One or More Serious Adverse Event(s) (SAEs) Considered by the Investigator to be Related to Study Drug Administration"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07943377",
+          "briefTitle": "Safety, Tolerability, and Pharmacokinetics of Supratherapeutic Doses of ALG-000184 (Parts A and B) and the Absorption, Metabolism, Excretion, and Absolute Bioavailability of ALG-001075 Following a Single Oral Dose of [14C]ALG-000184 and a Single Intravenous Dose of [13C7,15N1]ALG-001075 (Part C)"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-17"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "ALG-000184",
+              "description": "Oral tablet(s) of placebo in HV participants once daily for up to 10 days"
+            },
+            {
+              "label": "Placebo",
+              "description": "Oral tablet(s) of placebo in HV participants once daily for up to 10 days"
+            },
+            {
+              "label": "[14C]ALG-000184"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "ALG-000184",
+              "description": "Single or multiple doses of ALG-000184"
+            },
+            {
+              "name": "Placebo",
+              "description": "Single or multiple doses of Placebo"
+            },
+            {
+              "name": "[14C]ALG-000184",
+              "description": "Single oral dose of \\[14C\\]ALG-000184"
+            },
+            {
+              "name": "[13C7,15N1]ALG-001075",
+              "description": "Single micodose of \\[13C7,15N1\\]ALG-001075 with combination of \\[14C\\]ALG-000184"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Safety and Tolerability (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "PK Parameters (Part A and B)"
+            },
+            {
+              "measure": "Total radioactivity recovery (fet1-t2) in urine and feces (Part C)"
+            },
+            {
+              "measure": "Metabolic profiles of ALG-000184 (Part C)"
+            },
+            {
+              "measure": "Identification of ALG-000184 (Part C)"
+            },
+            {
+              "measure": "Bioavailability of ALG-001075 (Part C)"
+            },
+            {
+              "measure": "PK parameters (Part C)"
+            },
+            {
+              "measure": "PK parameters (Part C)"
+            },
+            {
+              "measure": "PK parameters (Part C)"
+            },
+            {
+              "measure": "PK parameters (Part C)"
+            },
+            {
+              "measure": "PK parameters (Part C)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07944482",
+          "briefTitle": "A Study on the Pharmacokinetics and Safety of GST-HG141 Tablets in Participants With Hepatic Impairment and Normal Liver Function"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Part A",
+              "description": "mild hepatic impairment"
+            },
+            {
+              "label": "Part B",
+              "description": "moderate hepatic impairment"
+            },
+            {
+              "label": "Part C",
+              "description": "healthy participants"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "GST-HG141",
+              "description": "GST-HG141 will be administered as a single oral dose on the morning of day 1"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum observed plasma concentration (Cmax) for GST-HG141"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07946042",
+          "briefTitle": "Safety, Tolerability, and Pharmacokinetic Study of Single and Multiple Ascending Dose of YY524051 Tablets in Healthy Adults"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Placebo",
+              "description": "Matching placebo tablets will be administered orally to participants in the control groups. In the SAD phase (initially planned up to 5 cohorts), a single dose will be given once in the morning under fasting conditions. In the MAD phase (initially planned up to 3 cohorts), placebo will be administered once daily in the morning for 7 consecutive days. The actual number of cohorts may be adjusted based on the safety and tolerability data reviewed by the Safety Review Committee (SRC)"
+            },
+            {
+              "label": "YY524051 tablets",
+              "description": "YY524051 tablets will be administered orally to participants in the treatment groups. In the SAD phase (initially planned up to 5 cohorts), single ascending doses will be given once in the morning under fasting conditions. In the MAD phase (initially planned up to 3 cohorts), multiple ascending doses will be administered once daily in the morning for 7 consecutive days. The actual number of cohorts and dose levels may be adjusted based on the safety and tolerability data reviewed by the Safety Review Committee (SRC)."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "YY524051 tablets",
+              "description": "YY524051 tablets administered orally"
+            },
+            {
+              "name": "Placebo",
+              "description": "Matching placebo."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Incidence, severity, and causality of adverse events (AEs) and serious adverse events (SAEs)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07946068",
+          "briefTitle": "Aleniglipron Renal Impairment Study"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Group 1: Participants with severe renal impairment on intermittent hemodialysis",
+              "description": "Aleniglipron administered orally"
+            },
+            {
+              "label": "Group 2: Participants with normal renal function",
+              "description": "Aleniglipron administered orally"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Aleniglipron",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Plasma PK parameters for aleniglipron including, but not limited to AUC0-t"
+            },
+            {
+              "measure": "Plasma PK parameters for aleniglipron including, but not limited to AUC0-inf"
+            },
+            {
+              "measure": "Plasma PK parameters for aleniglipron including, but not limited to Cmax"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07946341",
+          "briefTitle": "A Study in Healthy Participants With Elevated LDL-C to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of CS060380"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "MAD Cohort 1: CS060380 1.0 mg",
+              "description": "CS060380 1.0 mg will be administered orally once daily (QD) on Days 1-14. Within this cohort (n=10), participants are randomized 8 active : 2 placebo under double-blind conditions."
+            },
+            {
+              "label": "MAD Cohort 2: CS060380 2.0 mg",
+              "description": "CS060380 2.0 mg will be administered orally once daily (QD) on Days 1-14. Within this cohort (n=10), participants are randomized 8 active : 2 placebo under double-blind conditions."
+            },
+            {
+              "label": "MAD Cohort 3: CS060380 4.0 mg",
+              "description": "CS060380 4.0 mg will be administered orally once daily (QD) on Days 1-14. Within this cohort (n=10), participants are randomized 8 active : 2 placebo under double-blind conditions."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "CS060380",
+              "description": "CS060380 is administered orally once daily (QD)"
+            },
+            {
+              "name": "Placebo",
+              "description": "Matching placebo is administered orally once daily (QD)"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Adverse Events during the study period"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07946575",
+          "briefTitle": "A Study of the Potential Pharmacokinetic Interaction Between Quinidine Sulfate and Nalbuphine Extended-Release Tablets (NAL ER) in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "NAL ER and Quinidine",
+              "description": "Participants will receive NAL ER followed by NAL ER co-administered with quinidine."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "NAL ER",
+              "description": "Oral tablets"
+            },
+            {
+              "name": "Quinidine Sulfate",
+              "description": "Oral tablets"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum Plasma Concentration (Cmax) of NAL ER"
+            },
+            {
+              "measure": "Time to Reach Maximum Observed Concentration (Tmax) of NAL ER"
+            },
+            {
+              "measure": "Area Under the Concentration-Time Curve From Time Zero to Time of Last Measurable Concentration (AUC0-Tlast) of NAL ER"
+            },
+            {
+              "measure": "Area Under the Concentration-Time Curve From Time Zero Extrapolated to Infinity (AUC0-inf) of NAL ER"
+            },
+            {
+              "measure": "Apparent Terminal Rate Constant (\u03bbz) of NAL ER"
+            },
+            {
+              "measure": "Apparent Terminal Half-Life (t1/2) of NAL ER"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07946783",
+          "briefTitle": "A Phase I Clinical Study of Oral ZL-65 Tablets in Healthy and Obese Participants With Cardiovascular Risk"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Single-ascending Dose (SAD) study and Food Effect (FE) study"
+            },
+            {
+              "label": "Multiple-ascending Doses (MAD) study"
+            },
+            {
+              "label": "Obesity with cardiovascular risk study"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Single-ascending Dose (SAD) study and Food Effect (FE) study",
+              "description": "The SAD portion of the study consists of 5 cohorts. Dosing in these cohorts will precede sequentially: 5 mg, 10 mg, 25 mg, 40 mg and 50 mg cohorts."
+            },
+            {
+              "name": "Multiple-ascending Doses (MAD) study",
+              "description": "The MAD portion of the study consists of 3 cohorts. Dosing in these cohorts will precede sequentially:10 mg, 25 mg and 40 mg cohorts."
+            },
+            {
+              "name": "Obesity with cardiovascular risk study",
+              "description": "This study intends to set up 2 dose cohorts, temporarily as follows: 1) 10 mg QD cohort, 2) 25 mg QD cohort."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Incidence of adverse events"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07953361",
+          "briefTitle": "\u2022 Evaluate the Safety, Tolerability, Pharmacokinetics and Bioavailability Following Single and Multiple Ascending Doses of TER-4480 in Healthy Volunteers \u2022 Evaluate the Efficacy, Safety, Tolerability and PD of Multiple Doses of TER-4480 in Adult Patients With HHT"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-23"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Part 1- SAD",
+              "description": "Part 1 (Healthy Subject SAD) is a randomized, double-blind, Sponsor-open, placebo controlled, single (Part 1A) ascending dose study in healthy subjects; Part 1A will also evaluate the effect of food on TER-4480 bioavailability."
+            },
+            {
+              "label": "Part 1- MAD",
+              "description": "Part 1 (Healthy Subject MAD) is a randomized, double-blind, Sponsor-open, placebo controlled, multiple (Part 1B) ascending dose study in healthy subjects."
+            },
+            {
+              "label": "Part 2",
+              "description": "Part 2 is an open-label, multicenter, dose expansion in patients with moderate to severe HHT."
+            },
+            {
+              "label": "Part 3",
+              "description": "Part 3 is a randomized, double-blind, placebo controlled, multicenter evaluation of TER-4480 in patients with moderate to severe HHT."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "TER-4480",
+              "description": "TER-4480, administered orally"
+            },
+            {
+              "name": "Placebo",
+              "description": "Placebo, administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Part 1A- SAD: Incidence of Treatment-Emergent Adverse Events [Safety and Tolerability]"
+            },
+            {
+              "measure": "Part 1A- SAD: Change From Baseline Vital Signs"
+            },
+            {
+              "measure": "Part 1A- SAD: Change From Baseline Physical Examination"
+            },
+            {
+              "measure": "Part 1A- SAD: Change From Baseline in Clinical Laboratory"
+            },
+            {
+              "measure": "Part 1A- SAD: Change From Baseline ECG"
+            },
+            {
+              "measure": "Part 1B- MAD: Incidence of Treatment-Emergent Adverse Events [Safety and Tolerability]"
+            },
+            {
+              "measure": "Part 1B- MAD: Change From Baseline Vital Signs"
+            },
+            {
+              "measure": "Part 1B- MAD: Change From Baseline Physical Examination"
+            },
+            {
+              "measure": "Part 1B- MAD: Change From Baseline in Clinical Laboratory"
+            },
+            {
+              "measure": "Part 1B- MAD: Change From Baseline ECG"
+            },
+            {
+              "measure": "Part 2- HHT Dose Expansion: Incidence of Treatment-Emergent Adverse Events [Safety and Tolerability]"
+            },
+            {
+              "measure": "Part 2- HHT Dose Expansion: Change From Baseline Vital Signs"
+            },
+            {
+              "measure": "Part 2- HHT Dose Expansion: Change From Baseline Physical Exam"
+            },
+            {
+              "measure": "Part 2- HHT Dose Expansion: Change From Baseline in Clinical Laboratory"
+            },
+            {
+              "measure": "Part 2- HHT Dose Expansion: Change From Baseline ECG"
+            },
+            {
+              "measure": "Part 3- Phase 1b Proof of Concept in HHT patients: Change From Baseline Epistaxis Duration"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07953608",
+          "briefTitle": "A Trial to Compare the Pharmacokinetics of VNA-318 When Given as a Tablet or as a Liquid Suspension in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-23"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Sequence 1: Test Dose 1 / Reference / Test Dose 2",
+              "description": "Participants will receive a single oral dose of the 75 mg VNA-318 tablet formulation (test dose 1) in P1, followed by a single oral dose of the 75 mg powder for suspension formulation (reference) in P2. If P3 proceeds following Data Review Committee review, participants will receive a single oral dose of the selected VNA-318 tablet dose (not higher than 175 mg) (test dose 2)"
+            },
+            {
+              "label": "Sequence 2: Reference / Test Dose 1 / Test Dose 2",
+              "description": "Participants will receive a single oral dose of the 75 mg VNA-318 powder for suspension formulation (reference) in P1, followed by a single oral dose of the 75 mg tablet formulation (test dose 1) in P2. If P3 proceeds following Data Review Committee review, participants will receive a single oral dose of the selected VNA-318 tablet dose (not higher than 175 mg) (test dose 2)"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "75 mg VNA-318 tablet",
+              "description": "75 mg of VNA-318 tablet formulation"
+            },
+            {
+              "name": "75 mg VNA-318 suspension",
+              "description": "75 mg of VNA-318 suspension formulation"
+            },
+            {
+              "name": "75 mg VNA-318 tablet",
+              "description": "75 mg of VNA-318 tablet formulation"
+            },
+            {
+              "name": "75 mg VNA-318 suspension",
+              "description": "75 mg of VNA-318 suspension formulation"
+            },
+            {
+              "name": "VNA-318 tablet (lower or higher dose)",
+              "description": "dose (not higher than 175 mg) of VNA-318 tablet formulation"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on AUC0-last"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on AUC0-inf"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on Cmax"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on Tmax"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on ke"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on t1/2"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on CL/F"
+            },
+            {
+              "measure": "Investigate relative bioavailability of the same dose of VNA-318 in a tablet formulation (Test) compared to the powder for suspension formulation (Reference) based on Vd/F"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07954674",
+          "briefTitle": "A Study of Tersolisib (LY4064809) in Participants With Liver Impairment Compared With Participants With Normal Liver Impairment."
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-23"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Tersolisib Group 1 (Normal Hepatic Function)",
+              "description": "Tersolisib administered orally to participants with normal hepatic function"
+            },
+            {
+              "label": "Tersolisib Group 2 (Mild Hepatic Impairment)",
+              "description": "Tersolisib administered orally to participants with mild hepatic impairment"
+            },
+            {
+              "label": "Tersolisib Group 3 (Moderate Hepatic Impairment)",
+              "description": "Tersolisib administered orally to participants with moderate hepatic impairment"
+            },
+            {
+              "label": "Tersolisib Group 4 (Severe Hepatic Impairment)",
+              "description": "Tersolisib administered orally to participants with severe hepatic impairment"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Tersolisib",
+              "description": "Administered orally"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Pharmacokinetics (PK): Maximum Concentration (Cmax) of Tersolisib"
+            },
+            {
+              "measure": "PK: Area Under the Concentration Versus Time Curve (AUC) of Tersolisib"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07956559",
+          "briefTitle": "Safety, Tolerability, and Pharmacokinetics of Single-Dose KR25102 Tablets in Healthy Adult Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-24"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Experimental: Single Ascending Dose of KR25102 Tablets",
+              "description": "Participants receive a single oral dose of KR25102 tablets (10 mg per tablet) under fasting conditions on Day 1, swallowed whole with approximately 240 mL of water. Four dose-escalation groups: 20 mg (n=2), 40 mg (n=8), 80 mg (n=8), and 120 mg (n=8); total 26 participants receive active drug. Dose escalation proceeds sequentially from the lowest dose only after safety, tolerability and PK review of the previous group through the end of the in-house period."
+            },
+            {
+              "label": "Placebo: Single Dose of Placebo Tablets",
+              "description": "Participants receive a single oral dose of matching placebo tablets under fasting conditions on Day 1, swallowed whole with approximately 240 mL of water. Placebo is randomized within each dose group: 20 mg group (n=1), 40 mg group (n=2), 80 mg group (n=2), 120 mg group (n=2); total 7 participants receive placebo."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Single Ascending Dose of KR25102 Tablets",
+              "description": "KR25102 tablets (Nav1.8 inhibitor for pain), 10 mg per tablet, manufactured by Jiangxi Kerui Pharmaceutical Co., Ltd. Single oral dose under fasting conditions on Day 1, swallowed whole with approximately 240 mL of water; tablet must not be chewed or dissolved. Dose-escalation groups: 20 mg, 40 mg, 80 mg, and 120 mg. Investigational product provided by the sponsor, stored sealed at temperatures not exceeding 25\u00b0C."
+            },
+            {
+              "name": "Placebo Tablets",
+              "description": "Matching placebo tablets identical in appearance to KR25102 tablets, manufactured and provided by Jiangxi Kerui Pharmaceutical Co., Ltd. Single oral dose under fasting conditions on Day 1, administered in the same manner as KR25102 tablets."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants with Treatment-Emergent Adverse Events, by Severity Grade"
+            },
+            {
+              "measure": "Number of Participants with Serious Adverse Events"
+            },
+            {
+              "measure": "Number of Participants with Adverse Events Leading to Discontinuation of Study Drug"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Abnormalities in Vital Signs"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Abnormalities on Physical Examination"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Abnormalities on 12-Lead Electrocardiogram"
+            },
+            {
+              "measure": "Number of Participants with QTcF Interval > 450 ms, > 480 ms or > 500 ms, or QTcF Change from Baseline > 30 ms or > 60 ms"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Abnormalities in Clinical Laboratory Tests"
+            },
+            {
+              "measure": "Number of Participants with Clinically Significant Abnormalities on Abdominal Ultrasound"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07958353",
+          "briefTitle": "A Study to Evaluate the Pharmacokinetics of SAL0140 Tablets in Participants With Varying Degrees of Renal Impairment and Matched Healthy Participants With Normal Renal Function"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-25"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Test Group 1",
+              "description": "SAL0140 Tablets"
+            },
+            {
+              "label": "Test Group 2",
+              "description": "SAL0140 Tablets"
+            },
+            {
+              "label": "Test Group 3",
+              "description": "SAL0140 Tablets"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "SAL0140 Tablets",
+              "description": "SAL0140 Tablets"
+            },
+            {
+              "name": "SAL0140 Tablets",
+              "description": "SAL0140 Tablets"
+            },
+            {
+              "name": "SAL0140 Tablets",
+              "description": "SAL0140 Tablets"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Cmax"
+            },
+            {
+              "measure": "AUC0-last"
+            },
+            {
+              "measure": "AUC0-inf"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07961330",
+          "briefTitle": "Research Into the Safety of a New Agent (AXN-2128) in Healthy Adult Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "AXN-2128 in Healthy Adult Participants, Part 1 (SAD)",
+              "description": "Drug: AXN-2128, oral suspension, single dose"
+            },
+            {
+              "label": "Placebo Comparator: Placebo in Healthy Adult Participants, Part 1 (SAD)",
+              "description": "Drug: Placebo, oral suspension"
+            },
+            {
+              "label": "Experimental: AXN-2128 in Healthy Adult Participants, Part 2 (MAD)",
+              "description": "Drug: AXN-2128, oral suspension, twice daily for 7 days"
+            },
+            {
+              "label": "Placebo Comparator: Placebo in Healthy Adult Participants, Part 2 (MAD)",
+              "description": "Drug: Placebo, oral suspension, twice daily for 7 days"
+            },
+            {
+              "label": "Experimental: Fasted Part 3 (optional)",
+              "description": "Drug: AXN-2128, tablet"
+            },
+            {
+              "label": "Experimental: Fed Part 3 (optional)",
+              "description": "Drug: AXN-2128, tablet"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "AXN-2128 Oral Suspension Single Dose",
+              "description": "Single Dose"
+            },
+            {
+              "name": "AXN-2128 Placebo Suspension Single Dose",
+              "description": "Placebo, Oral Suspension Single Dose"
+            },
+            {
+              "name": "AXN-2128 Oral Suspension Multiple Dose",
+              "description": "Cohort 1: Twice daily for 7 days Cohort 2: Twice daily for 7 days plus an additional dose in the morning of Day 8 Cohort 3: Twice daily for 7 days"
+            },
+            {
+              "name": "AXN-2128 Tablet Fasted",
+              "description": "Single Dose Fasted"
+            },
+            {
+              "name": "AXN-2128 Tablet Fed",
+              "description": "Single Dose Fed"
+            },
+            {
+              "name": "AXN-2128 Placebo Suspension Multiple Dose",
+              "description": "Cohort 1: Twice daily for 7 days Cohort 2: Twice daily for 7 days and an additional dose in the morning of Day 8 Cohort 3: Twice daily for 7 days"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "To evaluate the safety and tolerability of single and multiple ascending oral doses of AXN-2128 (Parts 1 and 2)"
+            },
+            {
+              "measure": "Plasma pharmacokinetic (PK) parameter: Cmax (Part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: Tmax (Part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: AUClast (Part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: AUC inf (Part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: t1/2 (Part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: Apparent CL/F (part 3)"
+            },
+            {
+              "measure": "Plasma PK parameter: Apparent Vd/F (Part 3)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07962305",
+          "briefTitle": "A Study to Test How Different Doses of Centanafadine Given for Multiple Days Are Taken up in the Body"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Centanafadine",
+              "description": "Participants received centanafadine 164.4 milligrams (mg), once daily extended release (QD XR) capsules, orally, from Day 1 to Day 4, followed by centanafadine 246.6 mg, QD XR capsules, orally, from Day 6 to Day 9, and then centanafadine 328.8 mg, QD XR capsules, orally, from Day 11 to Day 14."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Centanafadine QD XR",
+              "description": "Oral capsule"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum (or Peak) Serum Concentration at Steady State (Css,max) of Centanafadine and its Metabolites"
+            },
+            {
+              "measure": "Area Under the Plasma Concentration-Time Curve Over the Dosing Interval at Steady State (AUC\u03c4) of Centanafadine and its Metabolites"
+            },
+            {
+              "measure": "Apparent Clearance at Steady State (CLss/F) of Centanafadine"
+            },
+            {
+              "measure": "Volume of Distribution at Steady State (Vzss/F) of Centanafadine"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07963007",
+          "briefTitle": "A Study to Evaluate Single and Multiple Doses of SEP-204 in Healthy Adult Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Single Ascending Dose"
+            },
+            {
+              "label": "Multiple Ascending Dose"
+            },
+            {
+              "label": "Food Effect"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "SEP-204",
+              "description": "Oral, Tablet"
+            },
+            {
+              "name": "Placebo",
+              "description": "Oral, Tablet"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Frequency of treatment emergent adverse events"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07964203",
+          "briefTitle": "A Pharmacokinetic Study of HS-10380 Tablets in Participants With Hepatic Impairment and Normal Hepatic Function"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-30"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Mild hepatic impairment group"
+            },
+            {
+              "label": "Matched normal hepatic function (mild group)"
+            },
+            {
+              "label": "Moderate hepatic impairment group"
+            },
+            {
+              "label": "Matched normal hepatic function (moderate group)"
+            }
+          ],
+          "interventions": [
+            {
+              "name": "HS-10380",
+              "description": "single oral dose of 1.5 mg HS-10380 tablet."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum observed plasma concentration (Cmax) of HS-10380"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time 0 to last quantifiable concentration (AUC0-t) of HS-10380"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time 0 extrapolated to infinity (AUC0-\u221e) of HS-10380"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07965373",
+          "briefTitle": "A Study to Evaluate the Effect of Oral Itraconazole, Rifampicin, and Carbamazepine on the Pharmacokinetics of ABSK-011 in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-11-30"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "partA\uff1aABSK-011\uff0bItraconazole capsules\uff1b",
+              "description": "Period 1: Participants will receive a single oral dose of ABSK-011 alone. Period 2: Following a lead-in period of itraconazole administration, participants will receive a single oral dose of ABSK-011 co-administered with itraconazole. This will be followed by a maintenance period of itraconazole dosing."
+            },
+            {
+              "label": "partB\uff1aABSK-011\uff0brifampicin capsules\uff0bCarbamazepine tablets",
+              "description": "Period 1 : Participants will receive a single oral dose of ABSK-011 alone. Period 2 : Participants will receive a single oral dose of ABSK-011 co-administered with a single oral dose of rifampicin.\n\nPeriod 3 : Following a dose-titration phase of carbamazepine, participants will receive a single oral dose of ABSK-011 co-administered with carbamazepine. This will be followed by a maintenance period of carbamazepine dosing."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "ABSK-011",
+              "description": "ABSK-011"
+            },
+            {
+              "name": "Itraconazole capsules",
+              "description": "Itraconazole capsules"
+            },
+            {
+              "name": "Rifampicin",
+              "description": "Rifampicin"
+            },
+            {
+              "name": "Carbamazepine",
+              "description": "Carbamazepine"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Maximum observed plasma concentration (Cmax) of ABSK-011 in Part A"
+            },
+            {
+              "measure": "Area Under the ABSK-011 Plasma Concentration-Time Curve From Time 0 to the Time of the Last Measurable Concentration (AUC (0-last)) in Part A"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time zero to infinity (AUC0-inf) of ABSK-011 in Part A"
+            },
+            {
+              "measure": "Maximum observed plasma concentration (Cmax) of ABSK-011 in Part B"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time zero to the last measurable concentration (AUClast) of ABSK-011 in Part B"
+            },
+            {
+              "measure": "Area under the plasma concentration-time curve from time zero to infinity (AUC0-inf) of ABSK-011 in Part B"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07966101",
+          "briefTitle": "Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of KR25102 Tablets in Healthy Volunteers"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-12-01"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Investigational Product (KR25102 Tablets)",
+              "description": "Single-ascending-dose (20 mg, 40 mg, 80 mg, 120 mg) oral administration of KR25102 tablets."
+            },
+            {
+              "label": "Placebo",
+              "description": "Matching placebo for KR25102 tablets, administered orally."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "KR25102 Tablets",
+              "description": "Oral administration of KR25102 tablets (10 mg per tablet) at different dose levels (20, 40, 80, 120 mg) in single-ascending-dose cohorts."
+            },
+            {
+              "name": "Placebo for KR25102 Tablets",
+              "description": "Oral administration of matching placebo."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of Participants With Treatment-Emergent Adverse Events (TEAEs)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07968155",
+          "briefTitle": "A Study to Investigate the Effect of Food on the Pharmacokinetics (What the Body Does to the Study Drug) of Capivasertib, and How Safe and Tolerable Capivasertib is in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": "2026-12-01"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Treatment Sequence AB",
+              "description": "Participants will receive capivasertib AAF formulation under fasting conditions (Treatment A) in Treatment Period 1 followed by capivasertib AAF administration under fed conditions (Treatment B) in Treatment Period 2 after a washout period of at least 3 days."
+            },
+            {
+              "label": "Treatment Sequence BA",
+              "description": "Participants will receive capivasertib AAF formulation under fed conditions (Treatment B) in Treatment Period 1 followed by capivasertib AAF administration under fasting conditions (Treatment A) in Treatment Period 2 after a washout period of at least 3 days."
+            }
+          ],
+          "interventions": [
+            {
+              "name": "Capivasertib AAF",
+              "description": "Participants will receive single dose of capivasertib AAF under fasting conditions followed by single dose of capivasertib AAF under fed conditions administered orally."
+            },
+            {
+              "name": "Capivasertib AAF",
+              "description": "Participants will receive single dose of capivasertib AAF under fed conditions followed by single dose of capivasertib AAF under fasting conditions administered orally."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Area under concentration-curve from time 0 to the last quantifiable concentration (AUClast)"
+            },
+            {
+              "measure": "Area under concentration-time curve from time 0 to infinity (AUCinf)"
+            },
+            {
+              "measure": "Maximum observed drug concentration (Cmax)"
+            },
+            {
+              "measure": "Time to reach maximum observed concentration (tmax)"
+            },
+            {
+              "measure": "Terminal elimination half-life (t1/2)"
+            },
+            {
+              "measure": "Apparent total body clearance (CL/F)"
+            },
+            {
+              "measure": "Apparent volume of distribution based on the terminal phase (Vz/F)"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    }
+  ],
+  "model_pinset_sha256": "f265acb12650640b32feca460eab6a3b9e0d391e09b8d22d1591799e10f27aa4",
+  "protocol_sha256": "930b0d386b58a850c039d8bcbbbbae8f42fdde16c3a284968354b05e7c6c3996"
+}

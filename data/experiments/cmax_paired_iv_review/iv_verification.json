@@ -1,0 +1,21 @@
+{
+  "n_all": 904,
+  "n_measured": 362,
+  "n_fallback": 542,
+  "aafe_fallback": 2.794774725303882,
+  "aafe_combined": 2.6145758037049878,
+  "paired": {
+    "aafe_ratio": 0.9355229171183733,
+    "ci95": [
+      0.9053032173622467,
+      0.9660159273136183
+    ],
+    "n_scaffolds": 646,
+    "n_bootstrap": 10000,
+    "caveat": "Conditional on these folds and fitted models; not external validation."
+  },
+  "within_twofold_combined": 481,
+  "within_twofold_fallback": 437,
+  "max_aafe_difference_other_environment": 0.0,
+  "notes": "Retrospective coverage simulation using original labels. Compared on identical rows. Availability of measured IV parameters is specific to this dataset, and primary IV and oral papers may overlap."
+}
