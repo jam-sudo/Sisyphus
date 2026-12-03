@@ -9,12 +9,11 @@ from rdkit import Chem
 
 from sisyphus.core import CmaxPrediction, Distribution, HumanIVMeasurement
 from sisyphus.descriptors import compute_features_v2
+from sisyphus.ml.registry import verify_model_artifact
 from sisyphus.resources import get_resource_config
 
 
-def predict_measured_iv(
-    smiles: str, dose_mg: float, measurements: tuple[HumanIVMeasurement, ...]
-) -> CmaxPrediction:
+def measured_iv_features(smiles: str, measurements: tuple[HumanIVMeasurement, ...]) -> np.ndarray:
     """Combine paired IV disposition measurements on their fitted log scale."""
     if not measurements:
         raise ValueError("Provide at least one reviewed human IV measurement")
@@ -32,8 +31,16 @@ def predict_measured_iv(
         log_fraction = math.log10(-math.expm1(-rate)) - math.log10(rate)
         proxies.append(log_fraction - math.log10(70) - math.log10(record.vdss_l_kg))
 
-    features = np.append(compute_features_v2(smiles)[2048:], median(proxies))
+    return np.append(compute_features_v2(smiles)[2048:], median(proxies))
+
+
+def predict_measured_iv(
+    smiles: str, dose_mg: float, measurements: tuple[HumanIVMeasurement, ...]
+) -> CmaxPrediction:
+    """Predict the oral parent Cmax point from reviewed IV disposition."""
+    features = measured_iv_features(smiles, measurements)
     path = get_resource_config().model("direct_pk", "measured_iv_cmax.json")
+    verify_model_artifact(path)
     model = json.loads(path.read_text())
     log_cmax = float(features @ model["weights"] + model["intercept"]) + math.log10(dose_mg)
     try:

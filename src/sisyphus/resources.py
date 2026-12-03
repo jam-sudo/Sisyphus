@@ -106,7 +106,10 @@ def _artifact_provenance_cached(
     )
     discovered: set[str] = set(fixed_paths)
     if measured_iv:
-        discovered.add("models/direct_pk/measured_iv_cmax.json")
+        discovered.update((
+            "models/direct_pk/measured_iv_cmax.json",
+            "models/direct_pk/measured_iv_cmax.meta.json",
+        ))
     for pattern in (
         "data/enzymes/*.json",
         "data/transporters/*.json",
