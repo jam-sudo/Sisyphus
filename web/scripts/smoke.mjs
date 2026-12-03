@@ -34,14 +34,17 @@ console.error = (...a) => {
 };
 
 let resolvePrediction;
+let predictionBody;
 let healthChecked = false; // only a build with VITE_API_URL probes the live engine
-globalThis.fetch = async (url) => {
+globalThis.fetch = async (url, options) => {
   if (String(url).endsWith("/health")) {
     healthChecked = true;
-    return { ok: true, json: async () => ({ version: "0.4.0" }) };
+    return { ok: true, json: async () => ({ version: "0.4.0", supports_measured_iv: true }) };
   }
-  if (String(url).endsWith("/predict"))
+  if (String(url).endsWith("/predict")) {
+    predictionBody = JSON.parse(options.body);
     return new Promise((resolve) => { resolvePrediction = resolve; });
+  }
   return {
     ok: true,
     status: 200,
@@ -155,6 +158,31 @@ if (process.env.SMOKE_LIVE_RACE) {
   resolvePrediction({ ok: true, json: async () => ({ ...JSON.parse(data).drugs[0], name: "Stale result" }) });
   await settle();
   assert(!root.textContent.includes("Stale result"), "old live response cannot replace edited inputs");
+
+  document.querySelector(".iv-fields input[type=checkbox]").click();
+  await settle();
+  const inputs = document.querySelectorAll(".iv-fields .inp");
+  for (const [i, value] of ["QUSNBJAOOMFDIB-UHFFFAOYSA-N", "1", "5", "Reviewed fixture, row 2"].entries()) {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(inputs[i], value);
+    inputs[i].dispatchEvent(new window.Event("input", { bubbles: true }));
+    await settle();
+  }
+  document.querySelector(".iv-fields label:last-child input").click();
+  await settle();
+  document.querySelector(".btn-run").click();
+  await settle();
+  assert(predictionBody.measured_iv?.[0]?.source_verified === true, "live request includes reviewed IV evidence");
+  resolvePrediction({ ok: true, json: async () => ({
+    ...caffeine, primaryCmax: { method: "measured_iv", mgL: 42.42 },
+    measuredIV: predictionBody.measured_iv, residualInterval90: null, cmax90ci: null,
+  }) });
+  await settle();
+  assert(root.querySelector(".content").textContent.includes("IV-informed oral") &&
+    root.querySelector(".content").textContent.includes("Reviewed fixture, row 2"), "IV headline exposes its source");
+  assert(!root.querySelector(".content").textContent.includes("Meta band"), "IV point carries no Meta interval");
+  setInput("CCO");
+  await settle();
+  assert(!document.querySelector(".iv-fields input[type=checkbox]").checked, "editing the structure clears IV evidence");
 }
 
 const realErrors = errors.filter(

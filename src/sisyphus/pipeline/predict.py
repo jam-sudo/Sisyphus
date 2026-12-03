@@ -21,6 +21,7 @@ from sisyphus.core import (
     Distribution,
     DrugOnGraph,
     EngineSimulation,
+    HumanIVMeasurement,
     PKEndpoints,
     PredictionResult,
     SimResult,
@@ -628,6 +629,7 @@ def predict(
     measured_adme: MeasuredADMEInput | None = None,
     compute_f_engine: bool = False,
     strict: bool = False,
+    measured_iv: tuple[HumanIVMeasurement, ...] | None = None,
 ) -> PredictionResult:
     """End-to-end prediction: SMILES -> PredictionResult.
 
@@ -678,6 +680,8 @@ def predict(
             B3, 2026-05-02).
         measured_adme: Optional measured ADME values, tissue Kp values, and
             enzyme Km values. Kp and Km maps use ``Distribution`` values.
+        measured_iv: Reviewed human IV VDss and CL pairs for the same oral parent.
+            Selects a conditional Cmax point and preserves the original Meta comparison.
         compute_f_engine: when True (and route='oral'), run the engine's
             IV-reference solve and surface the emergent oral bioavailability
             on ``PredictionResult.engine_f`` (converged AUC_oral/AUC_iv).
@@ -734,6 +738,18 @@ def predict(
             )
         if infusion_duration_min >= 24 * 60 - 5:
             raise ValueError("infusion_duration_min leaves no post-infusion observation in 24h")
+    iv_prediction = None
+    if measured_iv is not None:
+        from sisyphus.ml.measured_iv import predict_measured_iv
+
+        if (
+            route != Route.ORAL or phenotypes or phenotype_scale_overrides
+            or measured_adme is not None or kp_method != "rodgers_rowland"
+        ):
+            raise ValueError("Measured IV Cmax requires an oral prediction with default physiology")
+        measured_iv = tuple(measured_iv)
+        iv_prediction = predict_measured_iv(smiles, dose_mg, measured_iv)
+
     # Import sub-layers here to avoid circular imports and to register flux specs.
     import sisyphus.engine.flux  # noqa: F401 -- register flux specs
     from sisyphus.predict.adme import predict_adme
@@ -884,6 +900,13 @@ def predict(
     else:
         execution_status = "ok"
 
+    meta_comparison = None
+    if iv_prediction is not None:
+        meta_comparison = cmax_prediction
+        cmax_prediction = iv_prediction
+        method = iv_prediction.method
+        final_pk = replace(final_pk, cmax=iv_prediction.cmax)
+
     return PredictionResult(
         drug_name=profile.smiles[:30],
         smiles=profile.smiles,
@@ -902,10 +925,12 @@ def predict(
         phenotypes_applied=phenotype_applied,
         engine_f=engine_f_value,
         cmax_prediction=cmax_prediction,
+        meta_comparison=meta_comparison,
+        measured_iv=measured_iv or (),
         engine_simulation=engine_simulation,
         phenotypes_requested=tuple(phenotypes.items()) if phenotypes else (),
         phenotypes_unsupported=phenotype_unsupported,
         execution_status=execution_status,
         resource_profile=_RESOURCES.profile,
-        artifact_provenance=artifact_provenance(_RESOURCES.profile),
+        artifact_provenance=artifact_provenance(_RESOURCES.profile, measured_iv=bool(measured_iv)),
     )

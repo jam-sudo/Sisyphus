@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AppState, Drug, WorkflowId } from "../types";
 import { useConsoleData, drugById, engineClient } from "../data";
 import { Pill } from "./panels";
-import { RailInputs } from "./RailInputs";
+import { RailInputs, type IVDraft } from "./RailInputs";
 import { WorkflowView, WORKFLOWS } from "./workflows";
 
 const DEFAULT_STATE: AppState = {
@@ -65,13 +65,14 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   // live engine (arbitrary-SMILES) state
-  const [live, setLive] = useState(false);
+  const [{ live, measuredIV: supportsIV }, setHealth] = useState({ live: false, measuredIV: false });
+  const [ivDraft, setIVDraft] = useState<IVDraft | null>(null);
   const [customDrug, setCustomDrug] = useState<Drug | null>(null);
   const [predicting, setPredicting] = useState(false);
   const [predictError, setPredictError] = useState<string | null>(null);
   const [smilesDraft, setSmilesDraft] = useState("");
   const [nameDraft, setNameDraft] = useState("");
-  const requestKey = JSON.stringify([s.drugId, s.dose, s.route, smilesDraft.trim(), nameDraft.trim()]);
+  const requestKey = JSON.stringify([s.drugId, s.dose, s.route, smilesDraft.trim(), nameDraft.trim(), ivDraft]);
   const requestKeyRef = useRef(requestKey);
   requestKeyRef.current = requestKey;
 
@@ -80,7 +81,7 @@ export function App() {
   // probe the live backend once
   useEffect(() => {
     let alive = true;
-    engineClient.health().then((ok) => alive && setLive(ok));
+    engineClient.health().then((ok) => alive && setHealth(ok));
     return () => {
       alive = false;
     };
@@ -116,7 +117,7 @@ export function App() {
   // A live result is valid only for the exact SMILES+dose request that made it.
   useEffect(() => {
     if (s.drugId === "custom") setCustomDrug(null);
-  }, [s.drugId, s.dose, s.route, smilesDraft, nameDraft]);
+  }, [s.drugId, s.dose, s.route, smilesDraft, nameDraft, ivDraft]);
 
   if (loading) {
     return (
@@ -156,6 +157,11 @@ export function App() {
       const smiles = smilesDraft.trim();
       if (!smiles) return setPredictError("Enter a SMILES string.");
       if (!live) return setPredictError("Live engine is offline — pick a preset compound.");
+      if (ivDraft && (!ivDraft.reviewed || !ivDraft.source.trim() ||
+          !/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/.test(ivDraft.parentKey.trim()) ||
+          ![+ivDraft.vdss, +ivDraft.cl].every((v) => Number.isFinite(v) && v > 0))) {
+        return setPredictError("Enter the full source parent InChIKey, positive CL and VDss, and confirm the source review.");
+      }
       setPredicting(true);
       setPredictError(null);
       try {
@@ -164,6 +170,10 @@ export function App() {
           dose_mg: s.dose,
           route: s.route,
           name: nameDraft.trim() || undefined,
+          measured_iv: ivDraft ? [{
+            parent_inchikey: ivDraft.parentKey.trim(), vdss_l_kg: +ivDraft.vdss, cl_ml_min_kg: +ivDraft.cl,
+            source: ivDraft.source.trim(), source_verified: true,
+          }] : undefined,
         });
         if (requestKeyRef.current === submittedKey) {
           setCustomDrug(d);
@@ -243,7 +253,10 @@ export function App() {
               data={data}
               live={live}
               smilesDraft={smilesDraft}
-              setSmilesDraft={setSmilesDraft}
+              setSmilesDraft={(value) => { setSmilesDraft(value); setIVDraft(null); }}
+              supportsIV={supportsIV}
+              ivDraft={ivDraft}
+              setIVDraft={setIVDraft}
               nameDraft={nameDraft}
               setNameDraft={setNameDraft}
               predictError={predictError}

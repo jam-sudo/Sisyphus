@@ -15,5 +15,5 @@ export function engineCurve(d: Drug): Pt[] {
 export function displayedCmax(d: Drug, method: string): number {
   if (method === "engine") return d.tracks.engine ?? d.meta.cmax;
   if (method === "ml") return d.tracks.ml ?? d.meta.cmax;
-  return d.meta.cmax;
+  return d.primaryCmax?.mgL ?? d.meta.cmax;
 }

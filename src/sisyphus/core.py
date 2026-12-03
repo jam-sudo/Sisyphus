@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from typing import Literal
 
 import numpy as np
 from numpy.typing import NDArray
@@ -497,6 +498,28 @@ class PKEndpoints:
 
 
 @dataclass(frozen=True)
+class HumanIVMeasurement:
+    """Paired human IV disposition from a source and units reviewed by the caller."""
+
+    parent_inchikey: str
+    vdss_l_kg: float
+    cl_ml_min_kg: float
+    source: str
+    source_verified: Literal[True]
+
+    def __post_init__(self) -> None:
+        if (
+            self.source_verified is not True
+            or not isinstance(self.source, str)
+            or not self.source.strip()
+        ):
+            raise ValueError("Provide a reviewed source and location for the human IV measurements")
+        for value in (self.vdss_l_kg, self.cl_ml_min_kg):
+            if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
+                raise ValueError("Human IV VDss and CL must be positive finite numbers")
+
+
+@dataclass(frozen=True)
 class CmaxPrediction:
     """Authoritative final Cmax prediction.
 
@@ -558,7 +581,7 @@ class PredictionResult:
     dose_mg: float
     route: str
     pk: PKEndpoints
-    method: str  # "engine", "ml", "hybrid"
+    method: str
     engine_pk: PKEndpoints | None
     ml_pk: PKEndpoints | None
     confidence: str  # legacy adapter: "medium" or "low"; not calibrated probability
@@ -588,3 +611,5 @@ class PredictionResult:
     execution_status: str = "ok"
     resource_profile: str = "public"
     artifact_provenance: tuple[tuple[str, str], ...] = ()
+    meta_comparison: CmaxPrediction | None = None
+    measured_iv: tuple[HumanIVMeasurement, ...] = ()

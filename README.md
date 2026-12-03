@@ -36,6 +36,7 @@ Sisyphus predicts the peak plasma concentration (C<sub>max</sub>) of an oral dru
 | Capability | Status | Module |
 |:--|:--|:--|
 | Oral structure-only C<sub>max</sub> | **Supported** &mdash; development-benchmarked | `pipeline/` |
+| Oral C<sub>max</sub> with reviewed human IV CL and VDss | Conditional point estimate, scaffold cross-validation on 362 development compounds | [Measured IV inputs](server/README.md#measured-iv-inputs) |
 | Engine T<sub>max</sub>, AUC, t<sub>&frac12;</sub>; conditional AUC∞ and IV CL/Vss | Experimental | `engine/`, `pk/` |
 | Multi-dose regimen simulation | Experimental | `regimen/` |
 | Bayesian TDM (SBI / IBIS / IS) | Experimental | `regimen/`, `sbi/` |

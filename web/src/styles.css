@@ -293,3 +293,6 @@ svg.chart { display: block; width: 100%; height: auto; }
   .panel { overflow-x: auto; } /* safety net for wide tables */
   .seg button { padding: 9px 0; } /* larger touch target */
 }
+
+.iv-fields { display: grid; gap: 7px; margin-top: 10px; }
+.iv-fields label { display: block; }

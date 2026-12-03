@@ -5,7 +5,7 @@
    configured, the same client calls the FastAPI core for arbitrary SMILES.
    ============================================================ */
 import { useEffect, useState } from "react";
-import type { ConsoleData, Drug } from "./types";
+import type { ConsoleData, Drug, HumanIVMeasurement } from "./types";
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/console_data.json`;
 // Set VITE_API_URL at build time to the live engine backend (FastAPI). Empty =
@@ -18,6 +18,7 @@ export interface PredictRequest {
   dose_mg: number;
   route: string;
   name?: string;
+  measured_iv?: HumanIVMeasurement[];
 }
 
 class SisyphusClient {
@@ -40,16 +41,18 @@ class SisyphusClient {
     return !!API_BASE;
   }
 
-  async health(): Promise<boolean> {
-    if (!API_BASE) return false;
+  async health() {
+    const offline = { live: false, measuredIV: false };
+    if (!API_BASE) return offline;
     try {
       const res = await fetch(`${API_BASE}/health`, { method: "GET" });
-      if (!res.ok) return false;
-      const info = (await res.json()) as { version?: string };
+      if (!res.ok) return offline;
+      const info = (await res.json()) as { version?: string; supports_measured_iv?: boolean };
       const normalized = String(info.version || "").split("+")[0];
-      return normalized === SUPPORTED_MODEL_MAJOR_MINOR || normalized.startsWith(`${SUPPORTED_MODEL_MAJOR_MINOR}.`);
+      const live = normalized === SUPPORTED_MODEL_MAJOR_MINOR || normalized.startsWith(`${SUPPORTED_MODEL_MAJOR_MINOR}.`);
+      return { live, measuredIV: live && info.supports_measured_iv === true };
     } catch {
-      return false;
+      return offline;
     }
   }
 
@@ -64,7 +67,11 @@ class SisyphusClient {
       let detail = `Prediction failed (${res.status}).`;
       try {
         const e = await res.json();
-        if (e && e.detail) detail = e.detail;
+        if (typeof e?.detail === "string") detail = e.detail;
+        else if (Array.isArray(e?.detail)) {
+          detail = e.detail.map((v: { loc: (string | number)[]; msg: string }) =>
+            `${v.loc.slice(1).join(".")}: ${v.msg}`).join(". ");
+        }
       } catch {
         /* ignore */
       }

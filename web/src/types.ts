@@ -46,6 +46,14 @@ export interface Disposition {
   clint: number | null;
 }
 
+export interface HumanIVMeasurement {
+  parent_inchikey: string;
+  vdss_l_kg: number;
+  cl_ml_min_kg: number;
+  source: string;
+  source_verified: true;
+}
+
 export interface Drug {
   id: string;
   name: string;
@@ -64,6 +72,8 @@ export interface Drug {
   executionStatus?: string;
   artifactProvenance?: Record<string, string>;
   meta: MetaEndpoints;
+  primaryCmax?: { mgL: number; method: string };
+  measuredIV?: HumanIVMeasurement[];
   endpointSources?: Record<string, string | null>;
   cmax90ci: [number, number] | null; // residual 90% PI
   intervalSource?: string | null;

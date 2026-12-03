@@ -144,6 +144,16 @@ def feature_schema_v2() -> dict[str, Any]:
     }
 
 
+def compute_feature_hash_measured_iv() -> str:
+    """Fingerprint the fitted 27 inputs on caffeine with VDss 1 and CL 5."""
+    from sisyphus.core import HumanIVMeasurement
+    from sisyphus.ml.measured_iv import measured_iv_features
+
+    record = HumanIVMeasurement("RYYVLZVUVIJVGH-UHFFFAOYSA-N", 1.0, 5.0, "schema fixture", True)
+    features = measured_iv_features(CANONICAL_SMILES, (record,))
+    return hashlib.sha256(features.round(12).astype("<f8").tobytes()).hexdigest()
+
+
 def compute_feature_hash_logp_corr_6() -> str:
     """Fingerprint the six Crippen-correction inputs on canonical caffeine."""
     import numpy as np
@@ -220,6 +230,8 @@ def verify_model_artifact(model_json_path: Path | str) -> dict[str, Any]:
         expected = _current_feature_hash_v1()
     elif name == "compute_features_v2":
         expected = _current_feature_hash_v2()
+    elif name == "measured_iv_features":
+        expected = compute_feature_hash_measured_iv()
     elif name == "logp_corr_6":
         expected = compute_feature_hash_logp_corr_6()
     else:

@@ -5,6 +5,16 @@
 import type { AppState, ConsoleData, WorkflowId } from "../types";
 import { drugById } from "../data";
 
+export interface IVDraft {
+  parentKey: string;
+  vdss: string;
+  cl: string;
+  source: string;
+  reviewed: boolean;
+}
+
+const emptyIV: IVDraft = { parentKey: "", vdss: "", cl: "", source: "", reviewed: false };
+
 type SetFn = (patch: Partial<AppState>) => void;
 
 function DoseInput({ s, set, editable }: { s: AppState; set: SetFn; editable: boolean }) {
@@ -38,6 +48,7 @@ export function RailInputs({
   setSmilesDraft,
   nameDraft,
   setNameDraft,
+  ivDraft, setIVDraft, supportsIV,
   predictError,
 }: {
   wf: WorkflowId;
@@ -49,6 +60,9 @@ export function RailInputs({
   setSmilesDraft: (v: string) => void;
   nameDraft: string;
   setNameDraft: (v: string) => void;
+  ivDraft: IVDraft | null;
+  setIVDraft: (v: IVDraft | null) => void;
+  supportsIV: boolean;
   predictError: string | null;
 }) {
   const drug = drugById(data, s.drugId);
@@ -99,6 +113,28 @@ export function RailInputs({
             onChange={(e) => setNameDraft(e.target.value)}
             style={{ marginTop: 7, fontSize: 12 }}
           />
+          {supportsIV && (
+            <div className="iv-fields">
+              <label><input type="checkbox" checked={ivDraft !== null}
+                onChange={(e) => setIVDraft(e.target.checked ? emptyIV : null)} /> Use measured human IV data</label>
+              {ivDraft && <>
+                {([
+                  ["parentKey", "Source parent InChIKey"],
+                  ["vdss", "IV VDss (L/kg)"],
+                  ["cl", "IV CL (mL/min/kg)"],
+                  ["source", "Source and table, page or record"],
+                ] as const).map(([key, label]) => (
+                  <label key={key}>{label}
+                    <input className="inp" value={ivDraft[key]}
+                      type={key === "cl" || key === "vdss" ? "number" : "text"} step="any"
+                      onChange={(e) => setIVDraft({ ...ivDraft, [key]: e.target.value, reviewed: false })} />
+                  </label>
+                ))}
+                <label><input type="checkbox" checked={ivDraft.reviewed}
+                  onChange={(e) => setIVDraft({ ...ivDraft, reviewed: e.target.checked })} /> I checked the parent, human IV measurements and units in this source.</label>
+              </>}
+            </div>
+          )}
           {predictError && (
             <div style={{ marginTop: 7, fontFamily: "var(--mono)", fontSize: 10.5, color: "oklch(0.46 0.1 52)" }}>
               {predictError}
@@ -171,7 +207,7 @@ export function RailInputs({
             <div className="seg">
               {(["hybrid", "engine", "ml"] as const).map((m) => (
                 <button key={m} className={s.method === m ? "on" : ""} onClick={() => set({ method: m })}>
-                  {m}
+                  {isCustom && ivDraft && m === "hybrid" ? "IV-informed" : m}
                 </button>
               ))}
             </div>

@@ -7,17 +7,19 @@ scripts, monkeypatch the meta learner, change cwd, or rescale a second curve.
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from typing import Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from rdkit.Chem import MolFromSmiles, rdMolDescriptors
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from sisyphus import __version__
+from sisyphus.core import HumanIVMeasurement
 from sisyphus.pipeline.predict import predict
 from sisyphus.predict.adme import predict_adme
 from sisyphus.predict.chemistry import compute_profile
@@ -50,7 +52,7 @@ def _pkfit(tmax: float | None, half_life: float | None) -> dict[str, float | Non
 
 
 limiter = Limiter(key_func=client_ip)
-app = FastAPI(title="Sisyphus structure-only Cmax API", version=__version__)
+app = FastAPI(title="Sisyphus oral Cmax API", version=__version__)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(
@@ -61,6 +63,16 @@ app.add_middleware(
 )
 
 
+class IVRecordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    parent_inchikey: str = Field(pattern=r"^[A-Z]{14}-[A-Z]{10}-[A-Z]$")
+    vdss_l_kg: float = Field(gt=0, allow_inf_nan=False, strict=True)
+    cl_ml_min_kg: float = Field(gt=0, allow_inf_nan=False, strict=True)
+    source: str = Field(min_length=1, max_length=1024)
+    source_verified: StrictBool
+
+
 class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -68,6 +80,7 @@ class PredictRequest(BaseModel):
     dose_mg: float = Field(default=100.0, gt=0, le=100000, allow_inf_nan=False)
     route: Literal["oral"] = "oral"
     name: str | None = Field(default=None, max_length=200)
+    measured_iv: list[IVRecordRequest] | None = Field(default=None, min_length=1, max_length=32)
 
 
 @app.get("/health")
@@ -77,6 +90,7 @@ def health() -> dict:
         "version": __version__,
         "profile": get_resource_config().profile,
         "primary_output": "CmaxPrediction",
+        "supports_measured_iv": True,
     }
 
 
@@ -100,7 +114,13 @@ def do_predict(request: Request, req: PredictRequest) -> dict:
         raise HTTPException(status_code=400, detail="Dose must be positive and finite.")
     route = req.route
     try:
-        result = predict(smiles, dose, route=route, n_mc_samples=0, strict=True)
+        result = predict(
+            smiles, dose, route=route, n_mc_samples=0, strict=True,
+            measured_iv=(
+                tuple(HumanIVMeasurement(**r.model_dump()) for r in req.measured_iv)
+                if req.measured_iv else None
+            ),
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
@@ -115,8 +135,9 @@ def do_predict(request: Request, req: PredictRequest) -> dict:
 
     profile = compute_profile(smiles)
     adme = predict_adme(profile)
-    track_values = dict(cmax.tracks)
-    weights = dict(cmax.weights)
+    meta = result.meta_comparison or cmax
+    track_values = dict(meta.tracks)
+    weights = dict(meta.weights)
 
     if engine is not None:
         curve_t, curve_c = _downsample(engine.time_h, engine.concentration_mg_l)
@@ -148,8 +169,10 @@ def do_predict(request: Request, req: PredictRequest) -> dict:
         "adFlags": list(result.ad_flags),
         "executionStatus": result.execution_status,
         "artifactProvenance": dict(result.artifact_provenance),
+        "primaryCmax": {"mgL": _sig(cmax.cmax.mean), "method": cmax.method},
+        "measuredIV": [asdict(record) for record in result.measured_iv],
         "meta": {
-            "cmax": _sig(cmax.cmax.mean),
+            "cmax": _sig(meta.cmax.mean),
             "tmax": _sig(engine_tmax),
             "auc": _sig(engine_auc),
             "thalf": _sig(engine_half),

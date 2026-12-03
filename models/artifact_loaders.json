@@ -13,6 +13,7 @@
   "models/adme/xgboost_thalf_v1.json": null,
   "models/adme/xgboost_vdss.json": "sisyphus.predict.adme",
   "models/adme/xgboost_vdss_v2.json": null,
+  "models/direct_pk/measured_iv_cmax.json": "sisyphus.ml.measured_iv",
   "models/direct_pk/xgboost_clf.json": "sisyphus.ml.clf_predictor",
   "models/direct_pk/xgboost_cmax.json": "sisyphus.ml.models",
   "models/direct_pk/xgboost_cmax_v2_mw.json": null,
