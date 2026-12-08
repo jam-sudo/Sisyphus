@@ -51,17 +51,17 @@ a:hover{text-decoration:underline}
 /* hero */
 .hero{padding:64px 0 56px;border-bottom:1px solid var(--hair)}
 .hero .grid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--blue-deep);background:var(--blue-soft);padding:5px 11px;border-radius:999px;margin-bottom:20px}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,56px);line-height:1.04;letter-spacing:-0.02em;margin:0 0 18px}
-.sub{font-size:16.5px;color:var(--ink-soft);max-width:34em;margin:0 0 26px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.5vw,52px);line-height:1.04;letter-spacing:-0.02em;text-wrap:balance;margin:0 0 18px}
+.hero ul{margin:0 0 26px;padding-left:1.2em;font-size:16px;line-height:1.45;color:var(--ink-soft)}
+.hero li+li{margin-top:6px}
+.hero li::marker{color:var(--blue)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
 .stats{display:grid;grid-template-columns:repeat(4,auto);gap:30px;border-top:1px solid var(--hair);padding-top:20px}
 .stat .v{font-family:var(--serif);font-weight:600;font-size:27px;letter-spacing:-0.01em;line-height:1}
 .stat .k{font-family:var(--mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-mute);margin-top:7px}
 .shot{border:1px solid var(--hair);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,22,28,.05),0 30px 70px -45px rgba(20,22,28,.5);display:block;background:var(--surface-2)}
 .shot img{display:block;width:100%;height:auto}
-.shotcap{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--ink-mute);margin-top:10px;text-align:center}
+.shotcap{font-size:14px;line-height:1.5;color:var(--ink-soft);margin-top:10px}
 
 /* sections */
 section{padding:56px 0;border-bottom:1px solid var(--hair)}
@@ -124,6 +124,10 @@ footer{padding:40px 0 56px}
   .wf-grid{grid-template-columns:1fr}
   .hero{padding:44px 0 40px}
 }
+@media(max-width:360px){
+  .topbar .row{gap:6px;padding-inline:14px}
+  .topbar .ver{display:none}
+}
 </style>
 </head>
 <body>
@@ -145,9 +149,14 @@ footer{padding:40px 0 56px}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>oral structure + dose → Cmax</span>
-      <h1>Structure-only C<sub>max</sub>.<br />Evidence stated plainly.</h1>
-      <p class="sub">Sisyphus predicts single-dose oral C<sub>max</sub> from a parent-drug SMILES and dose. A separate graph-based PBPK solve provides mechanistic research outputs; those endpoints are not presented as if they came from the C<sub>max</sub> ensemble.</p>
+      <h1>Estimate peak drug levels to screen compounds before human studies.</h1>
+      <ul>
+        <li>Start with a chemical structure and one oral dose.</li>
+        <li>See the simulated plasma curve and time to peak.</li>
+        <li>Compare predictions from simulation and machine learning.</li>
+        <li>Use human IV measurements for a second peak estimate.</li>
+        <li>Check predicted peaks against measurements for 73 development compounds.</li>
+      </ul>
       <div class="cta">
         <a class="btn primary" href="/app/">Launch the console →</a>
         <a class="btn ghost" href="https://github.com/jam-sudo/Sisyphus">View on GitHub</a>
@@ -160,8 +169,8 @@ footer{padding:40px 0 56px}
       </div>
     </div>
     <div>
-      <a class="shot" href="/app/"><img src="docs/figures/console-predict.png" alt="Sisyphus PBPK Console — caffeine prediction view" loading="lazy" /></a>
-      <div class="shotcap">The interactive console — a real prediction, rendered.</div>
+      <a class="shot" href="/app/" aria-label="Explore the caffeine prediction in the console"><img src="docs/figures/console-predict.png" width="1116" height="606" alt="Simulated caffeine concentration peaks at about half an hour and then declines." /></a>
+      <div class="shotcap">After a 100 mg oral dose of caffeine, the blue curve shows simulated plasma levels. The dashed horizontal line marks the combined peak estimate.</div>
     </div>
   </div>
 </section>
