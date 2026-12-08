@@ -18,7 +18,7 @@ function initialRoute() {
     }
     if (typeof old?.drugId === "string" && /^[a-z]+$/.test(old.drugId) && old.drugId !== "custom") return "#compound/" + old.drugId;
   } catch { /* Storage is optional. */ }
-  return "";
+  return "#predict";
 }
 
 function Method({ quickstart }: { quickstart: boolean }) {
@@ -74,27 +74,27 @@ export function App() {
     <a href="#main" className="skip" onClick={(e) => {
       e.preventDefault(); document.getElementById("main")?.focus();
     }}>Skip to content</a>
-    <header><div className="wrap bar">
+    <header><div className={"wrap bar" + (live ? " console-bar" : "")}>
       <a href={example} className="brand"><img alt="" src={assetBase + "favicon.svg"} width="27" height="27" />Sisyphus</a>
       <span className="descriptor">Oral C<sub>max</sub> from structure and dose</span>
       <nav aria-label="Main navigation">
-        <a href={profile && drug ? "#compound/" + drug.id : example} aria-current={profile ? "page" : undefined}>Compounds</a>
-        <a href={isTemporal ? "#benchmark/temporal" : development} aria-current={bench ? "page" : undefined}>Benchmark</a>
         <a className="predict-link" href="#predict" aria-current={live ? "page" : undefined}
           onClick={() => { if (live) document.getElementById("smiles")?.focus(); }}>Predict from SMILES</a>
+        <a href={profile && drug ? "#compound/" + drug.id : example} aria-current={profile ? "page" : undefined}>Compounds</a>
+        <a href={isTemporal ? "#benchmark/temporal" : development} aria-current={bench ? "page" : undefined}>Benchmark</a>
       </nav>
     </div></header>
-    <div className="wrap shell">
-      <aside aria-label={bench ? "Evaluation cohorts" : "Example compounds"}>
+    <div className={live ? "wrap console-shell" : "wrap shell"}>
+      {!live && <aside aria-label={bench ? "Evaluation cohorts" : "Example compounds"}>
         {bench ? <><div className="index-cap"><span>Evaluation cohorts</span><span>N</span></div>
           <div className="index"><a href={development} aria-current={!isTemporal || undefined}>Development<span className="dose">{data?.benchmark.n_development}</span></a>
             <a href="#benchmark/temporal" aria-current={isTemporal || undefined}>Temporal<span className="dose">{temporal.n}</span></a></div></> :
           <><div className="index-cap"><span>Example compounds</span><span>Dose</span></div>
             <div className="index">{data?.drugs.map(compoundLink)}</div>
             <p className="aside-note">Each example uses a fixed oral dose. <a href="#predict">Predict from SMILES</a> to use your own structure or dose.</p></>}
-      </aside>
+      </aside>}
       <main id="main" tabIndex={-1}>
-        <PredictionForm active={live} />
+        <PredictionForm active={live} examples={data?.drugs} />
         {!live && (help ? <Method quickstart={page === "quickstart"} /> :
           !data || !drug ? <div role="status"><h1>Compound workbench</h1>
             <p>{loading ? "Loading example and benchmark data…" : error}</p>

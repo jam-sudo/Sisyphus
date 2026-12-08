@@ -60,8 +60,9 @@ export function ConcChart({ curve, end, peak, peakTime, estimate, estimator }: C
   const peakRight = peakTime != null && x(peakTime) > right - 122;
   const peakLabelY = peak == null ? top : y(peak) - 11;
   let referenceLabelY = estimate == null ? top : Math.max(top + 3, y(estimate) - 6);
-  if (showPeak && Math.abs(referenceLabelY - peakLabelY) < 20) {
-    referenceLabelY = peakLabelY + 20 <= bottom - 3 ? peakLabelY + 20 : peakLabelY - 20;
+  if (showPeak && estimate != null && Math.abs(referenceLabelY - peakLabelY) < 20) {
+    const below = Math.max(peakLabelY + 20, y(estimate) + 16);
+    referenceLabelY = below <= bottom - 3 ? below : Math.min(peakLabelY - 20, y(estimate) - 6);
   }
   const mark = cursor === null ? undefined : curve.filter(([t]) => t <= end).reduce<Pt | undefined>(
     (best, p) => !best || Math.abs(p[0] - cursor) < Math.abs(best[0] - cursor) ? p : best, undefined);

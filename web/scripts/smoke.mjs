@@ -4,11 +4,42 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { readFileSync, readdirSync } from "node:fs";
+import { Worker } from "node:worker_threads";
+import { once } from "node:events";
 import { pathToFileURL } from "node:url";
 
 const data = readFileSync(new URL("../dist/data/console_data.json", import.meta.url), "utf8");
-const bundle = readdirSync(new URL("../dist/assets/", import.meta.url)).find((f) => f.endsWith(".js"));
+const entry = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+const bundle = entry.match(/src="\.\/assets\/([^"]+\.js)"/)?.[1];
 if (!bundle) throw new Error("no built JS bundle in dist/assets — run `npm run build` first");
+
+const assets = new URL("../dist/assets/", import.meta.url);
+const structureFile = readdirSync(assets).find((name) => /^structure\.worker-.*\.js$/.test(name));
+assert.ok(structureFile, "built structure worker");
+const parser = new Worker(`
+  const { parentPort, workerData } = require("node:worker_threads");
+  globalThis.self = globalThis;
+  self.location = new URL(workerData);
+  self.postMessage = (value) => parentPort.postMessage(value);
+  import(workerData).then(() => parentPort.on("message", data => self.onmessage({ data })));
+`, { eval: true, workerData: new URL(structureFile, assets).href });
+try {
+  for (const smiles of ["CCO", "C1CC"]) {
+    const response = once(parser, "message");
+    parser.postMessage(smiles);
+    const [reply] = await response;
+    assert.equal(reply.smiles, smiles);
+    if (smiles === "CCO") {
+      assert.equal(reply.drawing.formula, "C2H6O");
+      assert.equal(reply.drawing.mass.toFixed(2), "46.07");
+      assert.match(reply.drawing.src, /^data:image\/svg\+xml/);
+    } else {
+      assert.equal(reply.drawing, null);
+    }
+  }
+} finally {
+  await parser.terminate();
+}
 
 const dom = new JSDOM(`<!DOCTYPE html><html><body><div id="root"></div></body></html>`, {
   url: "http://localhost/",
@@ -137,6 +168,25 @@ await settle();
 const smiles = find("#smiles");
 assert.equal(document.activeElement, smiles);
 assert.equal(smiles.value, "");
+assert.equal(find(".output-pane .pane-heading h2").textContent, "Stored reference profile");
+assert.match(find(".output-pane .profile").textContent, /Caffeine/);
+assert.equal(root.querySelector(".live-result"), null);
+assert.ok(find("button[type=submit]").disabled);
+find(".output-pane .text-button").click(); await settle();
+assert.equal(find("#smiles").value, caffeine.smiles);
+assert.equal(find("#dose").value, String(caffeine.dose));
+await input("#dose", "50");
+assert.equal(root.querySelector(".output-pane .metric"), null);
+assert.match(find(".structure-canvas img").src, /structures\/caffeine\.png$/);
+await select(".load-example", "midazolam");
+assert.equal(find("#dose").value, "5");
+assert.match(find(".output-pane .profile").textContent, /Midazolam/);
+await input("#smiles", "CCO");
+assert.equal(find(".name-field input").value, "");
+find(".editor-label .text-button").click(); await settle();
+assert.equal(find("#smiles").value, "");
+assert.equal(find("#dose").value, "100");
+assert.equal(root.querySelector(".output-pane .metric"), null);
 const run = () => find("button[type=submit]").click();
 if (!checks) {
   assert.ok(find("button[type=submit]").disabled);
