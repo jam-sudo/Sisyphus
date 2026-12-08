@@ -17,16 +17,16 @@ export interface Curve {
 /** 1-compartment-with-absorption approximation inferred from engine Tmax
  *  and half-life, used for client-side multi-dose interactivity. */
 export interface PkFit {
-  ka: number; // /h
-  ke: number; // /h
-  thalf: number; // h
+  ka: number | null; // /h
+  ke: number | null; // /h
+  thalf: number | null; // h
 }
 
 export interface MetaEndpoints {
   cmax: number; // mg/L
   tmax: number; // h
   auc: number; // mg·h/L (AUC0-t)
-  thalf: number; // h
+  thalf: number | null; // h
 }
 
 export interface Tracks {
@@ -138,20 +138,4 @@ export interface ConsoleData {
   drugs: Drug[];
 }
 
-/* ---------------- UI state ---------------- */
-export interface AppState {
-  drugId: string;
-  dose: number;
-  route: Route;
-  method: "hybrid" | "engine" | "ml";
-  benchSet: string;
-}
-
-export type WorkflowId = "predict" | "benchmark";
-
-export interface WorkflowCfg {
-  id: WorkflowId;
-  label: string;
-  desc: string;
-  tabs: string[];
-}
+export type Estimator = "hybrid" | "engine" | "ml" | "measured_iv" | "clf" | "vdss";

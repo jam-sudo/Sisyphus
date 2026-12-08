@@ -74,6 +74,7 @@ def main() -> None:
     _run(str(ROOT / "scripts/sync_public_model_metrics.py"))
     for name in ("benchmark.json", "console_data.json"):
         shutil.copy2(ROOT / "web/public/data" / name, ROOT / "app/data" / name)
+    shutil.copytree(ROOT / "web/public/structures", ROOT / "app/structures", dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

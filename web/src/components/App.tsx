@@ -1,341 +1,111 @@
-/* ============================================================
-   App.tsx — Sisyphus console shell: rail, nav, run flow, state.
-   Loads real-engine data via the data layer; ported from app.jsx.
-   ============================================================ */
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { AppState, Drug, WorkflowId } from "../types";
-import { useConsoleData, drugById, engineClient } from "../data";
-import { Pill } from "./panels";
-import { RailInputs, type IVDraft } from "./RailInputs";
-import { WorkflowView, WORKFLOWS } from "./workflows";
+import { useEffect, useState } from "react";
+import { assetBase, useConsoleData } from "../data";
+import type { Drug } from "../types";
+import { PredictionForm } from "./PredictionForm";
+import { BenchmarkView, temporal } from "./workflows/BenchmarkView";
+import { PredictView } from "./workflows/PredictView";
 
-const DEFAULT_STATE: AppState = {
-  drugId: "caffeine",
-  dose: 100,
-  route: "oral",
-  method: "hybrid",
-  benchSet: "scaffold",
-};
+const repo = "https://github.com/jam-sudo/Sisyphus";
+const example = "#compound/caffeine";
+const development = "#benchmark/development";
 
-const num = (v: unknown, fallback: number): number =>
-  typeof v === "number" && Number.isFinite(v) ? v : fallback;
-
-/** Coerce an arbitrary (possibly stale/malformed) persisted blob into a valid
- *  AppState — whitelisting keys/types so old localStorage shapes can't crash. */
-function sanitize(raw: unknown): AppState {
-  const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const b = DEFAULT_STATE;
-  return {
-    drugId: typeof p.drugId === "string" && p.drugId !== "custom" ? p.drugId : b.drugId,
-    dose: Math.max(0, num(p.dose, b.dose)),
-    route: "oral", // both tiers are oral-only; the live API accepts route="oral" only
-    method: p.method === "engine" || p.method === "ml" ? p.method : "hybrid",
-    benchSet: typeof p.benchSet === "string" ? p.benchSet : b.benchSet,
-  };
-}
-
-function loadState(): AppState {
+function initialRoute() {
+  if (window.location.hash || !window.location.pathname.endsWith("/app/")) return window.location.hash;
   try {
-    const raw = localStorage.getItem("sisyphus_state");
-    if (raw) return sanitize(JSON.parse(raw));
-  } catch {
-    /* ignore */
-  }
-  return sanitize(null);
+    const old = JSON.parse(localStorage.getItem("sisyphus_state") || "{}");
+    if (localStorage.getItem("sisyphus_wf") === "benchmark") {
+      return old?.benchSet === "temporal" ? "#benchmark/temporal" : development;
+    }
+    if (typeof old?.drugId === "string" && /^[a-z]+$/.test(old.drugId) && old.drugId !== "custom") return "#compound/" + old.drugId;
+  } catch { /* Storage is optional. */ }
+  return "";
 }
 
-const RUN_LABELS: Record<WorkflowId, string> = {
-  predict: "View prediction",
-  benchmark: "View benchmark",
-};
+function Method({ quickstart }: { quickstart: boolean }) {
+  return <article className="method-page">
+    <h1>{quickstart ? "Command-line quickstart" : "Model and methods"}</h1>
+    {!quickstart && <>
+      <p>The whole-body PBPK engine compiles organ, blood-flow and clearance equations from a physiological graph. Its concentration curve describes a single oral dose.</p>
+      <p>The hybrid model estimates peak plasma concentration by combining available engine, direct ML, clearance and distribution tracks. Reviewed human IV clearance and steady-state volume can inform a separate oral peak estimate.</p>
+      <p>Empirical residual intervals describe errors on the development cohort. Parameter Monte Carlo intervals describe variation in a mechanistic simulation. Each interval has its own source.</p>
+      <p><a href={repo + "#method"}>Model equations and prediction pipeline</a></p>
+      <h2>Command-line quickstart</h2>
+    </>}
+    <p>Install the Python package and predict a single 100 mg oral dose of caffeine.</p>
+    <pre><code>{'git clone https://github.com/jam-sudo/Sisyphus\ncd Sisyphus\npip install -e ".[dev,ml]"\nsisyphus predict --smiles "Cn1c(=O)c2c(ncn2C)n(C)c1=O" --dose 100'}</code></pre>
+    <p><a href={repo + "#quickstart"}>Quickstart and CLI options</a></p>
+    <h2>Research documentation</h2>
+    <ul><li><a href="/Sisyphus_Preprint.pdf">Preprint (PDF)</a></li>
+      <li><a href={repo + "/blob/main/docs/reproducibility.md"}>Reproducibility</a></li>
+      <li><a href={repo + "/blob/main/docs/sbi_multi_drug_results.md"}>Simulation-based inference results</a></li>
+      <li><a href={repo + "/blob/main/docs/engine_advantage_analysis.md"}>Engine performance analysis</a></li></ul>
+  </article>;
+}
 
 export function App() {
   const { data, error, loading } = useConsoleData();
-
-  const [wf, setWf] = useState<WorkflowId>(() => {
-    try {
-      const stored = localStorage.getItem("sisyphus_wf");
-      return WORKFLOWS.some((w) => w.id === stored) ? (stored as WorkflowId) : "predict";
-    } catch {
-      return "predict";
-    }
-  });
-  const [s, setS] = useState<AppState>(loadState);
-  const [tab, setTab] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
-
-  // live engine (arbitrary-SMILES) state
-  const [{ live, measuredIV: supportsIV }, setHealth] = useState({ live: false, measuredIV: false });
-  const [ivDraft, setIVDraft] = useState<IVDraft | null>(null);
-  const [customDrug, setCustomDrug] = useState<Drug | null>(null);
-  const [predicting, setPredicting] = useState(false);
-  const [predictError, setPredictError] = useState<string | null>(null);
-  const [smilesDraft, setSmilesDraft] = useState("");
-  const [nameDraft, setNameDraft] = useState("");
-  const requestKey = JSON.stringify([s.drugId, s.dose, s.route, smilesDraft.trim(), nameDraft.trim(), ivDraft]);
-  const requestKeyRef = useRef(requestKey);
-  requestKeyRef.current = requestKey;
-
-  const set = (patch: Partial<AppState>) => setS((prev) => ({ ...prev, ...patch }));
-
-  // probe the live backend once
+  const [route, setRoute] = useState(initialRoute);
   useEffect(() => {
-    let alive = true;
-    engineClient.health().then((ok) => alive && setHealth(ok));
-    return () => {
-      alive = false;
-    };
+    const imported = initialRoute();
+    if (imported && !window.location.hash) window.history.replaceState(null, "", imported);
+    const change = () => { setRoute(window.location.hash); window.scrollTo(0, 0); };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
   }, []);
+  const [page, id] = route.slice(1).split("/");
+  const bench = ["benchmark", "evidence", "validation"].includes(page);
+  const live = page === "predict" || page === "workflows";
+  const help = ["method", "ideas", "quickstart"].includes(page);
+  const profile = !bench && !live && !help;
+  const isTemporal = bench && id === "temporal";
+  const drug = data?.drugs.find((d) => d.id === id) ?? data?.drugs[0];
+  const title = live ? "Predict from SMILES" : bench ? (isTemporal ? "Temporal challenge" : "Development benchmark") :
+    help ? (page === "quickstart" ? "Command-line quickstart" : "Model and methods") : (drug?.name || "Compound profiles");
+  useEffect(() => { document.title = title + " · Sisyphus PBPK"; }, [title]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("sisyphus_state", JSON.stringify(s));
-    } catch {
-      /* ignore */
-    }
-  }, [s]);
-  useEffect(() => {
-    try {
-      localStorage.setItem("sisyphus_wf", wf);
-    } catch {
-      /* ignore */
-    }
-  }, [wf]);
+  const summary = data?.benchmark.overall.meta;
 
-  // Static presets are immutable records of one exact engine solve. Never
-  // fabricate a new dose by rescaling their tracks or concentration curve.
-  useEffect(() => {
-    if (!data || s.drugId === "custom") return;
-    const preset = drugById(data, s.drugId);
-    setS((prev) =>
-      prev.dose === preset.dose && prev.route === "oral"
-        ? prev
-        : { ...prev, dose: preset.dose, route: "oral" }
-    );
-  }, [data, s.drugId]);
-
-  // A live result is valid only for the exact SMILES+dose request that made it.
-  useEffect(() => {
-    if (s.drugId === "custom") setCustomDrug(null);
-  }, [s.drugId, s.dose, s.route, smilesDraft, nameDraft, ivDraft]);
-
-  if (loading) {
-    return (
-      <div className="bootscreen">
-        <div className="mark" />
-        <div className="spin" />
-        <div>loading engine data …</div>
-      </div>
-    );
-  }
-  if (error || !data) {
-    return (
-      <div className="bootscreen err">
-        <div className="mark" />
-        <div>Could not load engine data.</div>
-        <div style={{ maxWidth: 480, textAlign: "center", lineHeight: 1.6 }}>{error}</div>
-        <div>
-          Generate it with <code>/opt/miniconda3/bin/python scripts/gen_console_data.py</code>
-        </div>
-      </div>
-    );
+  function compoundLink(d: Drug) {
+    return <a key={d.id} href={"#compound/" + d.id} aria-current={profile && drug?.id === d.id || undefined}>
+      <span>{d.name}</span><span className="dose">{d.dose} mg</span></a>;
   }
 
-  const isCustom = s.drugId === "custom";
-  const activeDrug: Drug | null = isCustom ? customDrug : drugById(data, s.drugId);
-  const wfCfg = WORKFLOWS.find((x) => x.id === wf) ?? WORKFLOWS[0];
-  const tabs = wf === "benchmark"
-    ? [`Development N=${data.benchmark.n_development}`, ...wfCfg.tabs.slice(1)]
-    : wfCfg.tabs;
-  const safeTab = Math.min(tab, tabs.length - 1);
-  const customPredictMode = wf === "predict" && isCustom;
-  const busy = predicting;
-
-  async function run() {
-    if (customPredictMode) {
-      const submittedKey = requestKeyRef.current;
-      const smiles = smilesDraft.trim();
-      if (!smiles) return setPredictError("Enter a SMILES string.");
-      if (!live) return setPredictError("Live engine is offline — pick a preset compound.");
-      if (ivDraft && (!ivDraft.reviewed || !ivDraft.source.trim() ||
-          !/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/.test(ivDraft.parentKey.trim()) ||
-          ![+ivDraft.vdss, +ivDraft.cl].every((v) => Number.isFinite(v) && v > 0))) {
-        return setPredictError("Enter the full source parent InChIKey, positive CL and VDss, and confirm the source review.");
-      }
-      setPredicting(true);
-      setPredictError(null);
-      try {
-        const d = await engineClient.predict({
-          smiles,
-          dose_mg: s.dose,
-          route: s.route,
-          name: nameDraft.trim() || undefined,
-          measured_iv: ivDraft ? [{
-            parent_inchikey: ivDraft.parentKey.trim(), vdss_l_kg: +ivDraft.vdss, cl_ml_min_kg: +ivDraft.cl,
-            source: ivDraft.source.trim(), source_verified: true,
-          }] : undefined,
-        });
-        if (requestKeyRef.current === submittedKey) {
-          setCustomDrug(d);
-          setToast("prediction complete · " + d.name);
-          setTimeout(() => setToast(null), 1900);
-        }
-      } catch (e) {
-        if (requestKeyRef.current === submittedKey)
-          setPredictError(e instanceof Error ? e.message : String(e));
-      } finally {
-        setPredicting(false);
-      }
-      return;
-    }
-    setTab(0);
-    setToast(wf === "benchmark" ? `showing development benchmark · N=${data?.benchmark.n_development ?? "?"}` : "showing frozen prediction · " + (activeDrug?.name ?? ""));
-    setTimeout(() => setToast(null), 1900);
-  }
-
-  function changeWf(id: WorkflowId) {
-    setWf(id);
-    setTab(0);
-  }
-
-  let badges: ReactNode;
-  if (wf === "benchmark") {
-    badges = (
-      <>
-        <Pill kind="dom">scaffold split</Pill>
-        <Pill kind="mute">seed 42</Pill>
-      </>
-    );
-  } else if (!activeDrug) {
-    badges = live ? <Pill kind="mute">awaiting SMILES</Pill> : <Pill kind="warn">live engine offline</Pill>;
-  } else {
-    badges = (
-      <>
-        <Pill kind={activeDrug.inDomain ? "dom" : "warn"}>{activeDrug.inDomain ? "in domain" : "out of domain"}</Pill>
-        <Pill kind={activeDrug.inDomain ? "dom" : "warn"}>confidence not calibrated</Pill>
-      </>
-    );
-  }
-
-  const runHint = customPredictMode
-    ? live ? "live engine prediction" : "live engine offline"
-    : wf === "benchmark"
-    ? "precomputed bootstrap summary"
-    : "frozen reference-dose prediction";
-
-  return (
-    <div className="stage">
-      <div className="app">
-        {/* RAIL */}
-        <aside className="rail">
-          <div className="rail-top">
-            <div className="brand">
-              <div className="mark" />
-              <div className="nm">Sisyphus</div>
-              <div className="ver">v0.4</div>
-            </div>
-            <div className="navlab">Workflow</div>
-            <nav className="nav">
-              {WORKFLOWS.map((x) => (
-                <button key={x.id} className={wf === x.id ? "on" : ""} onClick={() => changeWf(x.id)}>
-                  <span className="g" />
-                  {x.label}
-                  <span className="desc">{x.desc}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-          <div className="rail-fields">
-            <RailInputs
-              wf={wf}
-              s={s}
-              set={set}
-              data={data}
-              live={live}
-              smilesDraft={smilesDraft}
-              setSmilesDraft={(value) => { setSmilesDraft(value); setIVDraft(null); }}
-              supportsIV={supportsIV}
-              ivDraft={ivDraft}
-              setIVDraft={setIVDraft}
-              nameDraft={nameDraft}
-              setNameDraft={setNameDraft}
-              predictError={predictError}
-            />
-          </div>
-          <div className="rail-run">
-            <button
-              className="btn-run"
-              onClick={run}
-              disabled={busy || (customPredictMode && (!live || !smilesDraft.trim()))}
-            >
-              {busy ? (
-                <>
-                  <span className="spin" />
-                  {predicting ? "predicting…" : "solving…"}
-                </>
-              ) : (
-                <>{customPredictMode ? "Predict SMILES" : RUN_LABELS[wf]}&nbsp; →</>
-              )}
-            </button>
-            <div className="run-hint">{runHint}</div>
-          </div>
-        </aside>
-
-        {/* MAIN */}
-        <section className="main">
-          <div className="mbar">
-            <div className="title">
-              {wf === "benchmark" ? (
-                <div className="dn">
-                  Development benchmark <span className="sub">SMILES + dose + route → Cₘₐₓ · not independent</span>
-                </div>
-              ) : activeDrug ? (
-                <div className="dn">
-                  {activeDrug.name} <span className="sub">{activeDrug.formula} · {activeDrug.mw}</span>
-                </div>
-              ) : (
-                <div className="dn">
-                  Custom compound <span className="sub">enter a SMILES →</span>
-                </div>
-              )}
-            </div>
-            <div className="badges">{badges}</div>
-          </div>
-          <div className="tabs">
-            {tabs.map((t, i) => (
-              <button key={t} className={safeTab === i ? "on" : ""} onClick={() => setTab(i)}>
-                {t}
-              </button>
-            ))}
-          </div>
-          <div className={"content" + (busy ? " running" : "")}>
-            {wf !== "benchmark" && !activeDrug ? (
-              <div className="custom-empty">
-                {live
-                  ? "Enter a SMILES string in the rail, then hit Predict SMILES."
-                  : engineClient.apiConfigured()
-                    ? "Live engine is offline — select a preset compound to explore."
-                    : "Live engine not deployed in this build — select a preset compound to explore."}
-              </div>
-            ) : (
-              <WorkflowView wf={wf} s={s} tab={safeTab} running={busy} data={data} drug={activeDrug ?? undefined} />
-            )}
-            {wf === "predict" && !engineClient.apiConfigured() && (
-              <div className="panel" style={{ marginTop: 14 }}>
-                <p className="note" style={{ margin: 0 }}>
-                  Live engine not deployed in this build. Preset predictions are available here; for arbitrary SMILES, use the <a href="/#quickstart">command-line quickstart</a>.
-                </p>
-              </div>
-            )}
-          </div>
-          <div className="provenance">
-            <span className="dot" />
-            real Sisyphus engine · {data.meta_info.engine} · {isCustom && activeDrug ? "live prediction" : "precomputed static tier"}
-          </div>
-        </section>
-
-        {toast && <div className="toast">{toast}</div>}
-      </div>
+  return <>
+    <a href="#main" className="skip" onClick={(e) => {
+      e.preventDefault(); document.getElementById("main")?.focus();
+    }}>Skip to content</a>
+    <header><div className="wrap bar">
+      <a href={example} className="brand"><img alt="" src={assetBase + "favicon.svg"} width="27" height="27" />Sisyphus</a>
+      <span className="descriptor">Oral C<sub>max</sub> from structure and dose</span>
+      <nav aria-label="Main navigation">
+        <a href={profile && drug ? "#compound/" + drug.id : example} aria-current={profile ? "page" : undefined}>Compounds</a>
+        <a href={isTemporal ? "#benchmark/temporal" : development} aria-current={bench ? "page" : undefined}>Benchmark</a>
+        <a className="predict-link" href="#predict" aria-current={live ? "page" : undefined}
+          onClick={() => { if (live) document.getElementById("smiles")?.focus(); }}>Predict from SMILES</a>
+      </nav>
+    </div></header>
+    <div className="wrap shell">
+      <aside aria-label={bench ? "Evaluation cohorts" : "Example compounds"}>
+        {bench ? <><div className="index-cap"><span>Evaluation cohorts</span><span>N</span></div>
+          <div className="index"><a href={development} aria-current={!isTemporal || undefined}>Development<span className="dose">{data?.benchmark.n_development}</span></a>
+            <a href="#benchmark/temporal" aria-current={isTemporal || undefined}>Temporal<span className="dose">{temporal.n}</span></a></div></> :
+          <><div className="index-cap"><span>Example compounds</span><span>Dose</span></div>
+            <div className="index">{data?.drugs.map(compoundLink)}</div>
+            <p className="aside-note">Each example uses a fixed oral dose. <a href="#predict">Predict from SMILES</a> to use your own structure or dose.</p></>}
+      </aside>
+      <main id="main" tabIndex={-1}>
+        <PredictionForm active={live} />
+        {!live && (help ? <Method quickstart={page === "quickstart"} /> :
+          !data || !drug ? <div role="status"><h1>Compound workbench</h1>
+            <p>{loading ? "Loading example and benchmark data…" : error}</p>
+            {!loading && <button onClick={() => window.location.reload()}>Reload data</button>}</div> :
+          bench ? <BenchmarkView data={data.benchmark} isTemporal={isTemporal} /> :
+          <PredictView drug={drug} examples={data.drugs} />)}
+        {profile && summary && <p className="source">In the development cohort, {Math.round(summary.n * summary.pct_2fold / 100)} of {summary.n} hybrid peaks were within twofold of the observed C<sub>max</sub>. <a href={development}>Inspect benchmark</a></p>}
+      </main>
     </div>
-  );
+    <footer><div className="wrap"><span>{data?.meta_info.engine ?? "Sisyphus PBPK"} · Research use</span>
+      <div className="links"><a href="#method">Method</a><a href="#quickstart">CLI</a>
+        <a href="/Sisyphus_Preprint.pdf">Preprint</a><a href={repo}>Source code</a></div></div></footer>
+  </>;
 }
