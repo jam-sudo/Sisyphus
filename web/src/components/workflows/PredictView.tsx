@@ -97,6 +97,7 @@ export function PredictView({ drug, examples }: { drug: Drug; examples?: Drug[] 
         <div><dt>Direct ML estimate</dt><dd>{fmt(drug.tracks.ml)} mg/L</dd></div>
         <div><dt>Primary Cmax source</dt><dd>{drug.primaryCmax?.method ?? drug.endpointSources?.cmax ?? "—"}</dd></div>
       </dl><p className="caption">The engine solves the physiological graph. The hybrid model combines available track estimates using a weighted geometric mean. Its weights were selected on the development cohort.</p>
+      <p className="caption">Structural domain flags identify compounds outside the screening criteria. Confidence estimates have no independent calibration.</p>
       {drug.artifactProvenance && <dl className="artifacts">{Object.entries(drug.artifactProvenance).map(([file, hash]) =>
         <div key={file}><dt>{file}</dt><dd>{hash}</dd></div>)}</dl>}</details>
   </article>;

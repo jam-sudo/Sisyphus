@@ -234,6 +234,8 @@ th[scope="row"] { color: var(--ink); font-size: inherit; }
 .chart .peak path { fill: none; stroke: var(--blue); }
 .chart .annotation { paint-order: stroke; stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; }
 .chart .twofold { fill: #e8eee7; fill-opacity: 0.8; stroke: #9aa89b; stroke-width: 0.9; }
+.chart .threefold { stroke: #7a877c; stroke-width: 1; stroke-dasharray: 2 4; }
+.limit { width: 17px; border-top: 1px dashed #7a877c; }
 .chart .equality { stroke: #576e68; stroke-width: 1.2; }
 .scatter circle { fill: var(--blue); fill-opacity: 0.77; }
 .flagged, .error { color: #843e29; }

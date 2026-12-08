@@ -63,6 +63,8 @@ export function App() {
     help ? (page === "quickstart" ? "Command-line quickstart" : "Model and methods") : (drug?.name || "Compound profiles");
   useEffect(() => { document.title = title + " · Sisyphus PBPK"; }, [title]);
 
+  const summary = data?.benchmark.overall.meta;
+
   function compoundLink(d: Drug) {
     return <a key={d.id} href={"#compound/" + d.id} aria-current={profile && drug?.id === d.id || undefined}>
       <span>{d.name}</span><span className="dose">{d.dose} mg</span></a>;
@@ -99,6 +101,7 @@ export function App() {
             {!loading && <button onClick={() => window.location.reload()}>Reload data</button>}</div> :
           bench ? <BenchmarkView data={data.benchmark} isTemporal={isTemporal} /> :
           <PredictView drug={drug} examples={data.drugs} />)}
+        {profile && summary && <p className="source">In the development cohort, {Math.round(summary.n * summary.pct_2fold / 100)} of {summary.n} hybrid peaks were within twofold of the observed C<sub>max</sub>. <a href={development}>Inspect benchmark</a></p>}
       </main>
     </div>
     <footer><div className="wrap"><span>{data?.meta_info.engine ?? "Sisyphus PBPK"} · Research use</span>

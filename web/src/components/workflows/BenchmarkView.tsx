@@ -37,7 +37,8 @@ export function BenchmarkView({ data, isTemporal }: { data: BenchmarkData; isTem
     <p className="e-scope">{isTemporal ? "The July 2026 model was scored on these compounds. This cohort has since informed diagnosis. These results describe that historical model." :
       "These compounds informed model selection. An independent external AAFE is unavailable."}</p>
     <figure className="plot e-plot"><h2>Predicted vs observed C<sub>max</sub></h2><ScatterChart rows={rows} />
-      <figcaption className="legend"><span><i className="dot" />Compound</span><span><i className="shade" />Twofold region</span><span><i className="rule" />Equality</span></figcaption></figure>
+      <figcaption className="legend"><span><i className="dot" />Compound</span><span><i className="shade" />Twofold region</span>
+        <span><i className="limit" />Threefold limits</span><span><i className="rule" />Equality</span></figcaption></figure>
     <p className="source"><a href={source}>Evaluation data ↗</a></p>
     <details className="trace"><summary>Compound-level observations ({rows.length})</summary>
       <div className="scroll" role="region" aria-label="Observed and predicted peaks" tabIndex={0}>
@@ -51,10 +52,13 @@ export function BenchmarkView({ data, isTemporal }: { data: BenchmarkData; isTem
           return <tr key={track}><th scope="row">{{ meta: "Hybrid", engine: "Engine", ml: "ML" }[track]}</th>
             <td>{aafe.toFixed(3)}</td><td>{pct.toFixed(1)}%</td></tr>;
         })}</tbody></table>
-      <p className="caption">Hybrid AAFE, 95% compound-bootstrap CI: {bounds("overall")} overall and {bounds("in_domain")} in domain.
+      <p className="caption">AAFE is the geometric mean of the absolute fold errors. A value of 1 means every prediction matches its observation.</p>
+      <p className="caption">The 95% compound-bootstrap interval for hybrid AAFE is {bounds("overall")} overall and {bounds("in_domain")} in domain.
         {" "}{isTemporal ? "100,000" : developmentCI.n_bootstrap.toLocaleString("en-US")} resamples, seed {isTemporal ? 20260422 : developmentCI.seed}.</p>
       {!isTemporal && <><p className="caption">Paired Hybrid/ML AAFE ratio {ratio.ratio.toFixed(3)} (95% CI {ratio.ci_95_low.toFixed(3)}–{ratio.ci_95_high.toFixed(3)}). The intervals are conditional on model selection.</p>
         {flaggedIn !== data.in_domain.n && <p className="caption">The published in-domain summary uses {data.in_domain.n} compounds. The row-level file flags {flaggedIn} as in domain. The subgroup statistics above follow the published summary.</p>}</>}
+      <p className="caption">{isTemporal ? <>Historical model scored on {temporal.provenance.date} · <a href={repo + "/tree/" + temporal.provenance.engine_head}>{temporal.provenance.engine_head}</a></> :
+        "Development benchmark snapshot · " + developmentCI.computed_at.slice(0, 10)}</p>
       <p className="source"><a href={repo + (isTemporal ? "#diagnostic-and-consumed-evaluations" : "/blob/main/data/validation/4track_ci_2026-11-01_canonical.json")}>Bootstrap methods and results ↗</a></p></details>
   </article>;
 }

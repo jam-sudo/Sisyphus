@@ -58,9 +58,11 @@ export function ConcChart({ curve, end, peak, peakTime, estimate, estimator }: C
   const path = curve.map(([t, c], i) => (i ? "L" : "M") + x(t) + "," + y(c)).join(" ");
   const showPeak = peakTime != null && peakTime <= end && peak != null;
   const peakRight = peakTime != null && x(peakTime) > right - 122;
-  const nearPeak = showPeak && estimate != null && Math.abs(y(estimate) - y(peak)) < 25;
-  const referenceLabelY = estimate == null ? 0 : nearPeak && width < 480 && y(estimate) + 18 < bottom
-    ? y(estimate) + 16 : Math.max(top + 3, y(estimate) - 6);
+  const peakLabelY = peak == null ? top : y(peak) - 11;
+  let referenceLabelY = estimate == null ? top : Math.max(top + 3, y(estimate) - 6);
+  if (showPeak && Math.abs(referenceLabelY - peakLabelY) < 20) {
+    referenceLabelY = peakLabelY + 20 <= bottom - 3 ? peakLabelY + 20 : peakLabelY - 20;
+  }
   const mark = cursor === null ? undefined : curve.filter(([t]) => t <= end).reduce<Pt | undefined>(
     (best, p) => !best || Math.abs(p[0] - cursor) < Math.abs(best[0] - cursor) ? p : best, undefined);
   function move(e: PointerEvent<SVGSVGElement>) {
@@ -88,7 +90,7 @@ export function ConcChart({ curve, end, peak, peakTime, estimate, estimator }: C
     {showPeak && <g className="peak">
       <circle cx={x(peakTime)} cy={y(peak)} r={3.5} />
       <path d={`M${x(peakTime)},${y(peak)} l${peakRight ? -12 : 12},-12`} />
-      <text className="annotation" x={x(peakTime) + (peakRight ? -15 : 15)} y={y(peak) - 11}
+      <text className="annotation" x={x(peakTime) + (peakRight ? -15 : 15)} y={peakLabelY}
         textAnchor={peakRight ? "end" : "start"}>Engine peak {fmt(peak)}</text>
     </g>}
     {estimate != null && <text className="annotation" x={right - 2} y={referenceLabelY}
@@ -115,6 +117,7 @@ export function ScatterChart({ rows }: { rows: Observation[] }) {
   const y = (log: number) => bottom - (log - low) / (high - low) * (bottom - top);
   const decades = Array.from({ length: Math.floor(high) - Math.ceil(low) + 1 }, (_, i) => Math.ceil(low) + i);
   const fold = Math.log10(2);
+  const threefold = Math.log10(3);
   return <svg ref={ref} className="chart scatter" viewBox={`0 0 ${width} ${height}`} role="img"
     aria-label={`Predicted and observed peak concentrations for ${points.length} compounds, both axes logarithmic. Compound-level data below.`}>
     <defs><clipPath id={clip}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
@@ -126,6 +129,8 @@ export function ScatterChart({ rows }: { rows: Observation[] }) {
     </g>)}
     <g clipPath={`url(#${clip})`}>
       <polygon className="twofold" points={`${left},${y(low + fold)} ${right},${y(high + fold)} ${right},${y(high - fold)} ${left},${y(low - fold)}`} />
+      {[threefold, -threefold].map((offset) => <line key={offset} className="threefold"
+        x1={left} x2={right} y1={y(low + offset)} y2={y(high + offset)} />)}
       <line className="equality" x1={left} y1={bottom} x2={right} y2={top} />
       {points.map((p) => <circle key={p.name} cx={x(Math.log10(p.obs))} cy={y(Math.log10(p.meta))} r={3.5}>
         <title>{p.name} · observed {fmt(p.obs)} · predicted {fmt(p.meta)} mg/L</title></circle>)}

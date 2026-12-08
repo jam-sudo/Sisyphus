@@ -88,6 +88,8 @@ assert.equal(find(".meta-tables table tbody").children.length, Object.keys(caffe
 for (const [i, weight] of Object.values(caffeine.weights).entries())
   assert.equal(find(".meta-tables table tbody").children[i].lastElementChild.textContent, Math.round(weight * 100) + "%");
 assert.equal(find(".scroll tbody").children.length, caffeine.curve.t.length);
+const annotations = Array.from(root.querySelectorAll(".chart text.annotation"), (t) => Number(t.getAttribute("y")));
+assert.ok(Math.abs(annotations[0] - annotations[1]) >= 19, "peak and estimator labels have separate baselines");
 await navigate("#compound/propranolol");
 await select("#estimator", "ml");
 assert.equal(find(".metric strong").textContent, "0.177");
@@ -104,6 +106,11 @@ assert.match(find(".domain").textContent, /Outside structural domain/);
 await navigate("#benchmark/development");
 assert.equal(find("h1").textContent, "Development benchmark");
 assert.equal(root.querySelectorAll(".scatter circle").length, benchmark.scatter.length);
+const slope = (line) => (line.y2 - line.y1) / (line.x2 - line.x1);
+const guides = [...root.querySelectorAll(".scatter .equality, .scatter .threefold")].map((line) =>
+  Object.fromEntries(["x1","x2","y1","y2"].map((key) => [key, Number(line.getAttribute(key))])));
+assert.equal(guides.length, 3);
+assert.ok(guides.every((line) => Math.abs(slope(line) - slope(guides[0])) < 1e-10));
 assert.match(find(".bench-table").textContent, /33\/73 \(45.2%\)/);
 assert.match(find(".bench-table").textContent, /25\/59 \(42.4%\)/);
 for (const p of root.querySelectorAll(".scatter circle")) {
