@@ -282,7 +282,7 @@ th[scope="row"] { color: var(--ink); font-size: inherit; }
 .pane-heading h2 { font: 600 15px/1.25 var(--sans); letter-spacing: 0; }
 .input-pane .pane-heading { background: #e7ece7; }
 .load-example, .text-button { color: var(--blue); font: 500 13px var(--sans); }
-.load-example { width: 108px; min-width: 0; min-height: 32px; background-color: transparent; border: 0; }
+.load-example { width: 112px; min-width: 0; min-height: 32px; padding: 4px 0; background-color: transparent; border: 0; }
 .text-button { padding: 4px 0; border: 0; text-decoration: underline; text-underline-offset: 3px; }
 .prediction-form { padding: 18px 19px 24px; }
 .prediction-form label, .prediction-form legend { font-size: 14px; font-weight: 500; }
