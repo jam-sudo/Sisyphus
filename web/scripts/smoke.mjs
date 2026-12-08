@@ -1,6 +1,7 @@
 /* Headless smoke test: mount the built bundle in jsdom with the real
    engine data and assert each workflow renders without throwing.
    Run after `npm run build`:  node scripts/smoke.mjs                  */
+import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { readFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -14,6 +15,7 @@ const dom = new JSDOM(`<!DOCTYPE html><html><body><div id="root"></div></body></
   pretendToBeVisual: true,
 });
 const { window } = dom;
+window.scrollTo = () => {};
 globalThis.window = window;
 globalThis.document = window.document;
 globalThis.localStorage = window.localStorage;
@@ -27,168 +29,153 @@ for (const k of [
 globalThis.getComputedStyle = window.getComputedStyle.bind(window);
 
 const errors = [];
-const origError = console.error;
-console.error = (...a) => {
-  errors.push(a.join(" "));
-  origError(...a);
-};
-
-let resolvePrediction;
-let predictionBody;
-let healthChecked = false; // only a build with VITE_API_URL probes the live engine
+console.error = (...args) => { errors.push(args.join(" ")); };
+let reply;
+let body;
+let checks = 0;
 globalThis.fetch = async (url, options) => {
   if (String(url).endsWith("/health")) {
-    healthChecked = true;
+    checks++;
     return { ok: true, json: async () => ({ version: "0.4.0", supports_measured_iv: true }) };
   }
   if (String(url).endsWith("/predict")) {
-    predictionBody = JSON.parse(options.body);
-    return new Promise((resolve) => { resolvePrediction = resolve; });
+    body = JSON.parse(options.body);
+    return new Promise((resolve) => { reply = resolve; });
   }
-  return {
-    ok: true,
-    status: 200,
-    json: async () => JSON.parse(data),
-    text: async () => data,
-  };
+  assert.match(String(url), /data\/console_data.json$/);
+  return { ok: true, json: async () => JSON.parse(data) };
 };
 
+const { drugs, benchmark } = JSON.parse(data);
+const caffeine = drugs.find((d) => d.id === "caffeine");
 const root = document.getElementById("root");
-
-async function settle(ms = 60) {
-  await new Promise((r) => setTimeout(r, ms));
-}
-
-function assert(cond, msg) {
-  if (!cond) {
-    console.error("ASSERT FAILED:", msg);
-    process.exitCode = 1;
-  } else {
-    console.log("  ✓", msg);
-  }
-}
-
-// click a nav button by its label text, then settle
-async function clickNav(label) {
-  const btn = [...document.querySelectorAll(".nav button")].find((b) =>
-    b.textContent.trim().startsWith(label)
-  );
-  if (!btn) throw new Error("nav button not found: " + label);
-  btn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+const find = (selector) => {
+  const el = root.querySelector(selector);
+  assert.ok(el, selector);
+  return el;
+};
+const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+async function navigate(hash) {
+  window.location.hash = hash;
   await settle();
 }
-async function clickTab(idx) {
-  const tabs = [...document.querySelectorAll(".tabs button")];
-  tabs[idx]?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+async function select(selector, value) {
+  const field = find(selector);
+  field.value = value;
+  field.dispatchEvent(new window.Event("change", { bubbles: true }));
   await settle();
 }
-
+async function input(selector, value) {
+  const field = find(selector);
+  Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), "value").set.call(field, value);
+  field.dispatchEvent(new window.Event("input", { bubbles: true }));
+  await settle();
+}
 await import(pathToFileURL(new URL(`../dist/assets/${bundle}`, import.meta.url).pathname));
-await settle(120); // allow data fetch + first render
-
-console.log("default (predict / Caffeine):");
-assert(root.textContent.includes("Sisyphus"), "brand renders");
-assert(root.textContent.includes("Caffeine"), "default drug Caffeine renders");
-assert(root.textContent.includes("Cmax") || root.querySelector(".statcell"), "endpoint stats render");
-assert(root.querySelector("svg.chart"), "concentration-time chart renders");
-assert(root.textContent.includes("in domain"), "AD badge renders");
-assert(!root.textContent.includes("split-conformal"), "no invalid conformal claim renders");
-assert(!root.textContent.includes("external holdout"), "development set is not labeled external holdout");
-assert(document.querySelector('input[type="number"]')?.disabled, "preset dose cannot be rescaled");
-assert(root.textContent.includes("Dose/AUC"), "24h exposure proxy is labeled without CL/F claim");
-assert(document.querySelector(".btn-run")?.textContent.includes("View prediction"), "preset action identifies frozen prediction");
-if (!healthChecked) {
-  assert(root.textContent.includes("Live engine not deployed in this build"), "static build explains live-engine state");
-  assert(document.querySelector('.content a[href="/#quickstart"]'), "static build links to CLI usage");
-}
-document.querySelector(".btn-run").click();
 await settle();
-assert(!document.querySelector(".btn-run")?.textContent.includes("solving"), "preset action does not simulate a solve");
-assert(JSON.parse(data).drugs.every((d) =>
-  "doseOverAuc0t" in d.disposition && !("clf" in d.disposition)
-), "all presets use the corrected disposition contract");
-const caffeine = JSON.parse(data).drugs.find((d) => d.id === "caffeine");
-await clickTab(1);
-const activeWeights = Object.entries(caffeine.weights).filter(([, weight]) => weight != null && weight > 0);
-assert(root.textContent.includes(`${activeWeights.length}-track meta-learner`), "meta track count matches applied weights");
-assert(activeWeights.every(([name, weight]) => root.textContent.includes(`${name} ${(weight * 100).toFixed(0)}%`)), "meta weights match prediction data");
-await clickTab(3);
-assert(root.textContent.includes("timing not measured") && !root.textContent.includes("0.402 s"), "model stages do not claim fabricated timings");
 
-const WF = ["predict", "benchmark"];
-for (const w of WF) {
-  await clickNav(w);
-  const tabCount = document.querySelectorAll(".tabs button").length;
-  let ok = true;
-  for (let i = 0; i < tabCount; i++) {
-    await clickTab(i);
-    const hasContent = document.querySelector(".content").textContent.trim().length > 20;
-    if (!hasContent) ok = false;
+assert.equal(find("h1").textContent, "Caffeine");
+assert.equal(find(".metric strong").textContent, "1.27");
+assert.equal(find(".index").children.length, drugs.length);
+assert.match(find(".interval").textContent, /development residual/);
+assert.match(find(".domain").textContent, /Within structural domain/);
+assert.equal(find(".profile").querySelector("input"), null);
+assert.equal(root.querySelector("button[type=submit]"), null);
+assert.ok(drugs.every((d) => "doseOverAuc0t" in d.disposition && !("clf" in d.disposition)));
+assert.match(root.textContent, /Dose\/AUC/);
+assert.match(root.textContent, /Mass balance error/);
+assert.equal(find(".meta-tables table tbody").children.length, Object.keys(caffeine.tracks).length);
+for (const [i, weight] of Object.values(caffeine.weights).entries())
+  assert.equal(find(".meta-tables table tbody").children[i].lastElementChild.textContent, Math.round(weight * 100) + "%");
+assert.equal(find(".scroll tbody").children.length, caffeine.curve.t.length);
+await navigate("#compound/propranolol");
+await select("#estimator", "ml");
+assert.equal(find(".metric strong").textContent, "0.177");
+const refY = Number(find(".reference").getAttribute("y1"));
+assert.ok(refY > Number(find("clipPath rect").getAttribute("y")));
+find(".window button:last-child").click();
+await settle();
+assert.match(find("svg.chart").getAttribute("aria-label"), /24 hours/);
+assert.equal(find(".window button:last-child").getAttribute("aria-pressed"), "true");
+assert.doesNotMatch(find(".interval").textContent, /residual/);
+await navigate("#compound/atorvastatin");
+assert.match(find(".domain").textContent, /Outside structural domain/);
+
+await navigate("#benchmark/development");
+assert.equal(find("h1").textContent, "Development benchmark");
+assert.equal(root.querySelectorAll(".scatter circle").length, benchmark.scatter.length);
+assert.match(find(".bench-table").textContent, /33\/73 \(45.2%\)/);
+assert.match(find(".bench-table").textContent, /25\/59 \(42.4%\)/);
+for (const p of root.querySelectorAll(".scatter circle")) {
+  const rect = find(".scatter clipPath rect");
+  for (const [axis, size] of [["x", "width"], ["y", "height"]]) {
+    const n = Number(p.getAttribute("c" + axis));
+    const start = Number(rect.getAttribute(axis));
+    assert.ok(n > start && n < start + Number(rect.getAttribute(size)));
   }
-  assert(ok && tabCount > 0, `workflow "${w}" renders all ${tabCount} tab(s)`);
 }
+await select(".mobile-choose select", "temporal");
+assert.equal(window.location.hash, "#benchmark/temporal");
+assert.equal(find("h1").textContent, "Temporal challenge");
+assert.equal(root.querySelectorAll(".scatter circle").length, 28);
+assert.match(find(".bench-table").textContent, /6\/16 \(37.5%\)/);
+assert.match(find(".e-scope").textContent, /historical model/);
+await navigate("#validation");
+assert.equal(find("h1").textContent, "Development benchmark");
+await navigate("#quickstart");
+assert.match(find("pre").textContent, /sisyphus predict/);
 
-// benchmark scatter reflects the current development cache
-await clickNav("benchmark");
-await clickTab(0);
-assert(document.querySelector(".tabs button")?.textContent.includes(`N=${JSON.parse(data).benchmark.n_development}`), "development tab uses current cohort size");
-assert(document.querySelector(".content h5")?.textContent.includes(`N = ${JSON.parse(data).benchmark.n_development}`), "benchmark header uses current cohort size");
-const circles = document.querySelectorAll(".content svg.chart circle");
-const expectedPoints = JSON.parse(data).benchmark.scatter.length;
-assert(circles.length === expectedPoints, `benchmark scatter renders ${circles.length} points (${expectedPoints} expected)`);
-
+find('nav a[href="#predict"]').click();
+await settle();
+const smiles = find("#smiles");
+assert.equal(document.activeElement, smiles);
+assert.equal(smiles.value, "");
+const run = () => find("button[type=submit]").click();
+if (!checks) {
+  assert.ok(find("button[type=submit]").disabled);
+  assert.ok(find('.offline a[href="#quickstart"]'));
+}
 if (process.env.SMOKE_LIVE_RACE) {
-  await clickNav("predict");
-  const picker = document.querySelector(".rail-fields select");
-  picker.value = "custom";
-  picker.dispatchEvent(new window.Event("change", { bubbles: true }));
+  assert.ok(checks > 0);
+  await input("#smiles", "CCO");
+  run(); await settle();
+  const oldReply = reply;
+  assert.equal(body.smiles, "CCO");
+  await input("#smiles", "CCN");
+  run(); await settle();
+  oldReply({ ok: true, json: async () => ({ ...caffeine, name: "Stale result" }) });
   await settle();
-  const smiles = document.querySelector("input.smiles");
-  const setInput = (value) => {
-    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(smiles, value);
-    smiles.dispatchEvent(new window.Event("input", { bubbles: true }));
-  };
-  setInput("CCO");
+  assert.doesNotMatch(root.textContent, /Stale result/);
+  assert.ok(find(".submit").disabled);
+  reply({ ok: false, status: 422, json: async () => ({ detail: "Invalid SMILES" }) });
   await settle();
-  document.querySelector(".btn-run").click();
-  await settle();
-  assert(!!resolvePrediction, "live request started");
-  setInput("CCN");
-  await settle();
-  resolvePrediction({ ok: true, json: async () => ({ ...JSON.parse(data).drugs[0], name: "Stale result" }) });
-  await settle();
-  assert(!root.textContent.includes("Stale result"), "old live response cannot replace edited inputs");
+  assert.equal(find('[role="alert"]').textContent, "Invalid SMILES");
 
-  document.querySelector(".iv-fields input[type=checkbox]").click();
+  find(".iv-fields input[type=checkbox]").click(); await settle();
+  for (const [id, val] of Object.entries({ parentKey: "QUSNBJAOOMFDIB-UHFFFAOYSA-N", vdss: "1", cl: "5", source: "Reviewed fixture, row 2" }))
+    await input("#iv-" + id, val);
+  find(".iv-record input[type=checkbox]").click(); await settle();
+  run(); await settle();
+  assert.equal(body.measured_iv[0].source_verified, true);
+  reply({ ok: true, json: async () => ({ ...caffeine, id: "custom", name: "Live compound", smiles: "CCN",
+    primaryCmax: { method: "measured_iv", mgL: 42.42 }, measuredIV: body.measured_iv }) });
   await settle();
-  const inputs = document.querySelectorAll(".iv-fields .inp");
-  for (const [i, value] of ["QUSNBJAOOMFDIB-UHFFFAOYSA-N", "1", "5", "Reviewed fixture, row 2"].entries()) {
-    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(inputs[i], value);
-    inputs[i].dispatchEvent(new window.Event("input", { bubbles: true }));
-    await settle();
-  }
-  document.querySelector(".iv-fields label:last-child input").click();
-  await settle();
-  document.querySelector(".btn-run").click();
-  await settle();
-  assert(predictionBody.measured_iv?.[0]?.source_verified === true, "live request includes reviewed IV evidence");
-  resolvePrediction({ ok: true, json: async () => ({
-    ...caffeine, primaryCmax: { method: "measured_iv", mgL: 42.42 },
-    measuredIV: predictionBody.measured_iv, residualInterval90: null, cmax90ci: null,
-  }) });
-  await settle();
-  assert(root.querySelector(".content").textContent.includes("IV-informed oral") &&
-    root.querySelector(".content").textContent.includes("Reviewed fixture, row 2"), "IV headline exposes its source");
-  assert(!root.querySelector(".content").textContent.includes("Meta band"), "IV point carries no Meta interval");
-  setInput("CCO");
-  await settle();
-  assert(!document.querySelector(".iv-fields input[type=checkbox]").checked, "editing the structure clears IV evidence");
+  assert.match(find(".live-result").textContent, /IV-informed oral/);
+  assert.match(find(".iv-source").textContent, /Reviewed fixture, row 2/);
+  assert.equal(find(".metric strong").textContent, "42.4");
+  assert.doesNotMatch(find(".interval").textContent, /residual/);
+  assert.equal(root.querySelector(".live-result img"), null);
+  await select("#estimator", "hybrid");
+  assert.equal(find(".metric strong").textContent, "1.27");
+  await navigate("#benchmark/temporal");
+  assert.equal(root.querySelector("#smiles"), null);
+  await navigate("#predict");
+  assert.equal(find("#smiles").value, "CCN");
+  assert.equal(document.activeElement, find("#smiles"));
+  assert.match(find(".live-result").textContent, /Live compound/);
+  await input("#smiles", "CCO");
+  assert.equal(find(".iv-fields input[type=checkbox]").checked, false);
+  assert.equal(root.querySelector(".live-result"), null);
 }
-
-const realErrors = errors.filter(
-  (e) => !/Warning:|act\(|StrictMode|defaultProps|deprecated/i.test(e)
-);
-assert(realErrors.length === 0, `no runtime console errors (${realErrors.length})`);
-if (realErrors.length) realErrors.forEach((e) => console.log("    !", e.slice(0, 200)));
-
-console.log(process.exitCode ? "\nSMOKE: FAIL" : "\nSMOKE: PASS");
+assert.deepEqual(errors, []);
+console.log("Smoke passed: compound profiles, both cohorts, charts, source data and prediction form.");

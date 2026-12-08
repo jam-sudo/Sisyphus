@@ -1,94 +1,27 @@
-# Sisyphus PBPK Console
+# Sisyphus PBPK workbench
 
-A scientific-editorial web interface for the Sisyphus structure-only Cmax core.
-It is a research console, not a clinical dosing tool. Built from the design handoff
-("Direction B — Workspace Console") and **wired to the real Sisyphus engine**.
-
-Two supported workflows, driven by real model artifacts:
-
-| Workflow      | What it shows                                                              |
-| ------------- | ------------------------------------------------------------------------- |
-| `predict`     | SMILES → C(t) curve (real ODE), 4-track meta-learner, body graph, development-residual 90% interval, pipeline log |
-| `benchmark`   | N=73 retrospective development scatter + per-track AAFE; explicitly not an independent holdout |
-
-## Stack
-
-- **Vite + React 18 + TypeScript**, hand-rolled SVG charts (no chart library —
-  preserves the design's typographic look).
-- **No backend (Phase 1).** All numbers are pre-computed by the real engine and
-  read from `public/data/console_data.json`. See the data layer below.
+The site opens a fixed-dose compound profile. `#predict` opens the live SMILES form. The development benchmark and July 2026 temporal challenge have separate URLs, source data and cohort summaries.
 
 ## Develop
 
 ```bash
 cd web
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production bundle → dist/
-npm run smoke      # headless jsdom render test of both workflows
+npm ci
+npm run dev
+npm run build
+npm run smoke
 ```
 
-## Data: real engine, two tiers
+A production build reads the public API URL from `.env.production`. Set `VITE_API_URL` to a compatible FastAPI endpoint for local live predictions. With an empty URL, example profiles and evaluation data still work.
 
-The console reads `public/data/console_data.json` — **every numeric field is a
-genuine Sisyphus engine solve / `pipeline.predict` call, not a mock.** It is
-produced offline by:
+## Data
 
-```bash
-# from the repo root, with the locked deps available
-/opt/miniconda3/bin/python scripts/gen_console_data.py
-```
+`scripts/gen_console_data.py` writes eight strict single-dose predictions and their RDKit structures to `web/public/`. Each profile's curve, peak time, half-life and AUC come from its recorded engine solve. The hybrid peak is a separate estimate. The live form uses the same result contract and accepts reviewed human IV evidence when the API advertises support.
 
-This regenerates `web/public/data/console_data.json` (curated core predictions)
-and `web/public/data/benchmark.json` (the N=73 development evidence). Each
-preset uses one strict prediction; its Cmax contract and matching engine curve
-are serialized without a second solve or curve rescaling.
+Development results use the published benchmark summary and its paired bootstrap. The historical temporal results come from `data/validation/prospective_N28_current_engine_2026-07-05.json`. Neither cohort provides an independent evaluation of the current model.
 
-The data layer (`src/data.ts`) talks to the engine through an `EngineClient`
-interface:
+## GitHub Pages
 
-- **Static tier:** `SisyphusClient` reads the pre-computed JSON. Works on
-  GitHub Pages with zero backend.
-- **Live tier:** when `VITE_API_URL` is configured, the same client calls the
-  FastAPI core for arbitrary SMILES.
+Run `npm run build:pages` in `web/` to update the repository's `app/` bundle and root `index.html`. Both entry points use the same assets and data. Commit these files with the source changes. Branch-based Pages serves the build from `main`.
 
-Curves use the matching ODE single-dose response. The empirical development
-90% residual interval (÷×~10.24; 91.1% coverage on the repeatedly used development set) and its calibration caveat are surfaced. Regimen,
-TDM, DDI, and dose-adjustment workflows are deliberately outside this console.
-
-## Deploy (GitHub Pages — sisyphus-pbpk.io/app/)
-
-The console is served at **`/app/`**, alongside the Jekyll homepage at `/`, with
-no change to the Pages source. The bundle uses `base: "./"` (path-agnostic), so
-the build is committed to the **repo-root `/app/` folder** and the existing
-branch-based Jekyll Pages deployment serves it verbatim. The root `CNAME` keeps
-the custom domain.
-
-**To update the deployed console:**
-
-```bash
-cd web
-npm run build:pages   # build + sync web/dist → ../app
-cd .. && git add app && git commit -m "chore(web): rebuild console" && git push
-```
-
-`.github/workflows/web-ci.yml` build- and smoke-tests `web/` on every PR/push so
-broken bundles never land. (It does not deploy — `/app/` is the committed build.)
-
-## Layout
-
-```
-src/
-  types.ts                # data contracts (mirror gen_console_data.py output)
-  data.ts                 # EngineClient + useConsoleData() hook
-  pk.ts                   # core Cmax/engine-curve display helpers
-  styles.css              # the scientific-editorial design system
-  components/
-    App.tsx               # rail + nav + run flow + state
-    RailInputs.tsx        # contextual per-workflow inputs
-    charts.tsx            # concentration and development-scatter charts
-    panels.tsx            # Stat, TrackBars, BodyGraph, Pill, Legend, …
-    workflows/            # supported PredictView + BenchmarkView only
-public/data/              # real-engine JSON (generated)
-scripts/smoke.mjs         # headless render smoke test
-```
+`npm run smoke` checks the built bundle against the public data. Set `SMOKE_LIVE_RACE=1` with a live-configured build to exercise request races, API errors, IV source review and result provenance against a test transport.

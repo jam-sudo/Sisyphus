@@ -28,6 +28,8 @@ def test_console_presets_use_current_resources():
     reference = json.loads((ROOT / "data/reference/clinical_pk.json").read_text())["drugs"]
     subscripts = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
     for drug in payload["drugs"]:
+        image = Path("structures") / f"{drug['id']}.png"
+        assert (ROOT / "web/public" / image).read_bytes() == (ROOT / "app" / image).read_bytes()
         mol = Chem.MolFromSmiles(drug["smiles"])
         assert mol is not None, drug["id"]
         ref_mol = Chem.MolFromSmiles(reference[drug["id"]]["smiles"])

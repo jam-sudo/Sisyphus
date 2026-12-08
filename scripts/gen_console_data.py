@@ -24,6 +24,8 @@ import time
 from pathlib import Path
 
 import numpy as np
+from rdkit import Chem
+from rdkit.Chem.Draw import rdMolDraw2D
 
 # --- repo wiring -----------------------------------------------------------
 REPO = Path(__file__).resolve().parent.parent
@@ -201,6 +203,23 @@ def load_benchmark():
 # ===========================================================================
 # Main
 # ===========================================================================
+def draw_structures(drugs):
+    """Render the example structures from the same SMILES as their predictions."""
+    directory = OUT_DIR.parent / "structures"
+    directory.mkdir(exist_ok=True)
+    for drug in drugs:
+        mol = Chem.MolFromSmiles(drug["smiles"])
+        drawer = rdMolDraw2D.MolDraw2DCairo(440, 250)
+        options = drawer.drawOptions()
+        options.clearBackground = False
+        options.padding = 0.04
+        options.bondLineWidth = 3
+        options.useBWAtomPalette()
+        drawer.DrawMolecule(mol)
+        drawer.FinishDrawing()
+        (directory / f"{drug['id']}.png").write_bytes(drawer.GetDrawingText())
+
+
 def main():
     t0 = time.time()
     notes = [
@@ -324,6 +343,7 @@ def main():
         "drugs": drugs_out,
     }
 
+    draw_structures(drugs_out)
     OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")))
     runtime = time.time() - t0
     log.info("wrote %s (runtime %.1fs)", OUT_JSON, runtime)

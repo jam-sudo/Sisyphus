@@ -1,16 +1,21 @@
 name: web-ci
 
-# Validates the Sisyphus Console build on every change under web/.
-# Deployment is NOT done here: the built bundle is committed to the repo-root
-# /app folder (via `npm run build:pages`) and served by the existing Jekyll
-# GitHub Pages deployment at sisyphus-pbpk.io/app/ (the homepage stays at /).
-
 on:
   pull_request:
-    paths: ["web/**", "app/**", "index.html"]
+    paths:
+      - "web/**"
+      - "app/**"
+      - "index.html"
+      - "data/validation/4track_ci_2026-11-01_canonical.json"
+      - "data/validation/prospective_N28_current_engine_2026-07-05.json"
   push:
     branches: [main]
-    paths: ["web/**", "app/**", "index.html"]
+    paths:
+      - "web/**"
+      - "app/**"
+      - "index.html"
+      - "data/validation/4track_ci_2026-11-01_canonical.json"
+      - "data/validation/prospective_N28_current_engine_2026-07-05.json"
   workflow_dispatch:
 
 jobs:
@@ -30,7 +35,7 @@ jobs:
       - run: npm run build:pages
       - run: npm run smoke # headless render guard for supported workflows
       - name: Production /app bundle is synchronized
-        run: git diff --exit-code -- ../app
+        run: git diff --exit-code -- ../app ../index.html
       - run: VITE_API_URL= npm run build # static tier: no live engine configured
       - run: npm run smoke
       - run: VITE_API_URL=http://localhost:8000 npm run build

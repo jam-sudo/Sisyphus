@@ -7,7 +7,8 @@
 import { useEffect, useState } from "react";
 import type { ConsoleData, Drug, HumanIVMeasurement } from "./types";
 
-const DATA_URL = `${import.meta.env.BASE_URL}data/console_data.json`;
+export const assetBase = document.getElementById("root")?.dataset.assets || import.meta.env.BASE_URL;
+const DATA_URL = `${assetBase}data/console_data.json`;
 // Set VITE_API_URL at build time to the live engine backend (FastAPI). Empty =
 // static tier only (presets); arbitrary-SMILES prediction is then unavailable.
 const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
@@ -29,7 +30,7 @@ class SisyphusClient {
     const res = await fetch(DATA_URL, { cache: "no-cache" });
     if (!res.ok) {
       throw new Error(
-        `Could not load engine data (${res.status}). Run scripts/gen_console_data.py to (re)generate web/public/data/console_data.json.`
+        `Could not load example and benchmark data (HTTP ${res.status}).`
       );
     }
     const data = (await res.json()) as ConsoleData;
@@ -44,8 +45,10 @@ class SisyphusClient {
   async health() {
     const offline = { live: false, measuredIV: false };
     if (!API_BASE) return offline;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch(`${API_BASE}/health`, { method: "GET" });
+      const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
       if (!res.ok) return offline;
       const info = (await res.json()) as { version?: string; supports_measured_iv?: boolean };
       const normalized = String(info.version || "").split("+")[0];
@@ -53,6 +56,8 @@ class SisyphusClient {
       return { live, measuredIV: live && info.supports_measured_iv === true };
     } catch {
       return offline;
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
@@ -114,8 +119,4 @@ export function useConsoleData(): DataHookState {
     };
   }, []);
   return state;
-}
-
-export function drugById(data: ConsoleData, id: string): Drug {
-  return data.drugs.find((d) => d.id === id) ?? data.drugs[0];
 }
