@@ -1,6 +1,6 @@
 # Sisyphus PBPK workbench
 
-The site opens a fixed-dose compound profile. `#predict` opens the live SMILES form. The development benchmark and July 2026 temporal challenge have separate URLs, source data and cohort summaries.
+The home page opens a fixed-dose compound profile. `/app/` and `#predict` open the prediction workspace. Old console bookmarks can still restore their example or cohort. The development benchmark and July 2026 temporal challenge have separate URLs, source data and cohort summaries.
 
 ## Develop
 
@@ -16,7 +16,7 @@ A production build reads the public API URL from `.env.production`. Set `VITE_AP
 
 ## Data
 
-`scripts/gen_console_data.py` writes eight strict single-dose predictions and their RDKit structures to `web/public/`. Each profile's curve, peak time, half-life and AUC come from its recorded engine solve. The hybrid peak is a separate estimate. The live form uses the same result contract and accepts reviewed human IV evidence when the API advertises support.
+`scripts/gen_console_data.py` writes eight strict single-dose predictions and their RDKit structures to `web/public/`. Each profile's curve, peak time, half-life and AUC come from its recorded engine solve. The hybrid peak is a separate estimate. The prediction workspace starts with an empty editor alongside a labeled caffeine reference. Loading an example copies its SMILES and dose into the editor. Editing the input clears the previous output. Custom structure depictions and molar masses use OpenChemLib in a browser worker. Only Run prediction (or Ctrl/⌘ + Enter) sends the input to the engine. The API result carries its own formula, endpoints, interval sources and any reviewed human IV evidence.
 
 Development results use the published benchmark summary and its paired bootstrap. The historical temporal results come from `data/validation/prospective_N28_current_engine_2026-07-05.json`. Neither cohort provides an independent evaluation of the current model.
 

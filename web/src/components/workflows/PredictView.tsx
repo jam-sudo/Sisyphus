@@ -9,7 +9,13 @@ const labels: Record<Estimator, string> = {
   hybrid: "Hybrid", engine: "Engine", ml: "ML", clf: "CL/F", vdss: "VDss", measured_iv: "IV-informed",
 };
 
-export function PredictView({ drug, examples }: { drug: Drug; examples?: Drug[] }) {
+interface ProfileProps {
+  drug: Drug;
+  examples?: Drug[];
+  structureSrc?: string;
+}
+
+export function PredictView({ drug, examples, structureSrc }: ProfileProps) {
   const [choice, setChoice] = useState<Estimator | null>(null);
   const [longWindow, setLongWindow] = useState(false);
   const curve = engineCurve(drug);
@@ -30,6 +36,7 @@ export function PredictView({ drug, examples }: { drug: Drug; examples?: Drug[] 
     ? drug.residualInterval90 ?? (drug.intervalSource === "development_empirical_residual" ? drug.cmax90ci : null) : null;
   const parameterInterval = method === "engine" ? drug.parameterInterval90 : null;
   const Heading = examples ? "h1" : "h2";
+  const image = examples ? assetBase + "structures/" + drug.id + ".png" : structureSrc;
 
   return <article className="profile">
     <div className={"head" + (examples ? " with-picker" : "")}><div>
@@ -37,9 +44,9 @@ export function PredictView({ drug, examples }: { drug: Drug; examples?: Drug[] 
       {examples && <label className="mobile-choose">Example compound<select value={drug.id}
         onChange={(e) => { window.location.hash = "compound/" + e.target.value; }}>
         {examples.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></label>}
-      <p className="sub">{drug.dose} mg · Single oral dose{!examples && " · Live prediction"}</p>
+      <p className="sub">{drug.dose} mg · Single oral dose</p>
     </div><figure className="mol">
-      {examples && <img src={assetBase + "structures/" + drug.id + ".png"} alt={drug.name + " chemical structure"} />}
+      {image && <img src={image} alt={drug.name + " chemical structure"} />}
       <figcaption><b>{drug.formula}</b><small>{drug.mw} g/mol</small></figcaption></figure></div>
 
     <div className="result-line"><label htmlFor="estimator">Estimator</label>
