@@ -562,9 +562,24 @@ recorded in `freeze.training_membership_sha256`. That file pins 18 conservative
 corpus inputs used by `scripts/audit_external_holdout_manifest.py`; the audit and
 prediction runner verify every listed source hash before continuing. The ignored
 N50 convenience inventory is not a freeze dependency. Raw licensed DrugBank
-exports are not pinned or used by the current public-only fup artifact. Its
-1,557-row filtered human TDC dataset and model artifact are both SHA-pinned;
-`scripts/retrain_fup_public.py` rebuilds them from the committed PPBR_AZ input.
+exports are not pinned or used by the current public-only fup artifact.
+
+To reproduce the shipped 1,557-row fu,p dataset and model, run the original
+recipe in a detached worktree. The following replay matched both committed
+files byte for byte on macOS arm64 with Python 3.13.13, XGBoost 3.4.1,
+RDKit 2026.3.6, NumPy 2.5.3 and scikit-learn 1.9.1.
+
+```sh
+git worktree add --detach ../sisyphus-fup-1557 919cdce64cbb38f21c342c9688982d87d09852d5
+cd ../sisyphus-fup-1557
+python scripts/retrain_fup_public.py
+git diff --exit-code --quiet HEAD -- data/training/fup_tdc_public_clean.csv models/adme/xgboost_fup_v2.json
+```
+
+On current main, the same script includes seven additional measurements at
+99.9% binding and writes a 1,564-row CSV, a new model and its metadata to the
+tracked paths. The public exclusion inventory still pins the shipped CSV.
+
 The Peff model now uses the SHA-pinned 874-row filtered Caco2_Wang dataset;
 `scripts/train_peff.py` rebuilds it from the committed TDC tab file.
 The older `scripts/train_fup_v2.py` is a historical DrugBank-dependent recipe
