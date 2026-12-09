@@ -1,11 +1,11 @@
 {
   "version": "v2_public_tdc",
-  "artifact_sha256": "b4501d6db2121b20ab1c8815e02637af9b5760646416dc645d6c6e557d41ce3e",
+  "artifact_sha256": "b2bdd899029f81a7a818a1abdc9107d2c914d658ab8e311b5ee4d02ee3d8a9de",
   "target": "logit(fup), output via sigmoid to (0, 1)",
   "trained_on": {
     "dataset_path": "data/training/fup_tdc_public_clean.csv",
-    "sha256": "e2c70c83707b2031904a351be76ce61899557a4b14316b9429c4a77fd2eac742",
-    "n_drugs_clean": 1557,
+    "sha256": "1edacb80ffdd160c10f912325b02eaba618067e09a2b2c35ae1fce257bf719e2",
+    "n_drugs_clean": 1564,
     "source_sha256": "54c9520f4b6e04419b18bab7335583c3865d86fc53db40f74c2cff1577c8ec1b"
   },
   "feature_schema": {
@@ -14,14 +14,14 @@
     "sha256": "578512ba6ad4a5a02dc95be40ec44bb22ef7c8ce35a80d1fe39742d920718a02",
     "description": "Morgan fingerprint (2048 bits, radius=2) + 9 normalized RDKit descriptors (LogP, TPSA, MW, HAcceptors, HDonors, RotBonds, RingCount, FractionCSP3, MolMR) + 17-element pH-7.4 ionization block (strong-acid/strong-base group counts with aryl amines counted separately from aliphatic amines, net-charge class one-hot, formal charge). The first 2057 elements are bit-identical to compute_features_v1. See src/sisyphus/descriptors.py::compute_features_v2."
   },
-  "trained_at": "2026-11-01T17:03:44.763166+00:00",
+  "trained_at": "2026-12-09T00:09:51.883418+00:00",
   "n_drugs_original": 1614,
-  "n_drugs_excluded": 57,
+  "n_drugs_excluded": 50,
   "holdout_version": "N=107 (data/reference/holdout.json)",
   "holdout_metric": {
     "name": "five_fold_cv_aafe",
-    "value": 2.207583043038234,
-    "r2": 0.42057093606168583
+    "value": 2.207952445723541,
+    "r2": 0.4270843077295051
   },
   "hyperparameters": {
     "n_estimators": 500,
@@ -33,5 +33,5 @@
     "n_jobs": 4,
     "verbosity": 0
   },
-  "retrained_reason": "Replace unpinned DrugBank fup targets with public-only TDC data"
+  "retrained_reason": "Include both endpoints of the 0.1\u201399.9% bound interval using the pinned PPBR_AZ source percentages"
 }

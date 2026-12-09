@@ -563,7 +563,7 @@ corpus inputs used by `scripts/audit_external_holdout_manifest.py`; the audit an
 prediction runner verify every listed source hash before continuing. The ignored
 N50 convenience inventory is not a freeze dependency. Raw licensed DrugBank
 exports are not pinned or used by the current public-only fup artifact. Its
-1,557-row filtered human TDC dataset and model artifact are both SHA-pinned;
+1,564-row filtered human TDC dataset and model artifact are both SHA-pinned;
 `scripts/retrain_fup_public.py` rebuilds them from the committed PPBR_AZ input.
 The Peff model now uses the SHA-pinned 874-row filtered Caco2_Wang dataset;
 `scripts/train_peff.py` rebuilds it from the committed TDC tab file.

@@ -106,7 +106,7 @@ await import(pathToFileURL(new URL(`../dist/assets/${bundle}`, import.meta.url).
 await settle();
 
 assert.equal(find("h1").textContent, "Caffeine");
-assert.equal(find(".metric strong").textContent, "1.27");
+assert.equal(find(".metric strong").textContent, caffeine.meta.cmax.toFixed(2));
 assert.equal(find(".index").children.length, drugs.length);
 assert.match(find(".interval").textContent, /development residual/);
 assert.match(find(".domain").textContent, /Within structural domain/);
@@ -142,8 +142,8 @@ const guides = [...root.querySelectorAll(".scatter .equality, .scatter .threefol
   Object.fromEntries(["x1","x2","y1","y2"].map((key) => [key, Number(line.getAttribute(key))])));
 assert.equal(guides.length, 3);
 assert.ok(guides.every((line) => Math.abs(slope(line) - slope(guides[0])) < 1e-10));
-assert.match(find(".bench-table").textContent, /33\/73 \(45.2%\)/);
-assert.match(find(".bench-table").textContent, /25\/59 \(42.4%\)/);
+assert.match(find(".bench-table").textContent, /34\/73 \(46\.6%\)/);
+assert.match(find(".bench-table").textContent, /26\/59 \(44\.1%\)/);
 for (const p of root.querySelectorAll(".scatter circle")) {
   const rect = find(".scatter clipPath rect");
   for (const [axis, size] of [["x", "width"], ["y", "height"]]) {
@@ -223,7 +223,7 @@ if (process.env.SMOKE_LIVE_RACE) {
   assert.doesNotMatch(find(".interval").textContent, /residual/);
   assert.equal(root.querySelector(".live-result img"), null);
   await select("#estimator", "hybrid");
-  assert.equal(find(".metric strong").textContent, "1.27");
+  assert.equal(find(".metric strong").textContent, caffeine.meta.cmax.toFixed(2));
   await navigate("#benchmark/temporal");
   assert.equal(root.querySelector("#smiles"), null);
   await navigate("#predict");

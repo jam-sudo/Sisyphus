@@ -1,5 +1,5 @@
 import temporal from "../../../../data/validation/prospective_N28_current_engine_2026-07-05.json";
-import developmentCI from "../../../../data/validation/4track_ci_2026-11-01_canonical.json";
+import developmentCI from "../../../../data/validation/4track_ci_2026-12-08_fup_boundary.json";
 import type { BenchmarkData } from "../../types";
 import { ScatterChart } from "../charts";
 import { fmt } from "../panels";
@@ -59,6 +59,6 @@ export function BenchmarkView({ data, isTemporal }: { data: BenchmarkData; isTem
         {flaggedIn !== data.in_domain.n && <p className="caption">The published in-domain summary uses {data.in_domain.n} compounds. The row-level file flags {flaggedIn} as in domain. The subgroup statistics above follow the published summary.</p>}</>}
       <p className="caption">{isTemporal ? <>Historical model scored on {temporal.provenance.date} · <a href={repo + "/tree/" + temporal.provenance.engine_head}>{temporal.provenance.engine_head}</a></> :
         "Development benchmark snapshot · " + developmentCI.computed_at.slice(0, 10)}</p>
-      <p className="source"><a href={repo + (isTemporal ? "#diagnostic-and-consumed-evaluations" : "/blob/main/data/validation/4track_ci_2026-11-01_canonical.json")}>Bootstrap methods and results ↗</a></p></details>
+      <p className="source"><a href={repo + (isTemporal ? "#diagnostic-and-consumed-evaluations" : "/blob/main/data/validation/4track_ci_2026-12-08_fup_boundary.json")}>Bootstrap methods and results ↗</a></p></details>
   </article>;
 }

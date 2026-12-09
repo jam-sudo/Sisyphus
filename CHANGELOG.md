@@ -12,6 +12,12 @@ track `pyproject.toml`.
 
 ## [Unreleased]
 
+### Public fu,p binding interval (2026-12-08)
+
+- Restored seven human PPBR_AZ rows at 99.9% binding. The public fu,p model
+  now fits 1,564 rows. On the 73-compound development benchmark, Meta Cmax
+  AAFE rose from 2.543 to 2.582.
+
 ### Canonical development benchmark regeneration (2026-10-28)
 
 - Rebuilt the CL/F corpus with the prospective InChIKey-14 filter, retrained

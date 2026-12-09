@@ -6,7 +6,7 @@ on:
       - "web/**"
       - "app/**"
       - "index.html"
-      - "data/validation/4track_ci_2026-11-01_canonical.json"
+      - "data/validation/4track_ci_2026-12-08_fup_boundary.json"
       - "data/validation/prospective_N28_current_engine_2026-07-05.json"
   push:
     branches: [main]
@@ -14,7 +14,7 @@ on:
       - "web/**"
       - "app/**"
       - "index.html"
-      - "data/validation/4track_ci_2026-11-01_canonical.json"
+      - "data/validation/4track_ci_2026-12-08_fup_boundary.json"
       - "data/validation/prospective_N28_current_engine_2026-07-05.json"
   workflow_dispatch:
 

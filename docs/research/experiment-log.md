@@ -1,10 +1,16 @@
 ---
-last_updated: 2026-12-02
+last_updated: 2026-12-08
 parent: ../../README.md
 charter: Chronological log of Sisyphus experiments (successes, negatives, infrastructure). Latest first.
 ---
 
 # Experiment Log
+
+## 2026-12-08 — Public fu,p binding interval
+
+The pinned PPBR_AZ table contains seven eligible human measurements at 99.9% bound. Binary floating-point subtraction yielded 0.0009999999999999432 for each. Applying the inclusive 0.1–99.9% interval to the source decimal and then converting to fu,p restores all seven at 0.001. Of 1,614 human rows, 1,586 reach the binding filter after identity exclusions and deduplication. The 22 observations above 99.9% binding stay excluded, leaving 1,564 fitted rows. The decimal conversion also changes the serialized fu,p for 1,319 previously included rows. Their largest absolute change is 1.11 × 10⁻¹⁶.
+
+Five-fold fu,p AAFE moved from 2.20758 to 2.20795 and R² from 0.42057 to 0.42708. On the same locked Python 3.10 macOS stack, the previous model reproduced the N=73 development Meta Cmax AAFE of 2.54344. With the corrected fu,p model, Meta AAFE rose to 2.58243 and Engine AAFE rose from 4.25927 to 4.39121. Direct ML scored 2.78609 in both runs. [Development bootstrap intervals](../../data/validation/4track_ci_2026-12-08_fup_boundary.json)
 
 ## 2026-12-02 — Measured IV disposition, oral source corrections and forward forecasts
 

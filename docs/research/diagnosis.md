@@ -1,11 +1,13 @@
 ---
-last_updated: 2026-10-29
+last_updated: 2026-12-08
 charter: Historical Cmax accuracy hypotheses and tests, with current corrections
 ---
 
 # Accuracy Diagnosis
 
-**Current status (2026-11-01):** The source-screened, repeatedly used N=73 development benchmark has Meta AAFE **2.5434** (conditional 95% bootstrap CI **2.1167–3.0853**) after the ionization-aware descriptor retrain. Engine AAFE **4.6537→4.2593**, ML **3.0490→2.7861**, Meta **2.8251→2.5434**. The preceding full Rodgers–Rowland Kp change had worsened Engine **3.7235→4.6537** and Meta **2.8052→2.8251**; that regression stands as recorded. The 2026-11-01 move is inside the conditional CI, so this benchmark does not establish it — the supporting evidence is a 5/5 out-of-fold replication on train-split data and a no-fingerprint capacity control. Neither closes the independent-validation gap; see the [2026-11-01 experiment entry](./experiment-log.md).
+**Current status (2026-12-08).** After the fu,p boundary correction, development Meta AAFE is **2.5824** on 73 compounds (conditional 95% bootstrap CI **2.1544–3.1339**). [Development results](../../data/validation/4track_ci_2026-12-08_fup_boundary.json)
+
+**Ionization retrain (2026-11-01).** The source-screened, repeatedly used N=73 development benchmark has Meta AAFE **2.5434** (conditional 95% bootstrap CI **2.1167–3.0853**) after the ionization-aware descriptor retrain. Engine AAFE **4.6537→4.2593**, ML **3.0490→2.7861**, Meta **2.8251→2.5434**. The preceding full Rodgers–Rowland Kp change had worsened Engine **3.7235→4.6537** and Meta **2.8052→2.8251**; that regression stands as recorded. The 2026-11-01 move is inside the conditional CI, so this benchmark does not establish it — the supporting evidence is a 5/5 out-of-fold replication on train-split data and a no-fingerprint capacity control. Neither closes the independent-validation gap; see the [2026-11-01 experiment entry](./experiment-log.md).
 
 **A shared-feature blind spot was a real error source (2026-11-01).** Until 2026-11-01 the shared descriptor vector encoded no ionization state, while the training labels carry a ~1.0-log acid→base effect on log10(Cmax/dose). Every XGBoost track inherited the same one-directional anionic under-prediction, which had been read as engine physics. Adding a pKa-free ionization block improved all five targets out-of-fold (Cmax R² 0.337→0.401, VDss 0.483→0.507, CLint 0.217→0.241, fup 0.456→0.493, CL/F 0.178→0.187). The lesson for ceiling claims: a per-class residual shared by *all* tracks points upstream of any one track, and the 'structure-only is walled' conclusions below were measured against a feature set that could not express charge.
 

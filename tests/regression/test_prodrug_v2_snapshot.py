@@ -43,13 +43,11 @@ from sisyphus.pipeline.predict import predict
 from tests._artifact_helpers import skip_if_local_artifacts
 
 _PINNED = {
-    # Re-baselined 2026-11-01 on a clean public clone after the ionization-aware
-    # descriptor retrain (compute_features_v2): fup, CLint, VDss and Peff all moved,
-    # so every prodrug point estimate moved with them.
-    "sepiapterin":       1.341428e+01,  # ionization v2 (was 1.207040e+01)
-    "remdesivir":        4.528110e+00,  # ionization v2 (was 4.498897e+00)
-    "tebipenem_pivoxil": 2.797421e-01,  # ionization v2 (was 3.692924e-01)
-    "fostamatinib":      7.763713e-02,  # ionization v2 (was 4.829905e-02)
+    # Public-clone predictions after the 2026-12-08 fu,p boundary correction.
+    "sepiapterin":       1.416713e+01,
+    "remdesivir":        4.497833e+00,
+    "tebipenem_pivoxil": 2.794475e-01,
+    "fostamatinib":      7.783055e-02,
 }
 
 _RTOL = 0.05
