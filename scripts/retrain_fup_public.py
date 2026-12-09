@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the public-only fup model from the pinned human PPBR_AZ rows."""
+"""Train a public-only fup model from the pinned human PPBR_AZ rows."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import json
 import math
 import sys
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +35,13 @@ PARAMS = dict(n_estimators=500, max_depth=6, learning_rate=0.05, subsample=0.8,
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fup_from_percent_bound(value: str) -> float | None:
+    percent = Decimal(value)
+    if percent.is_finite() and Decimal("0.1") <= percent <= Decimal("99.9"):
+        return float((100 - percent) / 100)
+    return None
 
 
 def training_rows() -> tuple[list[tuple[str, str, float]], int]:
@@ -76,11 +84,12 @@ def training_rows() -> tuple[list[tuple[str, str, float]], int]:
             if canonical in seen:
                 continue
             seen.add(canonical)
-            fup = (100.0 - float(row["Y"])) / 100.0
-            if math.isfinite(fup) and 0.001 <= fup <= 0.999:
+            fup = fup_from_percent_bound(row["Y"])
+            if fup is not None:
                 rows.append((row["Drug_ID"], canonical, fup))
-    if (human, len(rows)) != (1614, 1557):
-        raise ValueError(f"Unexpected human/clean PPBR_AZ row counts: {human}/{len(rows)}")
+    counts = human, len(seen), len(rows)
+    if counts != (1614, 1586, 1564):
+        raise ValueError(f"Unexpected human/non-holdout/fitted PPBR_AZ row counts: {counts}")
     return rows, human
 
 
@@ -117,7 +126,8 @@ def main() -> None:
                     holdout_metric={"name": "five_fold_cv_aafe", "value": cv_aafe,
                                     "r2": cv_r2}, hyperparameters=PARAMS,
                     retrained_reason=(
-                        "Replace unpinned DrugBank fup targets with public-only TDC data"
+                        "Include both endpoints of the 0.1–99.9% bound interval "
+                        "using the pinned PPBR_AZ source percentages"
                     ))
     metadata["trained_on"] = {"dataset_path": str(DATASET.relative_to(ROOT)),
                               "sha256": sha256(DATASET), "n_drugs_clean": len(fitted),
