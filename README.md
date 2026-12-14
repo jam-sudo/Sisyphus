@@ -10,7 +10,7 @@
 </picture>
 
 [![CI](https://github.com/jam-sudo/Sisyphus/actions/workflows/ci.yml/badge.svg)](https://github.com/jam-sudo/Sisyphus/actions/workflows/ci.yml)
-[![Preprint](https://img.shields.io/badge/preprint-ChemRxiv-1f6feb)](https://doi.org/10.26434/chemrxiv.15004452/v1)
+[![Preprint](https://img.shields.io/badge/preprint-ChemRxiv-1f6feb)](https://doi.org/10.26434/chemrxiv.15004452/v5)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
