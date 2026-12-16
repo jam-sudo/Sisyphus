@@ -7,15 +7,29 @@
     "oral_dose_mg"
   ],
   "optional_measured_iv": {
+    "version": "v2_measured_human_iv",
     "input": "Caller-reviewed paired human IV VDss (L/kg) and systemic CL (mL/min/kg) with a source locator and matching full parent InChIKey",
+    "model": "Huber regression on 26 structural descriptors and the separate medians of log10 VDss and log10 CL across paired records",
     "output": "Oral parent Cmax point estimate alongside the structure-only Meta comparison",
     "interval": null,
     "development_scaffold_cross_validation": {
       "n_compounds": 362,
+      "n_scaffolds": 267,
       "folds": 5,
-      "measured_iv_aafe": 2.11177,
+      "measured_iv_aafe": 1.95629,
+      "previous_proxy_aafe": 2.11177,
       "paired_meta_aafe": 3.16032,
-      "source": "data/experiments/cmax_paired_iv_review/iv_result.json"
+      "within_twofold": 244,
+      "above_tenfold": 17,
+      "geometric_predicted_over_observed": 1.16655,
+      "aafe_ratio_vs_previous_proxy": 0.92637,
+      "paired_scaffold_bootstrap_95_ci": [
+        0.8927,
+        0.96044
+      ],
+      "source": "data/experiments/cmax_paired_iv_review/separate_result.json",
+      "paired_meta_source": "data/experiments/cmax_paired_iv_review/iv_result.json",
+      "limitations": "Retrospective model selection. IV and oral publications may overlap. Independent performance and interval coverage remain unknown."
     }
   },
   "intended_use": "screening, ranking, and uncertainty-aware triage",

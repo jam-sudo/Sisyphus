@@ -1,6 +1,6 @@
 {
-  "version": "v1_measured_human_iv",
-  "artifact_sha256": "9724fc2ca7852bc00bdbda74fbd153706d8fd3ba7445ee61ed0adcd7116992b8",
+  "version": "v2_measured_human_iv",
+  "artifact_sha256": "f42fee1418840a4f949e54da00705d8da1a4fc0b42e6dd842c7cd57a9c85e676",
   "target": "log10(oral parent Cmax in mg/L / dose in mg)",
   "trained_on": {
     "dataset_path": "data/experiments/cmax_paired_iv_review/iv_predictions.csv",
@@ -13,21 +13,23 @@
     "paired_iv_records_sha256": "1f47933946aca4203391d2c19c5429efdf47eb1b1e0aa5f2aca3f2aacd76e58c",
     "structure_inventory_sha256": "a40ae8b8baf5f40c67a394bb71eb2424342d8c4bd8412c116590ac8f35d96494",
     "folds_sha256": "6e59b25e98aa4d5f9e6f47fc09cd58be99a268fd1f9a76c2f829d40799cbc2e0",
-    "fit_script": "data/experiments/cmax_paired_iv_review/measured_iv.py"
+    "fit_script": "data/experiments/cmax_paired_iv_review/separate.py",
+    "predictions_sha256": "895ab5a713287a9fd04acca0c65031da8c2b11e7f841278534f5f9421b11110f",
+    "coefficient_source_sha256": "8b9a613e371a4f442ed4a7f27aebe9c21a781961f26e3cd019a0af10f3062a73"
   },
   "feature_schema": {
     "name": "measured_iv_features",
-    "n_features": 27,
-    "sha256": "69a0821c3295a187d458727cc57084ed79d42e6491a463209ddc0c1252dccd56",
-    "description": "26 non-fingerprint compute_features_v2 descriptors followed by the median log10 two-hour human IV disposition proxy. The canonical hash uses caffeine, VDss 1 L/kg and CL 5 mL/min/kg, rounded to 12 decimal places as little-endian float64."
+    "n_features": 28,
+    "sha256": "aacbd39ce4e051d8029a1fa5bb0b79864123e10168e3fb2f9ac8ca017289d973",
+    "description": "26 non-fingerprint compute_features_v2 descriptors, median log10 VDss (L/kg), then median log10 CL (mL/min/kg) across paired records. Canonical input is caffeine with VDss 1 and CL 5, rounded to 12 decimals as little-endian float64."
   },
-  "trained_at": "2026-12-02T22:31:46+00:00",
+  "trained_at": "2026-12-14T18:41:27+00:00",
   "n_drugs_original": 904,
   "n_drugs_excluded": 542,
   "holdout_version": "Five scaffold folds on 362 development compounds; independent evaluation unavailable.",
   "holdout_metric": {
     "name": "development_five_fold_scaffold_cv_aafe",
-    "value": 2.111769579869842
+    "value": 1.956286683688012
   },
   "hyperparameters": {
     "estimator": "StandardScaler + HuberRegressor",
@@ -35,5 +37,12 @@
     "epsilon": 1.35,
     "max_iter": 500
   },
-  "retrained_reason": "Conditional oral parent Cmax using paired measured human IV disposition."
+  "retrained_reason": "Use the two measured human IV inputs separately in the oral parent Cmax regression.",
+  "environment": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "rdkit": "2026.3.6",
+    "threadpoolctl": "3.7.0"
+  }
 }

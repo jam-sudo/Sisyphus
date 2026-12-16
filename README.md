@@ -36,7 +36,7 @@ Sisyphus predicts the peak plasma concentration (C<sub>max</sub>) of an oral dru
 | Capability | Status | Module |
 |:--|:--|:--|
 | Oral structure-only C<sub>max</sub> | **Supported** &mdash; development-benchmarked | `pipeline/` |
-| Oral C<sub>max</sub> with reviewed human IV CL and VDss | Conditional point estimate, scaffold cross-validation on 362 development compounds | [Measured IV inputs](server/README.md#measured-iv-inputs) |
+| Oral C<sub>max</sub> with reviewed human IV CL and VDss | Conditional AAFE 1.956 on 362 development compounds | [Measured IV inputs](server/README.md#measured-iv-inputs) |
 | Engine T<sub>max</sub>, AUC, t<sub>&frac12;</sub>; conditional AUC∞ and IV CL/Vss | Experimental | `engine/`, `pk/` |
 | Multi-dose regimen simulation | Experimental | `regimen/` |
 | Bayesian TDM (SBI / IBIS / IS) | Experimental | `regimen/`, `sbi/` |
@@ -408,6 +408,10 @@ The paired compound-bootstrap Meta/ML AAFE ratio is **0.927** (95% CI **0.816–
 
 > [!WARNING]
 > **Adaptive selection.** †N=107 has been used for dozens of configuration feedback cycles (track weights, routing, and meta variants), including inspection of the public-only fup, Peff, Cmax, CLint, and VDss candidates. The historical 2.85–3.10 selection-bias sensitivity range has not been recalibrated for this model, and the current N=73 bootstrap CI ([2.12, 3.09]) does not account for adaptive search. The attempted 2026Q2 N50 was invalidated after 21/50 repository-corpus collisions and must not be cited. The replacement is the outcome-blind N=260 protocol in [`docs/validation/external_holdout_v1_protocol.md`](docs/validation/external_holdout_v1_protocol.md) (N=120 resource-limited fallback; its combined release gate has about 80% pass probability only near a 19% true improvement).
+
+### Oral peak with reviewed human IV measurements
+
+When the caller supplies paired human IV measurements for the same parent, the model uses separate log values for steady-state distribution volume and systemic clearance. Across five scaffold folds on 362 compounds, AAFE fell from 2.112 with the previous two-hour proxy to 1.956. Predictions within twofold rose from 225 to 244. The geometric mean predicted/observed ratio rose slightly from 1.157 to 1.167. These retrospective results apply only when the measurements are available. The [paired comparison](data/experiments/cmax_paired_iv_review/separate.md) uses a different cohort from the 73-compound structure-only benchmark.
 
 ### Diagnostic and consumed evaluations
 

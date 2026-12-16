@@ -41,11 +41,15 @@ input structure. A citation should identify the publication and table or row.
 
 Read the selected estimate in `primaryCmax.mgL` and its method in
 `primaryCmax.method`. With reviewed measurements, `meta.cmax` is the
-structure-only comparison, and `measuredIV` records the inputs. The model uses
-the median of the paired log disposition proxies for replicates. The PBPK solve
+structure-only comparison, and `measuredIV` records the inputs. For repeat
+records, the model takes the median of log10 VDss and the median of log10 CL
+separately. Each record still requires both measurements. The PBPK solve
 supplies the curve, Tmax, AUC and half-life. The IV-informed point has no
 calibrated interval. Omitting `measured_iv` selects the usual Meta estimate.
 The CLI accepts the same array with `sisyphus predict --measured-iv FILE`.
+
+`GET /model-info` identifies this model in `optional_measured_iv.version`
+as `v2_measured_human_iv`. See the [paired validation and rollback notes](../data/experiments/cmax_paired_iv_review/separate.md).
 
 
 ## Run locally

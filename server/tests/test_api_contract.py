@@ -75,14 +75,26 @@ def test_reviewed_iv_selects_oral_point_and_preserves_meta_and_engine():
     response = client.post("/predict", json={**payload, "measured_iv": [row]})
     assert response.status_code == 200, response.text
     result = response.json()
-    assert result["primaryCmax"]["mgL"] == pytest.approx(0.15881503392352878, rel=1e-5)
+    assert result["primaryCmax"]["mgL"] == pytest.approx(0.13609269252156742, rel=1e-5)
     assert result["primaryCmax"]["method"] == result["endpointSources"]["cmax"] == "measured_iv"
     assert baseline["primaryCmax"]["mgL"] == baseline["meta"]["cmax"]
-    for key in ("meta", "curve", "engineDiagnostics", "tracks", "weights"):
+    for key in ("meta", "curve", "engineDiagnostics", "tracks", "weights", "disposition", "pkfit"):
         assert result[key] == baseline[key]
     assert result["measuredIV"] == [row]
     assert all(result[k] is None for k in ("residualInterval90", "parameterInterval90", "cmax90ci"))
-    assert "models/direct_pk/measured_iv_cmax.json" in result["artifactProvenance"]
+    for suffix in (".json", ".meta.json"):
+        key = f"models/direct_pk/measured_iv_cmax{suffix}"
+        assert key not in baseline["artifactProvenance"]
+        assert len(result["artifactProvenance"][key]) == 64
+
+    records = [
+        row,
+        row | {"vdss_l_kg": 2, "cl_ml_min_kg": 50},
+        row | {"vdss_l_kg": 4, "cl_ml_min_kg": 1},
+    ]
+    repeat = client.post("/predict", json={**payload, "measured_iv": records}).json()
+    assert repeat["primaryCmax"]["mgL"] == pytest.approx(0.0890100044035713, rel=1e-5)
+    assert repeat["measuredIV"] == records
 
     for patch in (
         {"vdss_l_kg": None}, {"cl_ml_min_kg": True}, {"cl_ml_min_kg": -1}, {"source": ""},
@@ -91,3 +103,12 @@ def test_reviewed_iv_selects_oral_point_and_preserves_meta_and_engine():
     ):
         response = client.post("/predict", json={**payload, "measured_iv": [row | patch]})
         assert response.status_code in (400, 422), patch
+
+
+def test_model_info_identifies_conditional_iv_version():
+    info = TestClient(app).get("/model-info").json()["optional_measured_iv"]
+    assert info["version"] == "v2_measured_human_iv"
+    assert info["interval"] is None
+    assert info["development_scaffold_cross_validation"]["measured_iv_aafe"] == pytest.approx(
+        1.95629
+    )

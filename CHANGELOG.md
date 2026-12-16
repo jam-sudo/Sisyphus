@@ -12,6 +12,13 @@ track `pyproject.toml`.
 
 ## [Unreleased]
 
+### Measured IV inputs for oral Cmax (2026-12-16)
+
+- The optional measured IV regression now uses log VDss and log CL separately.
+  The input fields, structure-only estimate and PBPK curve are unchanged.
+  [Paired scaffold validation](data/experiments/cmax_paired_iv_review/separate.md)
+  covers all 362 development compounds with reviewed human IV data.
+
 ### Canonical development benchmark regeneration (2026-10-28)
 
 - Rebuilt the CL/F corpus with the prospective InChIKey-14 filter, retrained
