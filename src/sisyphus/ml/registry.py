@@ -145,7 +145,7 @@ def feature_schema_v2() -> dict[str, Any]:
 
 
 def compute_feature_hash_measured_iv() -> str:
-    """Fingerprint the fitted 27 inputs on caffeine with VDss 1 and CL 5."""
+    """Fingerprint the fitted 28 inputs on caffeine with VDss 1 and CL 5."""
     from sisyphus.core import HumanIVMeasurement
     from sisyphus.ml.measured_iv import measured_iv_features
 

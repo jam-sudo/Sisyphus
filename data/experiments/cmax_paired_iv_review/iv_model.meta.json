@@ -1,0 +1,39 @@
+{
+  "version": "v1_measured_human_iv",
+  "artifact_sha256": "9724fc2ca7852bc00bdbda74fbd153706d8fd3ba7445ee61ed0adcd7116992b8",
+  "target": "log10(oral parent Cmax in mg/L / dose in mg)",
+  "trained_on": {
+    "dataset_path": "data/experiments/cmax_paired_iv_review/iv_predictions.csv",
+    "sha256": "247e0612cad932f0697b672bd48f7678987cffa060039d7c19d1412e6a0f614b",
+    "target_column": "observed_log10_cmax_per_mg",
+    "n_drugs_clean": 362,
+    "iv_workbook_doi": "10.1021/acs.jmedchem.5c00340.s001",
+    "iv_worksheet": "Lombardo_Trend",
+    "iv_workbook_sha256": "d9e5c6e69fd3c458009738e987da877363959cc6481b0d3cd97c2c9fbe27db3e",
+    "paired_iv_records_sha256": "1f47933946aca4203391d2c19c5429efdf47eb1b1e0aa5f2aca3f2aacd76e58c",
+    "structure_inventory_sha256": "a40ae8b8baf5f40c67a394bb71eb2424342d8c4bd8412c116590ac8f35d96494",
+    "folds_sha256": "6e59b25e98aa4d5f9e6f47fc09cd58be99a268fd1f9a76c2f829d40799cbc2e0",
+    "fit_script": "data/experiments/cmax_paired_iv_review/measured_iv.py"
+  },
+  "feature_schema": {
+    "name": "measured_iv_features",
+    "n_features": 27,
+    "sha256": "69a0821c3295a187d458727cc57084ed79d42e6491a463209ddc0c1252dccd56",
+    "description": "26 non-fingerprint compute_features_v2 descriptors followed by the median log10 two-hour human IV disposition proxy. The canonical hash uses caffeine, VDss 1 L/kg and CL 5 mL/min/kg, rounded to 12 decimal places as little-endian float64."
+  },
+  "trained_at": "2026-12-02T22:31:46+00:00",
+  "n_drugs_original": 904,
+  "n_drugs_excluded": 542,
+  "holdout_version": "Five scaffold folds on 362 development compounds; independent evaluation unavailable.",
+  "holdout_metric": {
+    "name": "development_five_fold_scaffold_cv_aafe",
+    "value": 2.111769579869842
+  },
+  "hyperparameters": {
+    "estimator": "StandardScaler + HuberRegressor",
+    "alpha": 1,
+    "epsilon": 1.35,
+    "max_iter": 500
+  },
+  "retrained_reason": "Conditional oral parent Cmax using paired measured human IV disposition."
+}
